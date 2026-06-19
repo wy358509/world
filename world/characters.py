@@ -1,5 +1,6 @@
-﻿﻿from pydantic import BaseModel
+﻿from pydantic import BaseModel
 from typing import List, Optional, Union
+
 
 class Character(BaseModel):
     id: str
@@ -16,6 +17,7 @@ class Character(BaseModel):
     status: str = "normal"
     spirit_root: str = "五灵根"
     cultivation_progress: int = 0
+
 
 class TownCharacters:
     def __init__(self):
@@ -35,6 +37,7 @@ class TownCharacters:
 
     def get_all_characters(self) -> List[Character]:
         return list(self.characters.values())
+
 
 def create_default_characters() -> TownCharacters:
     characters = TownCharacters()

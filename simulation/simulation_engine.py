@@ -6,6 +6,7 @@ import os
 import random
 from typing import List, Dict, Optional
 from world.world_definition import WorldDefinition
+from simulation.event_library import EventLibrary, EventTriggerType, create_default_event_library
 
 
 class DeterministicRandom:
@@ -405,7 +406,7 @@ class GameStateStorage:
 class SimulationEngine:
     """
     时间推演引擎核心类
-    整合时间管理、事件生成、存储系统
+    整合时间管理、事件生成、存储系统、事件库系统
     """
 
     def __init__(self, world: WorldDefinition):
@@ -413,6 +414,7 @@ class SimulationEngine:
         self.game_time = GameTime()
         self.event_storage = EventStorage()
         self.state_storage = GameStateStorage()
+        self.event_library: EventLibrary = create_default_event_library()
         self._rng: Optional[DeterministicRandom] = None
 
     def set_time(self, year: int, month: int, day: int, hour: int):
@@ -526,68 +528,78 @@ class SimulationEngine:
         return new_events
 
     def _generate_events(self) -> List[Event]:
-        """生成新事件（基于确定性随机数）"""
+        """
+        生成新事件（基于事件库系统）
+        优先检查必定触发事件，然后检查随机触发事件
+        """
         rng = self.get_rng()
         events = []
 
-        event_templates = [
-            {
-                "category": "日常活动",
-                "templates": [
-                    ("镇民们在镇中心闲聊", "镇中心广场上，几位镇民正悠闲地聊天。"),
-                    ("商贩在集市叫卖", "青云集市上，商贩的吆喝声此起彼伏。"),
-                    ("孩童在街巷嬉戏", "巷子里传来孩子们嬉戏的笑声。")
-                ]
-            },
-            {
-                "category": "修炼相关",
-                "templates": [
-                    ("修士在演武场切磋", "演武场上，两名修士正在切磋比试。"),
-                    ("弟子在青云观打坐", "青云观内，一名弟子正在静心打坐。"),
-                    ("散修在灵花园采集灵气", "灵花园中，一名散修正在采集晨露。")
-                ]
-            },
-            {
-                "category": "商业交易",
-                "templates": [
-                    ("商人进行灵石交易", "一名商人在修仙者公会进行灵石交易。"),
-                    ("修士购买丹药", "百草堂内，修士正在挑选丹药。"),
-                    ("铁剑坊定制法器", "铁剑坊中，顾客正在与铁匠商议定制法器。")
-                ]
-            },
-            {
-                "category": "社交互动",
-                "templates": [
-                    ("朋友在客栈相聚", "清风客栈里，几位朋友正在相聚闲聊。"),
-                    ("修士在公会交流心得", "修仙者公会中，修士们正在交流心得。"),
-                    ("居民在河边洗衣", "青溪河边，几位妇人有说有笑地洗着衣物。")
-                ]
+        # 构建当前上下文
+        context = {
+            "time": {
+                "year": self.game_time.year,
+                "month": self.game_time.month,
+                "day": self.game_time.day,
+                "hour": self.game_time.hour
             }
-        ]
+        }
 
-        locations = list(self.world.get_all_locations().keys())
-        characters = self.world.get_all_characters()
+        # 1. 检查必定触发事件
+        mandatory_events = self.event_library.get_applicable_mandatory_events(context)
+        for event_template in mandatory_events:
+            event_id = f"{self.game_time.get_timestamp_seed()}_{event_template.event_id}"
+            
+            # 选择地点和人物
+            location_id = self._select_location(event_template, rng)
+            char_ids = self._select_characters(event_template, rng)
+            
+            # 格式化描述
+            description = self._format_description(event_template, char_ids)
+            
+            event = Event(
+                event_id=event_id,
+                category=event_template.category,
+                title=event_template.title,
+                description=description,
+                location_id=location_id,
+                character_ids=char_ids,
+                importance=event_template.importance,
+                game_time=GameTime(
+                    self.game_time.year,
+                    self.game_time.month,
+                    self.game_time.day,
+                    self.game_time.hour
+                )
+            )
+            events.append(event)
 
-        for event_group in event_templates:
-            if rng.random() < 0.3:
-                category = event_group["category"]
-                title, description = rng.choice(event_group["templates"])
-                location_id = rng.choice(locations) if locations else "town_center"
-
-                char_ids = []
-                if characters and rng.random() < 0.7:
-                    char = rng.choice(characters)
-                    char_ids = [char.id]
-
-                event_id = f"{self.game_time.get_timestamp_seed()}_{category}_{len(events)}"
+        # 2. 检查随机触发事件
+        random_events = self.event_library.get_events_by_trigger_type(EventTriggerType.RANDOM)
+        for event_template in random_events:
+            if self.event_library.should_trigger_random_event(event_template, rng):
+                # 检查触发条件（如果有）
+                if event_template.trigger_conditions:
+                    if not self.event_library.check_trigger_conditions(event_template, context):
+                        continue
+                
+                event_id = f"{self.game_time.get_timestamp_seed()}_{event_template.event_id}_{len(events)}"
+                
+                # 选择地点和人物
+                location_id = self._select_location(event_template, rng)
+                char_ids = self._select_characters(event_template, rng)
+                
+                # 格式化描述
+                description = self._format_description(event_template, char_ids)
+                
                 event = Event(
                     event_id=event_id,
-                    category=category,
-                    title=title,
+                    category=event_template.category,
+                    title=event_template.title,
                     description=description,
                     location_id=location_id,
                     character_ids=char_ids,
-                    importance=rng.randint(1, 3),
+                    importance=event_template.importance,
                     game_time=GameTime(
                         self.game_time.year,
                         self.game_time.month,
@@ -598,6 +610,68 @@ class SimulationEngine:
                 events.append(event)
 
         return events
+
+    def _select_location(self, event_template, rng) -> str:
+        """
+        为事件选择地点
+        
+        Args:
+            event_template: 事件模板
+            rng: 随机数生成器
+            
+        Returns:
+            str: 地点ID
+        """
+        if event_template.possible_locations:
+            return rng.choice(event_template.possible_locations)
+        
+        locations = list(self.world.get_all_locations().keys())
+        return rng.choice(locations) if locations else "town_center"
+
+    def _select_characters(self, event_template, rng) -> List[str]:
+        """
+        为事件选择人物
+        
+        Args:
+            event_template: 事件模板
+            rng: 随机数生成器
+            
+        Returns:
+            List[str]: 人物ID列表
+        """
+        char_ids = []
+        
+        if event_template.possible_characters:
+            if rng.random() < 0.7:
+                char_id = rng.choice(event_template.possible_characters)
+                char_ids = [char_id]
+        else:
+            characters = self.world.get_all_characters()
+            if characters and rng.random() < 0.5:
+                char = rng.choice(characters)
+                char_ids = [char.id]
+        
+        return char_ids
+
+    def _format_description(self, event_template, char_ids: List[str]) -> str:
+        """
+        格式化事件描述
+        
+        Args:
+            event_template: 事件模板
+            char_ids: 人物ID列表
+            
+        Returns:
+            str: 格式化后的描述
+        """
+        description = event_template.description_template
+        
+        if "{character_name}" in description and char_ids:
+            character = self.world.get_character(char_ids[0])
+            if character:
+                description = description.replace("{character_name}", character.name)
+        
+        return description
 
     def save_game_state(self, perspective_type: str, perspective_target_id: str = None):
         """保存游戏状态"""

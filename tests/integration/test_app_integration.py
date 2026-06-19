@@ -62,11 +62,19 @@ def clean_test_app(test_data_storage):
     Yields:
         SimulationApp: 干净的应用实例
     """
+    # 先清除主数据目录的状态文件
+    import os
+    state_file = os.path.join("data", "game_state.json")
+    if os.path.exists(state_file):
+        os.remove(state_file)
+    
     app = SimulationApp()
     app.engine.event_storage = test_data_storage.event_storage
     app.engine.state_storage = test_data_storage.game_state_storage
     # 确保无存储状态
     app.engine.state_storage.clear_state()
+    # 重置时间到默认值
+    app.engine.set_time(year=328, month=1, day=1, hour=8)
     yield app
 
 

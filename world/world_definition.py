@@ -1,11 +1,12 @@
 """
 世界定义层 - World Definition Layer
-定义仙侠世界的基本元素：地点、势力、人物、世界规则
+定义仙侠世界的基本元素：地点、势力、人物、世界规则、货币系统
 """
 from typing import Dict, List, Optional
 from .locations import TownLocations, create_default_locations
 from .factions import TownFactions, create_default_factions
 from .characters import TownCharacters, create_default_characters
+from .currency import CurrencySystem, create_default_currency_system
 
 
 class WorldRules:
@@ -136,7 +137,7 @@ class WorldRules:
 class WorldDefinition:
     """
     世界定义层核心类
-    统一管理地点、势力、人物和世界规则
+    统一管理地点、势力、人物、世界规则和货币系统
     """
 
     def __init__(self, name: str):
@@ -145,6 +146,7 @@ class WorldDefinition:
         self.factions: TownFactions = create_default_factions()
         self.characters: TownCharacters = create_default_characters()
         self.rules: WorldRules = WorldRules()
+        self.currency_system: CurrencySystem = create_default_currency_system()
 
     def get_location(self, location_id: str):
         """获取地点"""
