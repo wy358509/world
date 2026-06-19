@@ -347,6 +347,91 @@ class Faction:
         self.influence = data.get('influence', 1)
 
 
+class Mineral:
+    """矿物数据模型（数据库映射）"""
+
+    def __init__(self, data: Dict):
+        self.id = data.get('id', '')
+        self.name = data.get('name', '')
+        self.mineral_type = data.get('mineral_type', '普通矿物')
+        self.element = data.get('element', '无')
+        self.rarity = data.get('rarity', 1)
+        self.description = data.get('description', '')
+        self.usage = data.get('usage', '')
+        self.base_price = data.get('base_price', 0)
+
+    def to_dict(self) -> Dict:
+        """转换为字典"""
+        return {
+            'id': self.id,
+            'name': self.name,
+            'mineral_type': self.mineral_type,
+            'element': self.element,
+            'rarity': self.rarity,
+            'description': self.description,
+            'usage': self.usage,
+            'base_price': self.base_price
+        }
+
+
+class Spell:
+    """仙法数据模型（数据库映射）"""
+
+    def __init__(self, data: Dict):
+        self.id = data.get('id', '')
+        self.name = data.get('name', '')
+        self.spell_type = data.get('spell_type', '攻击类')
+        self.element = data.get('element', '无')
+        self.level = data.get('level', 1)
+        self.description = data.get('description', '')
+        self.effect = data.get('effect', '')
+        self.mana_cost = data.get('mana_cost', 10)
+        self.cooldown = data.get('cooldown', 1)
+        self.range = data.get('range', '近程')
+
+    def to_dict(self) -> Dict:
+        """转换为字典"""
+        return {
+            'id': self.id,
+            'name': self.name,
+            'spell_type': self.spell_type,
+            'element': self.element,
+            'level': self.level,
+            'description': self.description,
+            'effect': self.effect,
+            'mana_cost': self.mana_cost,
+            'cooldown': self.cooldown,
+            'range': self.range
+        }
+
+
+class Item:
+    """物品数据模型（数据库映射）"""
+
+    def __init__(self, data: Dict):
+        self.id = data.get('id', '')
+        self.name = data.get('name', '')
+        self.item_type = data.get('item_type', '服饰类')
+        self.tier = data.get('tier', '练气期')
+        self.rarity = data.get('rarity', 1)
+        self.description = data.get('description', '')
+        self.effect = data.get('effect', '')
+        self.base_price = data.get('base_price', 0)
+
+    def to_dict(self) -> Dict:
+        """转换为字典"""
+        return {
+            'id': self.id,
+            'name': self.name,
+            'item_type': self.item_type,
+            'tier': self.tier,
+            'rarity': self.rarity,
+            'description': self.description,
+            'effect': self.effect,
+            'base_price': self.base_price
+        }
+
+
 class WorldDefinition:
     """
     世界定义层核心类

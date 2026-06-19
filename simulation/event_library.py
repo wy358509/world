@@ -129,6 +129,24 @@ class EventLibrary:
             except:
                 event_tags = []
 
+        # 解析触发条件
+        trigger_conditions = data.get('trigger_conditions', [])
+        if isinstance(trigger_conditions, str):
+            try:
+                trigger_conditions = json.loads(trigger_conditions)
+            except:
+                trigger_conditions = []
+        
+        # 将字典列表转换为 EventCondition 对象列表
+        condition_objects = []
+        for cond in trigger_conditions:
+            if isinstance(cond, dict):
+                condition_objects.append(EventCondition(
+                    condition_type=cond.get('condition_type', ''),
+                    condition_key=cond.get('condition_key', ''),
+                    condition_value=cond.get('condition_value')
+                ))
+
         template = EventTemplate(
             event_id=event_id,
             category=data.get('category', ''),
@@ -136,7 +154,7 @@ class EventLibrary:
             description_template=data.get('description_template', ''),
             trigger_type=trigger_type,
             trigger_probability=data.get('trigger_probability', 0.3),
-            trigger_conditions=[],  # 数据库存储时不保留复杂条件
+            trigger_conditions=condition_objects,
             importance=data.get('importance', 2),
             possible_locations=possible_locations,
             possible_characters=possible_characters,
@@ -151,6 +169,15 @@ class EventLibrary:
     def _save_to_database(self):
         """保存所有模板到数据库"""
         for tmpl in list(self.mandatory_events.values()) + list(self.random_events.values()):
+            # 将 EventCondition 对象列表转换为字典列表
+            trigger_conditions = []
+            for cond in tmpl.trigger_conditions:
+                trigger_conditions.append({
+                    'condition_type': cond.condition_type,
+                    'condition_key': cond.condition_key,
+                    'condition_value': cond.condition_value
+                })
+            
             self.template_repo.create({
                 'id': tmpl.event_id,
                 'category': tmpl.category,
@@ -161,7 +188,8 @@ class EventLibrary:
                 'importance': tmpl.importance,
                 'possible_locations': json.dumps(tmpl.possible_locations),
                 'possible_characters': json.dumps(tmpl.possible_characters),
-                'event_tags': json.dumps(tmpl.event_tags)
+                'event_tags': json.dumps(tmpl.event_tags),
+                'trigger_conditions': json.dumps(trigger_conditions)
             })
 
     def _initialize_default_events(self):

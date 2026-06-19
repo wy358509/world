@@ -177,7 +177,57 @@ class Database:
                     updated_at INTEGER DEFAULT (strftime('%s', 'now'))
                 )
             """)
-
+            
+            # 创建矿物表
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS minerals (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL UNIQUE,
+                    mineral_type TEXT NOT NULL,
+                    element TEXT DEFAULT '无',
+                    rarity INTEGER DEFAULT 1,
+                    description TEXT DEFAULT '',
+                    usage TEXT DEFAULT '',
+                    base_price INTEGER DEFAULT 0,
+                    created_at INTEGER DEFAULT (strftime('%s', 'now')),
+                    updated_at INTEGER DEFAULT (strftime('%s', 'now'))
+                )
+            """)
+            
+            # 创建仙法表
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS spells (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL UNIQUE,
+                    spell_type TEXT NOT NULL,
+                    element TEXT DEFAULT '无',
+                    level INTEGER DEFAULT 1,
+                    description TEXT DEFAULT '',
+                    effect TEXT DEFAULT '',
+                    mana_cost INTEGER DEFAULT 10,
+                    cooldown INTEGER DEFAULT 1,
+                    range TEXT DEFAULT '近程',
+                    created_at INTEGER DEFAULT (strftime('%s', 'now')),
+                    updated_at INTEGER DEFAULT (strftime('%s', 'now'))
+                )
+            """)
+            
+            # 创建物品表
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS items (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL UNIQUE,
+                    item_type TEXT NOT NULL,
+                    tier TEXT DEFAULT '练气期',
+                    rarity INTEGER DEFAULT 1,
+                    description TEXT DEFAULT '',
+                    effect TEXT DEFAULT '',
+                    base_price INTEGER DEFAULT 0,
+                    created_at INTEGER DEFAULT (strftime('%s', 'now')),
+                    updated_at INTEGER DEFAULT (strftime('%s', 'now'))
+                )
+            """)
+            
             # 创建游戏状态表
             cursor.execute("""
                 CREATE TABLE IF NOT EXISTS game_state (
@@ -205,6 +255,7 @@ class Database:
                     possible_locations TEXT DEFAULT '[]',
                     possible_characters TEXT DEFAULT '[]',
                     event_tags TEXT DEFAULT '[]',
+                    trigger_conditions TEXT DEFAULT '[]',
                     created_at INTEGER DEFAULT (strftime('%s', 'now'))
                 )
             """)

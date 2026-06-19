@@ -561,34 +561,35 @@ class SimulationEngine:
             }
         }
 
-        # 1. 检查必定触发事件
-        mandatory_events = self.event_library.get_applicable_mandatory_events(context)
-        for event_template in mandatory_events:
-            event_id = f"{self.game_time.get_timestamp_seed()}_{event_template.event_id}"
-            
-            # 选择地点和人物
-            location_id = self._select_location(event_template, rng)
-            char_ids = self._select_characters(event_template, rng)
-            
-            # 格式化描述
-            description = self._format_description(event_template, char_ids)
-            
-            event = Event(
-                event_id=event_id,
-                category=event_template.category,
-                title=event_template.title,
-                description=description,
-                location_id=location_id,
-                character_ids=char_ids,
-                importance=event_template.importance,
-                game_time=GameTime(
-                    self.game_time.year,
-                    self.game_time.month,
-                    self.game_time.day,
-                    self.game_time.hour
+        # 1. 检查必定触发事件（只在每天8点生成，避免同一天重复触发）
+        if self.game_time.hour == 8:
+            mandatory_events = self.event_library.get_applicable_mandatory_events(context)
+            for event_template in mandatory_events:
+                event_id = f"{self.game_time.get_timestamp_seed()}_{event_template.event_id}"
+                
+                # 选择地点和人物
+                location_id = self._select_location(event_template, rng)
+                char_ids = self._select_characters(event_template, rng)
+                
+                # 格式化描述
+                description = self._format_description(event_template, char_ids)
+                
+                event = Event(
+                    event_id=event_id,
+                    category=event_template.category,
+                    title=event_template.title,
+                    description=description,
+                    location_id=location_id,
+                    character_ids=char_ids,
+                    importance=event_template.importance,
+                    game_time=GameTime(
+                        self.game_time.year,
+                        self.game_time.month,
+                        self.game_time.day,
+                        self.game_time.hour
+                    )
                 )
-            )
-            events.append(event)
+                events.append(event)
 
         # 2. 检查随机触发事件
         random_events = self.event_library.get_events_by_trigger_type(EventTriggerType.RANDOM)
