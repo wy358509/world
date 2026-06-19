@@ -1,12 +1,15 @@
 """
 世界定义层 - World Definition Layer
 定义仙侠世界的基本元素：地点、势力、人物、世界规则、货币系统
+支持从数据库读取数据
 """
 from typing import Dict, List, Optional
-from .locations import TownLocations, create_default_locations
-from .factions import TownFactions, create_default_factions
-from .characters import TownCharacters, create_default_characters
-from .currency import CurrencySystem, create_default_currency_system
+from database import (
+    get_database,
+    CharacterRepository,
+    LocationRepository,
+    FactionRepository
+)
 
 
 class WorldRules:
@@ -14,11 +17,51 @@ class WorldRules:
 
     def __init__(self):
         self.cultivation_levels = {
-            "炼气期": {"min_age": 0, "max_age": 100, "max_layer": 10},
-            "筑基期": {"min_age": 30, "max_age": 200, "max_layer": 10},
-            "金丹期": {"min_age": 80, "max_age": 500, "max_layer": 10},
-            "元婴期": {"min_age": 200, "max_age": 1000, "max_layer": 10},
-            "化神期": {"min_age": 500, "max_age": 5000, "max_layer": 10}
+            "炼气期": {"min_age": 0, "max_layer": 10},
+            "筑基期": {"min_age": 30, "max_layer": 10},
+            "金丹期": {"min_age": 80, "max_layer": 10},
+            "元婴期": {"min_age": 200, "max_layer": 10},
+            "化神期": {"min_age": 500, "max_layer": 10}
+        }
+        
+        # 寿命系统：基础寿命范围和延寿上限
+        self.lifespan_rules = {
+            "凡人": {
+                "base_min": 60,
+                "base_max": 80,
+                "extended_max": 100,
+                "extension_condition": "服用延寿丹"
+            },
+            "炼气期": {
+                "base_min": 100,
+                "base_max": 120,
+                "extended_max": 150,
+                "extension_condition": "炼气大圆满+延寿丹"
+            },
+            "筑基期": {
+                "base_min": 200,
+                "base_max": 300,
+                "extended_max": 300,
+                "extension_condition": "筑基圆满"
+            },
+            "金丹期": {
+                "base_min": 500,
+                "base_max": 600,
+                "extended_max": 700,
+                "extension_condition": "长期服用延寿丹"
+            },
+            "元婴期": {
+                "base_min": 1000,
+                "base_max": 1500,
+                "extended_max": 2000,
+                "extension_condition": "元婴圆满+延寿丹"
+            },
+            "化神期": {
+                "base_min": 3000,
+                "base_max": 5000,
+                "extended_max": 10000,
+                "extension_condition": "化神圆满+延寿丹"
+            }
         }
 
         self.spirit_root_quality = {
@@ -132,49 +175,262 @@ class WorldRules:
         else:
             character.cultivation_level = self.format_cultivation_level(current_level, current_layer + 1)
             return True
+    
+    def get_lifespan_range(self, cultivation_level: str) -> Dict:
+        """
+        获取指定修为等级的寿命范围
+        
+        Args:
+            cultivation_level: 修为等级
+            
+        Returns:
+            Dict: 寿命范围信息
+        """
+        # 解析修为等级获取境界
+        level, _ = self.parse_cultivation_level(cultivation_level)
+        return self.lifespan_rules.get(level, self.lifespan_rules["凡人"])
+    
+    def calculate_base_lifespan(self, cultivation_level: str, rng=None) -> int:
+        """
+        计算基础寿命（随机生成）
+        
+        Args:
+            cultivation_level: 修为等级
+            rng: 随机数生成器（可选）
+            
+        Returns:
+            int: 基础寿命
+        """
+        lifespan_range = self.get_lifespan_range(cultivation_level)
+        base_min = lifespan_range["base_min"]
+        base_max = lifespan_range["base_max"]
+        
+        if rng:
+            return rng.randint(base_min, base_max)
+        else:
+            import random
+            return random.randint(base_min, base_max)
+    
+    def get_extended_lifespan(self, cultivation_level: str) -> int:
+        """
+        获取延寿上限
+        
+        Args:
+            cultivation_level: 修为等级
+            
+        Returns:
+            int: 延寿上限
+        """
+        lifespan_range = self.get_lifespan_range(cultivation_level)
+        return lifespan_range["extended_max"]
+    
+    def can_extend_lifespan(self, character) -> bool:
+        """
+        检查角色是否满足延寿条件
+        
+        Args:
+            character: 角色对象
+            
+        Returns:
+            bool: 是否满足延寿条件
+        """
+        level, layer = self.parse_cultivation_level(character.cultivation_level)
+        max_layer = self.cultivation_levels.get(level, {}).get("max_layer", 10)
+        
+        # 大圆满（达到最高层数）才可延寿
+        return layer >= max_layer
+    
+    def get_remaining_lifespan(self, character) -> int:
+        """
+        计算剩余寿命
+        
+        Args:
+            character: 角色对象
+            
+        Returns:
+            int: 剩余寿命（年）
+        """
+        if hasattr(character, 'lifespan') and character.lifespan:
+            return character.lifespan - character.age
+        else:
+            # 如果没有设定寿命，使用基础寿命上限
+            lifespan_range = self.get_lifespan_range(character.cultivation_level)
+            return lifespan_range["base_max"] - character.age
+    
+    def is_near_death(self, character, threshold: int = 10) -> bool:
+        """
+        检查角色是否临近寿终
+        
+        Args:
+            character: 角色对象
+            threshold: 临近死亡的年限阈值
+            
+        Returns:
+            bool: 是否临近寿终
+        """
+        remaining = self.get_remaining_lifespan(character)
+        return remaining <= threshold
+
+
+class Character:
+    """角色数据模型（数据库映射）"""
+
+    def __init__(self, data: Dict):
+        self.id = data.get('id', '')
+        self.name = data.get('name', '')
+        self.age = data.get('age', 0) if data.get('age') else 0
+        self.age_display = data.get('age_display', '')
+        self.gender = data.get('gender', '')
+        self.cultivation_level = data.get('cultivation_level', '')
+        self.cultivation_layer = data.get('cultivation_layer', 0)
+        self.faction = data.get('faction', '')
+        self.location = data.get('location', '')
+        self.description = data.get('description', '')
+        self.personality = data.get('personality', '')
+        self.occupation = data.get('occupation', '')
+        self.relationships = data.get('relationships', {})
+        self.status = data.get('status', 'normal')
+        self.spirit_root = data.get('spirit_root', '五灵根')
+        self.cultivation_progress = data.get('cultivation_progress', 0)
+        self.personality_moral = data.get('personality_moral', '中立')
+        self.personality_order = data.get('personality_order', '中立')
+        self.lifespan = data.get('lifespan', 0)  # 总寿命（年）
+        self.lifespan_extended = data.get('lifespan_extended', False)  # 是否已延寿
+
+    def to_dict(self) -> Dict:
+        """转换为字典"""
+        return {
+            'id': self.id,
+            'name': self.name,
+            'age': self.age,
+            'age_display': self.age_display,
+            'gender': self.gender,
+            'cultivation_level': self.cultivation_level,
+            'cultivation_layer': self.cultivation_layer,
+            'faction': self.faction,
+            'location': self.location,
+            'description': self.description,
+            'personality': self.personality,
+            'occupation': self.occupation,
+            'relationships': self.relationships,
+            'status': self.status,
+            'spirit_root': self.spirit_root,
+            'cultivation_progress': self.cultivation_progress,
+            'personality_moral': self.personality_moral,
+            'personality_order': self.personality_order,
+            'lifespan': self.lifespan,
+            'lifespan_extended': self.lifespan_extended
+        }
+
+
+class Location:
+    """地点数据模型（数据库映射）"""
+
+    def __init__(self, data: Dict):
+        self.id = data.get('id', '')
+        self.name = data.get('name', '')
+        self.location_type = data.get('location_type', '')
+        self.description = data.get('description', '')
+        self.capacity = data.get('capacity', 0)
+        self.importance = data.get('importance', 1)
+
+
+class Faction:
+    """势力数据模型（数据库映射）"""
+
+    def __init__(self, data: Dict):
+        self.id = data.get('id', '')
+        self.name = data.get('name', '')
+        self.faction_type = data.get('faction_type', '')
+        self.leader = data.get('leader', '')
+        self.description = data.get('description', '')
+        self.influence = data.get('influence', 1)
 
 
 class WorldDefinition:
     """
     世界定义层核心类
-    统一管理地点、势力、人物、世界规则和货币系统
+    统一管理地点、势力、人物、世界规则
+    从数据库读取数据
     """
 
     def __init__(self, name: str):
         self.name = name
-        self.locations: TownLocations = create_default_locations()
-        self.factions: TownFactions = create_default_factions()
-        self.characters: TownCharacters = create_default_characters()
-        self.rules: WorldRules = WorldRules()
-        self.currency_system: CurrencySystem = create_default_currency_system()
+        self.db = get_database()
+        self.character_repo = CharacterRepository(self.db)
+        self.location_repo = LocationRepository(self.db)
+        self.faction_repo = FactionRepository(self.db)
+        self.rules = WorldRules()
 
-    def get_location(self, location_id: str):
+        # 内存缓存
+        self._characters_cache: List[Character] = []
+        self._locations_cache: Dict[str, Location] = {}
+        self._factions_cache: List[Faction] = []
+        self._load_from_database()
+
+    def _load_from_database(self):
+        """从数据库加载所有数据"""
+        # 加载人物
+        char_data_list = self.character_repo.get_all()
+        self._characters_cache = [Character(c) for c in char_data_list]
+
+        # 加载地点
+        loc_data_list = self.location_repo.get_all()
+        self._locations_cache = {loc['id']: Location(loc) for loc in loc_data_list}
+
+        # 加载势力
+        fac_data_list = self.faction_repo.get_all()
+        self._factions_cache = [Faction(f) for f in fac_data_list]
+
+    def reload(self):
+        """重新从数据库加载数据"""
+        self._load_from_database()
+
+    def get_location(self, location_id: str) -> Optional[Location]:
         """获取地点"""
-        return self.locations.get_location(location_id)
+        return self._locations_cache.get(location_id)
 
-    def get_faction(self, faction_id: str):
+    def get_faction(self, faction_id: str) -> Optional[Faction]:
         """获取势力"""
-        return self.factions.get_faction(faction_id)
+        for faction in self._factions_cache:
+            if faction.id == faction_id:
+                return faction
+        return None
 
-    def get_character(self, character_id: str):
+    def get_character(self, character_id: str) -> Optional[Character]:
         """获取人物"""
-        return self.characters.get_character(character_id)
+        for char in self._characters_cache:
+            if char.id == character_id:
+                return char
+        return None
 
-    def get_characters_at_location(self, location_id: str):
+    def get_characters_at_location(self, location_id: str) -> List[Character]:
         """获取某地点的人物"""
-        return self.characters.get_characters_at_location(location_id)
+        return [c for c in self._characters_cache if c.location == location_id]
 
-    def get_all_locations(self) -> Dict[str, any]:
+    def get_characters_by_faction(self, faction_id: str) -> List[Character]:
+        """获取某势力的人物"""
+        return [c for c in self._characters_cache if c.faction == faction_id]
+
+    def get_all_locations(self) -> Dict[str, Location]:
         """获取所有地点"""
-        return self.locations.locations
+        return self._locations_cache
 
-    def get_all_factions(self) -> List:
+    def get_all_factions(self) -> List[Faction]:
         """获取所有势力"""
-        return self.factions.get_all_factions()
+        return self._factions_cache
 
-    def get_all_characters(self) -> List:
+    def get_all_characters(self) -> List[Character]:
         """获取所有人物"""
-        return self.characters.get_all_characters()
+        return self._characters_cache
+
+    def update_character(self, character_id: str, data: Dict) -> bool:
+        """更新人物数据"""
+        success = self.character_repo.update(character_id, data)
+        if success:
+            # 更新缓存
+            self.reload()
+        return success
 
     def describe(self) -> str:
         """描述整个世界"""
@@ -182,15 +438,15 @@ class WorldDefinition:
         description += "=" * 50 + "\n"
         description += "地理位置：坐落于青云山脉脚下，青溪河畔\n"
         description += "特色：修仙与世俗共存的繁华小镇\n"
-        description += f"\n【地点】共 {len(self.locations.locations)} 处\n"
-        for loc_id, location in self.locations.locations.items():
+        description += f"\n【地点】共 {len(self._locations_cache)} 处\n"
+        for loc_id, location in self._locations_cache.items():
             description += f"  • {location.name}\n"
-        description += f"\n【势力】共 {len(self.factions.get_all_factions())} 个\n"
-        for faction in self.factions.get_all_factions():
+        description += f"\n【势力】共 {len(self._factions_cache)} 个\n"
+        for faction in self._factions_cache:
             description += f"  • {faction.name}\n"
-        description += f"\n【人物】共 {len(self.characters.get_all_characters())} 位\n"
-        for char in self.characters.get_all_characters()[:5]:
+        description += f"\n【人物】共 {len(self._characters_cache)} 位\n"
+        for char in self._characters_cache[:5]:
             description += f"  • {char.name}\n"
-        if len(self.characters.get_all_characters()) > 5:
-            description += f"  ... 及其他 {len(self.characters.get_all_characters()) - 5} 位\n"
+        if len(self._characters_cache) > 5:
+            description += f"  ... 及其他 {len(self._characters_cache) - 5} 位\n"
         return description

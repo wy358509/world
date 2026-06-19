@@ -409,11 +409,19 @@ class SimulationEngine:
     整合时间管理、事件生成、存储系统、事件库系统
     """
 
-    def __init__(self, world: WorldDefinition):
+    def __init__(self, world: WorldDefinition, use_database: bool = True):
         self.world = world
         self.game_time = GameTime()
-        self.event_storage = EventStorage()
-        self.state_storage = GameStateStorage()
+
+        # 根据配置选择使用数据库存储或JSON存储
+        if use_database:
+            from simulation.database_storage import DBEventStorage, DBGameStateStorage
+            self.event_storage = DBEventStorage()
+            self.state_storage = DBGameStateStorage()
+        else:
+            self.event_storage = EventStorage()
+            self.state_storage = GameStateStorage()
+
         self.event_library: EventLibrary = create_default_event_library()
         self._rng: Optional[DeterministicRandom] = None
 
@@ -465,10 +473,12 @@ class SimulationEngine:
         self._attempt_cultivation_promotion()
 
     def _advance_character_ages(self):
-        """推进所有人物年龄"""
-        for character in self.world.get_all_characters():
-            if character.age != "不详" and isinstance(character.age, int):
-                character.age += 1
+        """推进所有人物年龄（年度更新）"""
+        from database import CharacterRepository, get_database
+        char_repo = CharacterRepository(get_database())
+        char_repo.increment_age_all()
+        # 刷新世界缓存
+        self.world.reload()
 
     def _attempt_cultivation_promotion(self):
         """尝试修为提升，返回突破信息列表"""
@@ -488,6 +498,12 @@ class SimulationEngine:
                 success = self.world.rules.promote_cultivation(character)
                 if success:
                     new_level = character.cultivation_level
+
+                    # 更新到数据库
+                    self.world.update_character(character.id, {
+                        'cultivation_level': new_level
+                    })
+
                     event_id = f"{self.game_time.get_timestamp_seed()}_promotion_{character.id}"
                     event = Event(
                         event_id=event_id,
@@ -577,21 +593,23 @@ class SimulationEngine:
         # 2. 检查随机触发事件
         random_events = self.event_library.get_events_by_trigger_type(EventTriggerType.RANDOM)
         for event_template in random_events:
-            if self.event_library.should_trigger_random_event(event_template, rng):
+            # 计算性格加成后的触发概率
+            final_probability = self._calculate_personality_bonus(event_template, rng)
+            if rng.random() < final_probability:
                 # 检查触发条件（如果有）
                 if event_template.trigger_conditions:
                     if not self.event_library.check_trigger_conditions(event_template, context):
                         continue
-                
+
                 event_id = f"{self.game_time.get_timestamp_seed()}_{event_template.event_id}_{len(events)}"
-                
+
                 # 选择地点和人物
                 location_id = self._select_location(event_template, rng)
                 char_ids = self._select_characters(event_template, rng)
-                
+
                 # 格式化描述
                 description = self._format_description(event_template, char_ids)
-                
+
                 event = Event(
                     event_id=event_id,
                     category=event_template.category,
@@ -652,6 +670,53 @@ class SimulationEngine:
                 char_ids = [char.id]
         
         return char_ids
+
+    def _calculate_personality_bonus(self, event_template, rng) -> float:
+        """
+        计算性格加成后的触发概率
+
+        Args:
+            event_template: 事件模板
+            rng: 随机数生成器
+
+        Returns:
+            float: 加成后的触发概率
+        """
+        from world.personality import Personality
+
+        base_probability = event_template.trigger_probability
+
+        # 如果事件没有指定可能的人物，则不应用性格加成
+        if not event_template.possible_characters:
+            return base_probability
+
+        # 选择可能参与事件的人物
+        potential_chars = event_template.possible_characters
+        if not potential_chars:
+            return base_probability
+
+        # 随机选择一个人物来计算加成
+        char_id = rng.choice(potential_chars)
+        character = self.world.get_character(char_id)
+
+        if not character:
+            return base_probability
+
+        # 创建性格对象
+        try:
+            personality = Personality.from_strings(
+                character.personality_moral,
+                character.personality_order
+            )
+        except:
+            return base_probability
+
+        # 获取事件标签加成
+        bonus_multiplier = personality.get_bonus_for_event(event_template.event_tags)
+
+        # 返回加成后的概率（不超过1.0）
+        final_probability = min(base_probability * bonus_multiplier, 1.0)
+        return final_probability
 
     def _format_description(self, event_template, char_ids: List[str]) -> str:
         """
@@ -735,29 +800,34 @@ class SimulationEngine:
 
         starting_year = self.game_time.year
 
-        days_in_month = {1: 31, 2: 28, 3: 31, 4: 30, 5: 31, 6: 30,
-                         7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31}
+        # 使用游戏时间系统定义的每月天数（30天）
+        days_per_month = GameTime.DAYS_OF_MONTH
 
         for month in range(1, 13):
             result["months"][str(month)] = {"days": {}}
 
-            for day in range(1, days_in_month[month] + 1):
+            for day in range(1, days_per_month + 1):
+                day_events = []
+                # 每天记录3个时间点的事件（辰时、午时、酉时）
                 for hour in [8, 12, 18]:
                     self.set_time(starting_year, month, day, hour)
+                    events = self.generate_events_at_current_time()
+                    if events:
+                        day_events.extend(events)
+                
+                if day_events:
+                    result["months"][str(month)]["days"][str(day)] = day_events
 
-                events = self.generate_events_at_current_time()
-                if events:
-                    result["months"][str(month)]["days"][str(day)] = events
-
-            self.set_time(starting_year, month, 28, 8)
-            self._advance_character_ages()
-            promotion_events = self._attempt_cultivation_promotion()
-            for prom in promotion_events:
-                result["promotions"].append({
-                    "character": prom.get("character_name", ""),
-                    "from": prom.get("old_level", ""),
-                    "to": prom.get("new_level", "")
-                })
+        # 年度更新：年龄+1和修为突破检查（只在年末执行一次）
+        self.set_time(starting_year, 12, 30, 8)
+        self._advance_character_ages()
+        promotion_events = self._attempt_cultivation_promotion()
+        for prom in promotion_events:
+            result["promotions"].append({
+                "character": prom.get("character_name", ""),
+                "from": prom.get("old_level", ""),
+                "to": prom.get("new_level", "")
+            })
 
         self.set_time(starting_year + 1, 1, 1, 8)
         return result

@@ -16,16 +16,27 @@ class SimulationApp:
     整合三层架构，提供用户交互界面
     """
 
-    def __init__(self):
+    def __init__(self, init_database: bool = True):
+        # 初始化数据库（如果需要）
+        if init_database:
+            self._init_database()
+
         # 初始化三层架构
         self.world = WorldDefinition("青溪镇")
-        self.engine = SimulationEngine(self.world)
+        self.engine = SimulationEngine(self.world, use_database=True)
         self.narrator = Narrator(self.world)
 
         self.running = True
 
         # 加载已保存的游戏状态
         self._load_game_state()
+
+    def _init_database(self):
+        """初始化数据库并播种数据"""
+        from database import get_database, DataSeeder
+        db = get_database()
+        seeder = DataSeeder(db)
+        seeder.seed_all()
 
     def _load_game_state(self):
         """加载游戏状态"""

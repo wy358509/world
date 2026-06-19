@@ -1,16 +1,19 @@
 """
 事件库系统模块 - Event Library System
 定义事件模板、触发条件和触发概率
+支持从数据库加载
 """
+import json
 from pydantic import BaseModel
-from typing import List, Dict, Optional, Callable, Any
+from typing import List, Dict, Optional, Any
 from enum import Enum
+from database import get_database, EventTemplateRepository
 
 
 class EventTriggerType(Enum):
     """
     事件触发类型枚举
-    
+
     Attributes:
         MANDATORY: 必定触发事件
         RANDOM: 随机触发事件
@@ -22,7 +25,7 @@ class EventTriggerType(Enum):
 class EventCondition(BaseModel):
     """
     事件触发条件
-    
+
     Attributes:
         condition_type (str): 条件类型（time/character/location/faction）
         condition_key (str): 条件键名
@@ -36,7 +39,7 @@ class EventCondition(BaseModel):
 class EventTemplate(BaseModel):
     """
     事件模板
-    
+
     Attributes:
         event_id (str): 事件模板ID
         category (str): 事件分类
@@ -48,6 +51,7 @@ class EventTemplate(BaseModel):
         importance (int): 事件重要性（1-5）
         possible_locations (List): 可能发生的地点列表
         possible_characters (List): 可能涉及的人物列表
+        event_tags (List[str]): 事件标签，影响性格加成
     """
     event_id: str
     category: str
@@ -59,29 +63,112 @@ class EventTemplate(BaseModel):
     importance: int = 2
     possible_locations: List[str] = []
     possible_characters: List[str] = []
+    event_tags: List[str] = []
 
 
 class EventLibrary:
     """
     事件库类
     管理所有事件模板，提供事件查询和触发判定
-    
+    从数据库加载事件模板
+
     Attributes:
         mandatory_events (Dict): 必定触发事件字典
         random_events (Dict): 随机触发事件字典
     """
-    
+
     def __init__(self):
         """初始化事件库"""
         self.mandatory_events: Dict[str, EventTemplate] = {}
         self.random_events: Dict[str, EventTemplate] = {}
-        self._initialize_default_events()
-    
+        self.template_repo = EventTemplateRepository(get_database())
+        self._load_from_database()
+
+    def _load_from_database(self):
+        """从数据库加载事件模板"""
+        templates = self.template_repo.get_all()
+
+        if not templates:
+            # 数据库为空，使用默认初始化
+            self._initialize_default_events()
+            # 并保存到数据库
+            self._save_to_database()
+        else:
+            # 从数据库加载
+            for tmpl in templates:
+                self._load_template(tmpl)
+
+    def _load_template(self, data: Dict):
+        """从字典加载单个模板"""
+        event_id = data.get('id', data.get('event_id', ''))
+        if not event_id:
+            return
+
+        trigger_type_str = data.get('trigger_type', 'RANDOM')
+        trigger_type = EventTriggerType.MANDATORY if trigger_type_str == 'MANDATORY' else EventTriggerType.RANDOM
+
+        # 解析possible_locations和possible_characters
+        possible_locations = data.get('possible_locations', [])
+        if isinstance(possible_locations, str):
+            try:
+                possible_locations = json.loads(possible_locations)
+            except:
+                possible_locations = []
+
+        possible_characters = data.get('possible_characters', [])
+        if isinstance(possible_characters, str):
+            try:
+                possible_characters = json.loads(possible_characters)
+            except:
+                possible_characters = []
+
+        event_tags = data.get('event_tags', [])
+        if isinstance(event_tags, str):
+            try:
+                event_tags = json.loads(event_tags)
+            except:
+                event_tags = []
+
+        template = EventTemplate(
+            event_id=event_id,
+            category=data.get('category', ''),
+            title=data.get('title', ''),
+            description_template=data.get('description_template', ''),
+            trigger_type=trigger_type,
+            trigger_probability=data.get('trigger_probability', 0.3),
+            trigger_conditions=[],  # 数据库存储时不保留复杂条件
+            importance=data.get('importance', 2),
+            possible_locations=possible_locations,
+            possible_characters=possible_characters,
+            event_tags=event_tags
+        )
+
+        if trigger_type == EventTriggerType.MANDATORY:
+            self.mandatory_events[event_id] = template
+        else:
+            self.random_events[event_id] = template
+
+    def _save_to_database(self):
+        """保存所有模板到数据库"""
+        for tmpl in list(self.mandatory_events.values()) + list(self.random_events.values()):
+            self.template_repo.create({
+                'id': tmpl.event_id,
+                'category': tmpl.category,
+                'title': tmpl.title,
+                'description_template': tmpl.description_template,
+                'trigger_type': tmpl.trigger_type.value,
+                'trigger_probability': tmpl.trigger_probability,
+                'importance': tmpl.importance,
+                'possible_locations': json.dumps(tmpl.possible_locations),
+                'possible_characters': json.dumps(tmpl.possible_characters),
+                'event_tags': json.dumps(tmpl.event_tags)
+            })
+
     def _initialize_default_events(self):
-        """初始化默认事件模板"""
-        
+        """初始化默认事件模板（备用）"""
+
         # ==================== 必定触发事件 ====================
-        
+
         # 年度事件
         self.add_mandatory_event(EventTemplate(
             event_id="yearly_cultivation_check",
@@ -93,9 +180,10 @@ class EventLibrary:
                 EventCondition(condition_type="time", condition_key="month", condition_value=12),
                 EventCondition(condition_type="time", condition_key="day", condition_value=28)
             ],
-            importance=5
+            importance=5,
+            event_tags=["修炼相关"]
         ))
-        
+
         # 季节事件
         self.add_mandatory_event(EventTemplate(
             event_id="spring_start",
@@ -106,9 +194,10 @@ class EventLibrary:
             trigger_conditions=[
                 EventCondition(condition_type="time", condition_key="month", condition_value=1)
             ],
-            importance=3
+            importance=3,
+            event_tags=["日常活动"]
         ))
-        
+
         self.add_mandatory_event(EventTemplate(
             event_id="summer_start",
             category="季节变化",
@@ -118,9 +207,10 @@ class EventLibrary:
             trigger_conditions=[
                 EventCondition(condition_type="time", condition_key="month", condition_value=4)
             ],
-            importance=3
+            importance=3,
+            event_tags=["日常活动"]
         ))
-        
+
         self.add_mandatory_event(EventTemplate(
             event_id="autumn_start",
             category="季节变化",
@@ -130,9 +220,10 @@ class EventLibrary:
             trigger_conditions=[
                 EventCondition(condition_type="time", condition_key="month", condition_value=7)
             ],
-            importance=3
+            importance=3,
+            event_tags=["日常活动"]
         ))
-        
+
         self.add_mandatory_event(EventTemplate(
             event_id="winter_start",
             category="季节变化",
@@ -142,12 +233,13 @@ class EventLibrary:
             trigger_conditions=[
                 EventCondition(condition_type="time", condition_key="month", condition_value=10)
             ],
-            importance=3
+            importance=3,
+            event_tags=["修炼相关"]
         ))
-        
+
         # ==================== 随机触发事件 ====================
-        
-        # 日常活动类（高概率）
+
+        # 日常活动类
         self.add_random_event(EventTemplate(
             event_id="daily_chat",
             category="日常活动",
@@ -156,9 +248,10 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.4,
             possible_locations=["town_center"],
-            importance=1
+            importance=1,
+            event_tags=["日常活动", "社交互动"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="market_bustle",
             category="日常活动",
@@ -167,9 +260,10 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.35,
             possible_locations=["market"],
-            importance=1
+            importance=1,
+            event_tags=["日常活动", "商业交易"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="children_play",
             category="日常活动",
@@ -177,10 +271,11 @@ class EventLibrary:
             description_template="巷子里传来孩子们嬉戏的笑声。",
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.3,
-            importance=1
+            importance=1,
+            event_tags=["日常活动"]
         ))
-        
-        # 修炼相关类（中等概率）
+
+        # 修炼相关类
         self.add_random_event(EventTemplate(
             event_id="cultivation_spar",
             category="修炼相关",
@@ -190,9 +285,10 @@ class EventLibrary:
             trigger_probability=0.25,
             possible_locations=["training_ground"],
             possible_characters=["xuanyuan_qing", "lin_chen", "zhao_tiedao"],
-            importance=2
+            importance=2,
+            event_tags=["修炼相关", "冲突事件"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="meditation",
             category="修炼相关",
@@ -202,9 +298,10 @@ class EventLibrary:
             trigger_probability=0.2,
             possible_locations=["temple"],
             possible_characters=["xuanyuan_qing", "lin_chen"],
-            importance=2
+            importance=2,
+            event_tags=["修炼相关"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="spirit_garden_collect",
             category="修炼相关",
@@ -213,10 +310,11 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.15,
             possible_locations=["spirit_garden"],
-            importance=2
+            importance=2,
+            event_tags=["修炼相关"]
         ))
-        
-        # 商业交易类（中等概率）
+
+        # 商业交易类
         self.add_random_event(EventTemplate(
             event_id="spirit_stone_trade",
             category="商业交易",
@@ -225,9 +323,10 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.2,
             possible_locations=["guild"],
-            importance=2
+            importance=2,
+            event_tags=["商业交易", "自利事件"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="buy_pills",
             category="商业交易",
@@ -237,9 +336,10 @@ class EventLibrary:
             trigger_probability=0.15,
             possible_locations=["alchemist"],
             possible_characters=["xuanyuan_qing", "lin_chen", "zhao_tiedao"],
-            importance=2
+            importance=2,
+            event_tags=["商业交易", "修炼相关"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="custom_weapon",
             category="商业交易",
@@ -248,10 +348,11 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.1,
             possible_locations=["blacksmith"],
-            importance=2
+            importance=2,
+            event_tags=["商业交易", "自利事件"]
         ))
-        
-        # 社交互动类（中等概率）
+
+        # 社交互动类
         self.add_random_event(EventTemplate(
             event_id="friends_meet",
             category="社交互动",
@@ -260,9 +361,10 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.25,
             possible_locations=["inn"],
-            importance=2
+            importance=2,
+            event_tags=["社交互动", "善行事件"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="guild_discussion",
             category="社交互动",
@@ -271,9 +373,10 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.2,
             possible_locations=["guild"],
-            importance=2
+            importance=2,
+            event_tags=["社交互动", "修炼相关"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="river_wash",
             category="社交互动",
@@ -282,10 +385,11 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.15,
             possible_locations=["river"],
-            importance=1
+            importance=1,
+            event_tags=["日常活动", "社交互动"]
         ))
-        
-        # 突发事件类（低概率）
+
+        # 突发事件类
         self.add_random_event(EventTemplate(
             event_id="spirit_beast_appear",
             category="突发事件",
@@ -294,9 +398,10 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.05,
             possible_locations=["mine"],
-            importance=4
+            importance=4,
+            event_tags=["突发事件", "意外事件"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="treasure_found",
             category="突发事件",
@@ -305,9 +410,10 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.03,
             possible_locations=["river", "spirit_garden"],
-            importance=4
+            importance=4,
+            event_tags=["突发事件", "意外事件", "善行事件"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="faction_conflict",
             category="突发事件",
@@ -316,9 +422,10 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.02,
             possible_locations=["guild"],
-            importance=5
+            importance=5,
+            event_tags=["突发事件", "冲突事件", "权谋事件"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="traveler_arrive",
             category="突发事件",
@@ -327,10 +434,11 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.08,
             possible_locations=["gate", "inn"],
-            importance=3
+            importance=3,
+            event_tags=["突发事件", "意外事件"]
         ))
-        
-        # 经济相关类（低概率）
+
+        # 经济事件类
         self.add_random_event(EventTemplate(
             event_id="price_fluctuation",
             category="经济事件",
@@ -339,9 +447,10 @@ class EventLibrary:
             trigger_type=EventTriggerType.RANDOM,
             trigger_probability=0.1,
             possible_locations=["market"],
-            importance=2
+            importance=2,
+            event_tags=["经济事件", "自利事件"]
         ))
-        
+
         self.add_random_event(EventTemplate(
             event_id="merchant_deal",
             category="经济事件",
@@ -351,141 +460,70 @@ class EventLibrary:
             trigger_probability=0.05,
             possible_locations=["inn", "market"],
             possible_characters=["shen_wancai"],
-            importance=3
+            importance=3,
+            event_tags=["经济事件", "商业交易", "自利事件"]
         ))
-    
+
     def add_mandatory_event(self, event: EventTemplate):
-        """
-        添加必定触发事件
-        
-        Args:
-            event: 事件模板对象
-        """
+        """添加必定触发事件"""
         self.mandatory_events[event.event_id] = event
-    
+
     def add_random_event(self, event: EventTemplate):
-        """
-        添加随机触发事件
-        
-        Args:
-            event: 事件模板对象
-        """
+        """添加随机触发事件"""
         self.random_events[event.event_id] = event
-    
+
     def get_mandatory_events(self) -> Dict[str, EventTemplate]:
-        """
-        获取所有必定触发事件
-        
-        Returns:
-            Dict[str, EventTemplate]: 必定触发事件字典
-        """
+        """获取所有必定触发事件"""
         return self.mandatory_events
-    
+
     def get_random_events(self) -> Dict[str, EventTemplate]:
-        """
-        获取所有随机触发事件
-        
-        Returns:
-            Dict[str, EventTemplate]: 随机触发事件字典
-        """
+        """获取所有随机触发事件"""
         return self.random_events
-    
+
     def get_all_events(self) -> Dict[str, EventTemplate]:
-        """
-        获取所有事件
-        
-        Returns:
-            Dict[str, EventTemplate]: 所有事件字典
-        """
+        """获取所有事件"""
         return {**self.mandatory_events, **self.random_events}
-    
+
     def get_events_by_category(self, category: str) -> List[EventTemplate]:
-        """
-        按分类获取事件
-        
-        Args:
-            category: 事件分类
-            
-        Returns:
-            List[EventTemplate]: 该分类的事件列表
-        """
+        """按分类获取事件"""
         all_events = self.get_all_events()
         return [e for e in all_events.values() if e.category == category]
-    
+
     def get_events_by_trigger_type(self, trigger_type: EventTriggerType) -> List[EventTemplate]:
-        """
-        按触发类型获取事件
-        
-        Args:
-            trigger_type: 触发类型
-            
-        Returns:
-            List[EventTemplate]: 该触发类型的事件列表
-        """
+        """按触发类型获取事件"""
         if trigger_type == EventTriggerType.MANDATORY:
             return list(self.mandatory_events.values())
         else:
             return list(self.random_events.values())
-    
+
     def check_trigger_conditions(self, event: EventTemplate, context: Dict) -> bool:
-        """
-        检查事件触发条件
-        
-        Args:
-            event: 事件模板
-            context: 当前上下文（包含时间、地点、人物等信息）
-            
-        Returns:
-            bool: 是否满足触发条件
-        """
+        """检查事件触发条件"""
         for condition in event.trigger_conditions:
             condition_value = context.get(condition.condition_type, {})
             actual_value = condition_value.get(condition.condition_key)
-            
+
             if actual_value != condition.condition_value:
                 return False
-        
+
         return True
-    
+
     def should_trigger_random_event(self, event: EventTemplate, rng) -> bool:
-        """
-        判断随机事件是否触发
-        
-        Args:
-            event: 事件模板
-            rng: 随机数生成器
-            
-        Returns:
-            bool: 是否触发
-        """
+        """判断随机事件是否触发"""
         if event.trigger_type != EventTriggerType.RANDOM:
             return False
-        
+
         return rng.random() < event.trigger_probability
-    
+
     def get_applicable_mandatory_events(self, context: Dict) -> List[EventTemplate]:
-        """
-        获取当前条件下适用的必定触发事件
-        
-        Args:
-            context: 当前上下文
-            
-        Returns:
-            List[EventTemplate]: 适用的事件列表
-        """
+        """获取当前条件下适用的必定触发事件"""
         applicable = []
         for event in self.mandatory_events.values():
             if self.check_trigger_conditions(event, context):
                 applicable.append(event)
         return applicable
-    
+
     def get_event_count(self) -> Dict[str, int]:
-        """
-        获取事件数量统计
-        
-        Returns:
-            Dict[str, int]: 各类事件数量
-        """
+        """获取事件数量统计"""
         return {
             "mandatory_count": len(self.mandatory_events),
             "random_count": len(self.random_events),
@@ -494,10 +532,5 @@ class EventLibrary:
 
 
 def create_default_event_library() -> EventLibrary:
-    """
-    创建默认事件库实例
-    
-    Returns:
-        EventLibrary: 事件库实例
-    """
+    """创建事件库实例"""
     return EventLibrary()
