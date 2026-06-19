@@ -1,0 +1,1785 @@
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 15, 'TestPerspectiveSwitching.test_initial_perspective_is_omniscient')
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 26, 'TestPerspectiveSwitching.test_switch_to_bystander_perspective')
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 39, 'TestPerspectiveSwitching.test_switch_to_character_perspective')
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 53, 'TestPerspectiveSwitching.test_switch_to_location_perspective')
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 67, 'TestPerspectiveSwitching.test_invalid_perspective_type_raises_error')
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 79, 'TestPerspectiveSwitching.test_invalid_character_id_raises_error')
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 91, 'TestPerspectiveSwitching.test_invalid_location_id_raises_error')
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 109, 'TestEventMultiPerspectiveDescription.test_omniscient_view_returns_complete_description')
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 129, 'TestEventMultiPerspectiveDescription.test_bystander_view_returns_bystander_description')
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 146, 'TestEventMultiPerspectiveDescription.test_character_view_returns_character_perspective_description')
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 178, 'TestEventMultiPerspectiveDescription.test_location_view_returns_location_perspective_description')
+2026-06-18 22:35:08 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 196, 'TestEventMultiPerspectiveDescription.test_location_view_different_location_returns_limited_info')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 22:35:12 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+错误类型: AttributeError
+错误消息: 'NoneType' object has no attribute 'get_all_factions'
+额外信息:
+  测试文件: tests\unit\test_world_definition.py
+  测试函数: test_factions_count
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_world_definition.py:87: in test_factions_count
+    all_factions = world_definition.get_all_factions()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+world\world_definition.py:96: in get_all_factions
+    return self.factions.get_all_factions()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_all_factions'
+============================================================
+
+2026-06-18 22:35:12 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+错误类型: AttributeError
+错误消息: 'NoneType' object has no attribute 'get_faction'
+额外信息:
+  测试文件: tests\unit\test_world_definition.py
+  测试函数: test_faction_data_structure
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_world_definition.py:97: in test_faction_data_structure
+    faction = world_definition.get_faction("qingxuan")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+world\world_definition.py:80: in get_faction
+    return self.factions.get_faction(faction_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_faction'
+============================================================
+
+2026-06-18 22:35:12 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+错误类型: AttributeError
+错误消息: 'NoneType' object has no attribute 'get_faction'
+额外信息:
+  测试文件: tests\unit\test_world_definition.py
+  测试函数: test_get_faction_method
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_world_definition.py:116: in test_get_faction_method
+    faction = world_definition.get_faction("shen_jia")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+world\world_definition.py:80: in get_faction
+    return self.factions.get_faction(faction_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_faction'
+============================================================
+
+2026-06-18 22:35:12 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+错误类型: AttributeError
+错误消息: 'NoneType' object has no attribute 'get_faction'
+额外信息:
+  测试文件: tests\unit\test_world_definition.py
+  测试函数: test_faction_relationships
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_world_definition.py:130: in test_faction_relationships
+    faction = world_definition.get_faction("qingxuan")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+world\world_definition.py:80: in get_faction
+    return self.factions.get_faction(faction_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_faction'
+============================================================
+
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 22:35:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 22:35:47 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 23, 'TestGameTime.test_initial_time_setting')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 34, 'TestGameTime.test_custom_initial_time')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 46, 'TestGameTime.test_advance_hour_basic')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 59, 'TestGameTime.test_advance_hour_cross_day')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 74, 'TestGameTime.test_advance_hour_cross_month')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 89, 'TestGameTime.test_advance_hour_cross_year')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 104, 'TestGameTime.test_advance_day_basic')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 116, 'TestGameTime.test_advance_day_cross_month')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 130, 'TestGameTime.test_advance_day_cross_year')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 144, 'TestGameTime.test_advance_month_basic')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 155, 'TestGameTime.test_advance_month_cross_year')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 168, 'TestGameTime.test_set_time')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 181, 'TestGameTime.test_get_timestamp_seed')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 192, 'TestGameTime.test_get_timestamp_seed_different_times')
+2026-06-18 22:36:59 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_simulation_engine.py', 205, 'TestGameTime.test_format_time_long')
+错误类型: AssertionError
+错误消息: assert '\u8fb0\u65f6' in '328\u5e741\u67081\u65e5 \u672a\u65f6'
+额外信息:
+  测试文件: tests\unit\test_simulation_engine.py
+  测试函数: test_format_time_long
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_simulation_engine.py:216: in test_format_time_long
+    assert "辰时" in formatted  # 8点对应辰时
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert '\u8fb0\u65f6' in '328\u5e741\u67081\u65e5 \u672a\u65f6'
+============================================================
+
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 217, 'TestGameTime.test_format_time_short')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 228, 'TestGameTime.test_get_season_spring')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 238, 'TestGameTime.test_get_season_summer')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 248, 'TestGameTime.test_get_season_autumn')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 258, 'TestGameTime.test_get_season_winter')
+2026-06-18 22:36:59 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_simulation_engine.py', 268, 'TestGameTime.test_get_time_period')
+错误类型: AssertionError
+错误消息: assert '未时' == '辰时'
+  
+  [0m[91m- 辰时[39;49;00m[90m[39;49;00m
+  [92m+ 未时[39;49;00m[90m[39;49;00m
+额外信息:
+  测试文件: tests\unit\test_simulation_engine.py
+  测试函数: test_get_time_period
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_simulation_engine.py:285: in test_get_time_period
+    assert game_time.get_time_period() == expected_period
+E   AssertionError: assert '未时' == '辰时'
+E     
+E     [0m[91m- 辰时[39;49;00m[90m[39;49;00m
+E     [92m+ 未时[39;49;00m[90m[39;49;00m
+============================================================
+
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 286, 'TestGameTime.test_to_dict')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 299, 'TestGameTime.test_from_dict')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 313, 'TestGameTime.test_from_dict_with_defaults')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 335, 'TestDeterministicRandom.test_same_seed_same_sequence')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 348, 'TestDeterministicRandom.test_different_seed_different_sequence')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 363, 'TestDeterministicRandom.test_random_range')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 373, 'TestDeterministicRandom.test_choice_basic')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 384, 'TestDeterministicRandom.test_choice_deterministic')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 398, 'TestDeterministicRandom.test_choice_empty_sequence')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 407, 'TestDeterministicRandom.test_randint_range')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 417, 'TestDeterministicRandom.test_randint_deterministic')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 429, 'TestDeterministicRandom.test_randint_single_value')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 439, 'TestDeterministicRandom.test_shuffle_basic')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 453, 'TestDeterministicRandom.test_shuffle_deterministic')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 469, 'TestDeterministicRandom.test_shuffle_empty_sequence')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 478, 'TestDeterministicRandom.test_shuffle_single_element')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 495, 'TestEvent.test_event_creation')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 513, 'TestEvent.test_event_creation_with_custom_time')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 545, 'TestEvent.test_to_dict')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 565, 'TestEvent.test_from_dict')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 599, 'TestEvent.test_get_omniscient_view')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 619, 'TestEvent.test_get_omniscient_view_unknown_location')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 630, 'TestEvent.test_get_omniscient_view_no_characters')
+2026-06-18 22:36:59 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 641, 'TestEvent.test_event_round_trip')
+2026-06-18 22:37:07 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_simulation_engine.py', 670, 'TestEventStorage.test_save_event')
+错误类型: NameError
+错误消息: name 'os' is not defined
+额外信息:
+  测试文件: tests\unit\test_simulation_engine.py
+  测试函数: test_save_event
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_simulation_engine.py:685: in test_save_event
+    event_storage.save_event(event)
+simulation\simulation_engine.py:301: in save_event
+    if os.path.exists(filename):
+       ^^
+E   NameError: name 'os' is not defined. Did you forget to import 'os'
+============================================================
+
+2026-06-18 22:37:07 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_simulation_engine.py', 697, 'TestEventStorage.test_save_multiple_events_same_year')
+错误类型: NameError
+错误消息: name 'os' is not defined
+额外信息:
+  测试文件: tests\unit\test_simulation_engine.py
+  测试函数: test_save_multiple_events_same_year
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_simulation_engine.py:708: in test_save_multiple_events_same_year
+    event_storage.save_event(event1)
+simulation\simulation_engine.py:301: in save_event
+    if os.path.exists(filename):
+       ^^
+E   NameError: name 'os' is not defined. Did you forget to import 'os'
+============================================================
+
+2026-06-18 22:37:07 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_simulation_engine.py', 714, 'TestEventStorage.test_save_events_different_years')
+错误类型: NameError
+错误消息: name 'os' is not defined
+额外信息:
+  测试文件: tests\unit\test_simulation_engine.py
+  测试函数: test_save_events_different_years
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_simulation_engine.py:724: in test_save_events_different_years
+    event_storage.save_event(event1)
+simulation\simulation_engine.py:301: in save_event
+    if os.path.exists(filename):
+       ^^
+E   NameError: name 'os' is not defined. Did you forget to import 'os'
+============================================================
+
+2026-06-18 22:37:07 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 734, 'TestEventStorage.test_load_events_empty')
+2026-06-18 22:37:07 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_simulation_engine.py', 743, 'TestEventStorage.test_load_events')
+错误类型: NameError
+错误消息: name 'os' is not defined
+额外信息:
+  测试文件: tests\unit\test_simulation_engine.py
+  测试函数: test_load_events
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_simulation_engine.py:760: in test_load_events
+    event_storage.save_event(event)
+simulation\simulation_engine.py:301: in save_event
+    if os.path.exists(filename):
+       ^^
+E   NameError: name 'os' is not defined. Did you forget to import 'os'
+============================================================
+
+2026-06-18 22:37:07 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_simulation_engine.py', 767, 'TestEventStorage.test_get_events_at_time')
+错误类型: NameError
+错误消息: name 'os' is not defined
+额外信息:
+  测试文件: tests\unit\test_simulation_engine.py
+  测试函数: test_get_events_at_time
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_simulation_engine.py:779: in test_get_events_at_time
+    event_storage.save_event(event1)
+simulation\simulation_engine.py:301: in save_event
+    if os.path.exists(filename):
+       ^^
+E   NameError: name 'os' is not defined. Did you forget to import 'os'
+============================================================
+
+2026-06-18 22:37:07 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 792, 'TestEventStorage.test_get_events_at_time_empty')
+2026-06-18 22:37:08 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_simulation_engine.py', 803, 'TestEventStorage.test_get_stored_years')
+错误类型: NameError
+错误消息: name 'os' is not defined
+额外信息:
+  测试文件: tests\unit\test_simulation_engine.py
+  测试函数: test_get_stored_years
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_simulation_engine.py:811: in test_get_stored_years
+    event_storage.save_event(event_factory(event_id="e1", year=328, month=1, day=1, hour=8))
+simulation\simulation_engine.py:301: in save_event
+    if os.path.exists(filename):
+       ^^
+E   NameError: name 'os' is not defined. Did you forget to import 'os'
+============================================================
+
+2026-06-18 22:37:08 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 823, 'TestEventStorage.test_get_stored_years_empty')
+2026-06-18 22:37:08 - ERROR - 
+============================================================
+测试名称: ('tests\\unit\\test_simulation_engine.py', 832, 'TestEventStorage.test_clear_all')
+错误类型: NameError
+错误消息: name 'os' is not defined
+额外信息:
+  测试文件: tests\unit\test_simulation_engine.py
+  测试函数: test_clear_all
+  失败阶段: call
+
+堆栈跟踪:
+tests\unit\test_simulation_engine.py:840: in test_clear_all
+    event_storage.save_event(event_factory(event_id="e1", year=328, month=1, day=1, hour=8))
+simulation\simulation_engine.py:301: in save_event
+    if os.path.exists(filename):
+       ^^
+E   NameError: name 'os' is not defined. Did you forget to import 'os'
+============================================================
+
+2026-06-18 22:37:08 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 857, 'TestGameStateStorage.test_save_state')
+2026-06-18 22:37:08 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 880, 'TestGameStateStorage.test_load_state')
+2026-06-18 22:37:08 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 897, 'TestGameStateStorage.test_load_state_not_exists')
+2026-06-18 22:37:08 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 906, 'TestGameStateStorage.test_clear_state')
+2026-06-18 22:37:08 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 926, 'TestGameStateStorage.test_state_round_trip')
+2026-06-18 22:37:08 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 941, 'TestGameStateStorage.test_overwrite_state')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 23, 'TestGameTime.test_initial_time_setting')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 34, 'TestGameTime.test_custom_initial_time')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 46, 'TestGameTime.test_advance_hour_basic')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 59, 'TestGameTime.test_advance_hour_cross_day')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 74, 'TestGameTime.test_advance_hour_cross_month')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 89, 'TestGameTime.test_advance_hour_cross_year')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 104, 'TestGameTime.test_advance_day_basic')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 116, 'TestGameTime.test_advance_day_cross_month')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 130, 'TestGameTime.test_advance_day_cross_year')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 144, 'TestGameTime.test_advance_month_basic')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 155, 'TestGameTime.test_advance_month_cross_year')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 168, 'TestGameTime.test_set_time')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 181, 'TestGameTime.test_get_timestamp_seed')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 192, 'TestGameTime.test_get_timestamp_seed_different_times')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 205, 'TestGameTime.test_format_time_long')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 217, 'TestGameTime.test_format_time_short')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 228, 'TestGameTime.test_get_season_spring')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 238, 'TestGameTime.test_get_season_summer')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 248, 'TestGameTime.test_get_season_autumn')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 258, 'TestGameTime.test_get_season_winter')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 268, 'TestGameTime.test_get_time_period')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 286, 'TestGameTime.test_to_dict')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 299, 'TestGameTime.test_from_dict')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 313, 'TestGameTime.test_from_dict_with_defaults')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 335, 'TestDeterministicRandom.test_same_seed_same_sequence')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 348, 'TestDeterministicRandom.test_different_seed_different_sequence')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 363, 'TestDeterministicRandom.test_random_range')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 373, 'TestDeterministicRandom.test_choice_basic')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 384, 'TestDeterministicRandom.test_choice_deterministic')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 398, 'TestDeterministicRandom.test_choice_empty_sequence')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 407, 'TestDeterministicRandom.test_randint_range')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 417, 'TestDeterministicRandom.test_randint_deterministic')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 429, 'TestDeterministicRandom.test_randint_single_value')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 439, 'TestDeterministicRandom.test_shuffle_basic')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 453, 'TestDeterministicRandom.test_shuffle_deterministic')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 469, 'TestDeterministicRandom.test_shuffle_empty_sequence')
+2026-06-18 22:38:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 478, 'TestDeterministicRandom.test_shuffle_single_element')
+2026-06-18 22:38:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 495, 'TestEvent.test_event_creation')
+2026-06-18 22:38:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 513, 'TestEvent.test_event_creation_with_custom_time')
+2026-06-18 22:38:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 545, 'TestEvent.test_to_dict')
+2026-06-18 22:38:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 565, 'TestEvent.test_from_dict')
+2026-06-18 22:38:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 599, 'TestEvent.test_get_omniscient_view')
+2026-06-18 22:38:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 619, 'TestEvent.test_get_omniscient_view_unknown_location')
+2026-06-18 22:38:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 630, 'TestEvent.test_get_omniscient_view_no_characters')
+2026-06-18 22:38:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 641, 'TestEvent.test_event_round_trip')
+2026-06-18 22:38:16 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 670, 'TestEventStorage.test_save_event')
+2026-06-18 22:38:16 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 697, 'TestEventStorage.test_save_multiple_events_same_year')
+2026-06-18 22:38:16 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 714, 'TestEventStorage.test_save_events_different_years')
+2026-06-18 22:38:16 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 734, 'TestEventStorage.test_load_events_empty')
+2026-06-18 22:38:16 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 743, 'TestEventStorage.test_load_events')
+2026-06-18 22:38:16 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 767, 'TestEventStorage.test_get_events_at_time')
+2026-06-18 22:38:16 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 792, 'TestEventStorage.test_get_events_at_time_empty')
+2026-06-18 22:38:16 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 803, 'TestEventStorage.test_get_stored_years')
+2026-06-18 22:38:17 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 823, 'TestEventStorage.test_get_stored_years_empty')
+2026-06-18 22:38:17 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 832, 'TestEventStorage.test_clear_all')
+2026-06-18 22:38:17 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 857, 'TestGameStateStorage.test_save_state')
+2026-06-18 22:38:17 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 880, 'TestGameStateStorage.test_load_state')
+2026-06-18 22:38:17 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 897, 'TestGameStateStorage.test_load_state_not_exists')
+2026-06-18 22:38:17 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 906, 'TestGameStateStorage.test_clear_state')
+2026-06-18 22:38:17 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 926, 'TestGameStateStorage.test_state_round_trip')
+2026-06-18 22:38:17 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 941, 'TestGameStateStorage.test_overwrite_state')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 79, 'TestSimulationAppInitialization.test_three_layer_architecture_initialization')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 117, 'TestSimulationAppInitialization.test_initial_perspective_is_omniscient')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 132, 'TestSimulationAppInitialization.test_default_behavior_without_stored_state')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 156, 'TestEventGenerationStorageRendering.test_generate_events_at_current_time')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 188, 'TestEventGenerationStorageRendering.test_events_stored_to_file')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 215, 'TestEventGenerationStorageRendering.test_deterministic_events_for_same_time')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 240, 'TestEventGenerationStorageRendering.test_event_rendering_different_perspectives')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 282, 'TestTimeAdvancementAndEventGeneration.test_advance_time_generates_new_events')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 310, 'TestTimeAdvancementAndEventGeneration.test_different_times_generate_different_events')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 340, 'TestTimeAdvancementAndEventGeneration.test_advance_time_multiple_hours')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 370, 'TestGameStateSaveAndLoad.test_save_game_state')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 401, 'TestGameStateSaveAndLoad.test_load_game_state')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 431, 'TestGameStateSaveAndLoad.test_reload_after_exit')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 470, 'TestGameStateSaveAndLoad.test_save_with_location_perspective')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 502, 'TestCompleteBusinessFlow.test_full_event_viewing_flow')
+2026-06-18 22:42:01 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 521, 'TestCompleteBusinessFlow.test_time_change_and_event_regeneration')
+2026-06-18 22:42:02 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 545, 'TestCompleteBusinessFlow.test_multiple_perspective_switches')
+2026-06-18 22:43:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 79, 'TestSimulationAppInitialization.test_three_layer_architecture_initialization')
+2026-06-18 22:43:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+2026-06-18 22:43:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 117, 'TestSimulationAppInitialization.test_initial_perspective_is_omniscient')
+2026-06-18 22:43:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 132, 'TestSimulationAppInitialization.test_default_behavior_without_stored_state')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 156, 'TestEventGenerationStorageRendering.test_generate_events_at_current_time')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 188, 'TestEventGenerationStorageRendering.test_events_stored_to_file')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 215, 'TestEventGenerationStorageRendering.test_deterministic_events_for_same_time')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 240, 'TestEventGenerationStorageRendering.test_event_rendering_different_perspectives')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 282, 'TestTimeAdvancementAndEventGeneration.test_advance_time_generates_new_events')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 310, 'TestTimeAdvancementAndEventGeneration.test_different_times_generate_different_events')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 340, 'TestTimeAdvancementAndEventGeneration.test_advance_time_multiple_hours')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 370, 'TestGameStateSaveAndLoad.test_save_game_state')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 401, 'TestGameStateSaveAndLoad.test_load_game_state')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 431, 'TestGameStateSaveAndLoad.test_reload_after_exit')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 470, 'TestGameStateSaveAndLoad.test_save_with_location_perspective')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 502, 'TestCompleteBusinessFlow.test_full_event_viewing_flow')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 521, 'TestCompleteBusinessFlow.test_time_change_and_event_regeneration')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 545, 'TestCompleteBusinessFlow.test_multiple_perspective_switches')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 15, 'TestPerspectiveSwitching.test_initial_perspective_is_omniscient')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 26, 'TestPerspectiveSwitching.test_switch_to_bystander_perspective')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 39, 'TestPerspectiveSwitching.test_switch_to_character_perspective')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 53, 'TestPerspectiveSwitching.test_switch_to_location_perspective')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 67, 'TestPerspectiveSwitching.test_invalid_perspective_type_raises_error')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 79, 'TestPerspectiveSwitching.test_invalid_character_id_raises_error')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 91, 'TestPerspectiveSwitching.test_invalid_location_id_raises_error')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 109, 'TestEventMultiPerspectiveDescription.test_omniscient_view_returns_complete_description')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 129, 'TestEventMultiPerspectiveDescription.test_bystander_view_returns_bystander_description')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 146, 'TestEventMultiPerspectiveDescription.test_character_view_returns_character_perspective_description')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 178, 'TestEventMultiPerspectiveDescription.test_location_view_returns_location_perspective_description')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 196, 'TestEventMultiPerspectiveDescription.test_location_view_different_location_returns_limited_info')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 23, 'TestGameTime.test_initial_time_setting')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 34, 'TestGameTime.test_custom_initial_time')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 46, 'TestGameTime.test_advance_hour_basic')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 59, 'TestGameTime.test_advance_hour_cross_day')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 74, 'TestGameTime.test_advance_hour_cross_month')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 89, 'TestGameTime.test_advance_hour_cross_year')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 104, 'TestGameTime.test_advance_day_basic')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 116, 'TestGameTime.test_advance_day_cross_month')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 130, 'TestGameTime.test_advance_day_cross_year')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 144, 'TestGameTime.test_advance_month_basic')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 155, 'TestGameTime.test_advance_month_cross_year')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 168, 'TestGameTime.test_set_time')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 181, 'TestGameTime.test_get_timestamp_seed')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 192, 'TestGameTime.test_get_timestamp_seed_different_times')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 205, 'TestGameTime.test_format_time_long')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 217, 'TestGameTime.test_format_time_short')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 228, 'TestGameTime.test_get_season_spring')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 238, 'TestGameTime.test_get_season_summer')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 248, 'TestGameTime.test_get_season_autumn')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 258, 'TestGameTime.test_get_season_winter')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 268, 'TestGameTime.test_get_time_period')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 286, 'TestGameTime.test_to_dict')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 299, 'TestGameTime.test_from_dict')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 313, 'TestGameTime.test_from_dict_with_defaults')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 335, 'TestDeterministicRandom.test_same_seed_same_sequence')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 348, 'TestDeterministicRandom.test_different_seed_different_sequence')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 363, 'TestDeterministicRandom.test_random_range')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 373, 'TestDeterministicRandom.test_choice_basic')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 384, 'TestDeterministicRandom.test_choice_deterministic')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 398, 'TestDeterministicRandom.test_choice_empty_sequence')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 407, 'TestDeterministicRandom.test_randint_range')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 417, 'TestDeterministicRandom.test_randint_deterministic')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 429, 'TestDeterministicRandom.test_randint_single_value')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 439, 'TestDeterministicRandom.test_shuffle_basic')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 453, 'TestDeterministicRandom.test_shuffle_deterministic')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 469, 'TestDeterministicRandom.test_shuffle_empty_sequence')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 478, 'TestDeterministicRandom.test_shuffle_single_element')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 495, 'TestEvent.test_event_creation')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 513, 'TestEvent.test_event_creation_with_custom_time')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 545, 'TestEvent.test_to_dict')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 565, 'TestEvent.test_from_dict')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 599, 'TestEvent.test_get_omniscient_view')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 619, 'TestEvent.test_get_omniscient_view_unknown_location')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 630, 'TestEvent.test_get_omniscient_view_no_characters')
+2026-06-18 22:43:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 641, 'TestEvent.test_event_round_trip')
+2026-06-18 22:44:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 670, 'TestEventStorage.test_save_event')
+2026-06-18 22:44:13 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 697, 'TestEventStorage.test_save_multiple_events_same_year')
+2026-06-18 22:44:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 714, 'TestEventStorage.test_save_events_different_years')
+2026-06-18 22:44:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 734, 'TestEventStorage.test_load_events_empty')
+2026-06-18 22:44:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 743, 'TestEventStorage.test_load_events')
+2026-06-18 22:44:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 767, 'TestEventStorage.test_get_events_at_time')
+2026-06-18 22:44:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 792, 'TestEventStorage.test_get_events_at_time_empty')
+2026-06-18 22:44:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 803, 'TestEventStorage.test_get_stored_years')
+2026-06-18 22:44:14 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 823, 'TestEventStorage.test_get_stored_years_empty')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 832, 'TestEventStorage.test_clear_all')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 857, 'TestGameStateStorage.test_save_state')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 880, 'TestGameStateStorage.test_load_state')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 897, 'TestGameStateStorage.test_load_state_not_exists')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 906, 'TestGameStateStorage.test_clear_state')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 926, 'TestGameStateStorage.test_state_round_trip')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 941, 'TestGameStateStorage.test_overwrite_state')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 22:44:15 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 79, 'TestSimulationAppInitialization.test_three_layer_architecture_initialization')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 117, 'TestSimulationAppInitialization.test_initial_perspective_is_omniscient')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 132, 'TestSimulationAppInitialization.test_default_behavior_without_stored_state')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 156, 'TestEventGenerationStorageRendering.test_generate_events_at_current_time')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 188, 'TestEventGenerationStorageRendering.test_events_stored_to_file')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 215, 'TestEventGenerationStorageRendering.test_deterministic_events_for_same_time')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 240, 'TestEventGenerationStorageRendering.test_event_rendering_different_perspectives')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 282, 'TestTimeAdvancementAndEventGeneration.test_advance_time_generates_new_events')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 310, 'TestTimeAdvancementAndEventGeneration.test_different_times_generate_different_events')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 340, 'TestTimeAdvancementAndEventGeneration.test_advance_time_multiple_hours')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 370, 'TestGameStateSaveAndLoad.test_save_game_state')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 401, 'TestGameStateSaveAndLoad.test_load_game_state')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 431, 'TestGameStateSaveAndLoad.test_reload_after_exit')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 470, 'TestGameStateSaveAndLoad.test_save_with_location_perspective')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 502, 'TestCompleteBusinessFlow.test_full_event_viewing_flow')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 521, 'TestCompleteBusinessFlow.test_time_change_and_event_regeneration')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 545, 'TestCompleteBusinessFlow.test_multiple_perspective_switches')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 15, 'TestPerspectiveSwitching.test_initial_perspective_is_omniscient')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 26, 'TestPerspectiveSwitching.test_switch_to_bystander_perspective')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 39, 'TestPerspectiveSwitching.test_switch_to_character_perspective')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 53, 'TestPerspectiveSwitching.test_switch_to_location_perspective')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 67, 'TestPerspectiveSwitching.test_invalid_perspective_type_raises_error')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 79, 'TestPerspectiveSwitching.test_invalid_character_id_raises_error')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 91, 'TestPerspectiveSwitching.test_invalid_location_id_raises_error')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 109, 'TestEventMultiPerspectiveDescription.test_omniscient_view_returns_complete_description')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 129, 'TestEventMultiPerspectiveDescription.test_bystander_view_returns_bystander_description')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 146, 'TestEventMultiPerspectiveDescription.test_character_view_returns_character_perspective_description')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 178, 'TestEventMultiPerspectiveDescription.test_location_view_returns_location_perspective_description')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 196, 'TestEventMultiPerspectiveDescription.test_location_view_different_location_returns_limited_info')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 23, 'TestGameTime.test_initial_time_setting')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 34, 'TestGameTime.test_custom_initial_time')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 46, 'TestGameTime.test_advance_hour_basic')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 59, 'TestGameTime.test_advance_hour_cross_day')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 74, 'TestGameTime.test_advance_hour_cross_month')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 89, 'TestGameTime.test_advance_hour_cross_year')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 104, 'TestGameTime.test_advance_day_basic')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 116, 'TestGameTime.test_advance_day_cross_month')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 130, 'TestGameTime.test_advance_day_cross_year')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 144, 'TestGameTime.test_advance_month_basic')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 155, 'TestGameTime.test_advance_month_cross_year')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 168, 'TestGameTime.test_set_time')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 181, 'TestGameTime.test_get_timestamp_seed')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 192, 'TestGameTime.test_get_timestamp_seed_different_times')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 205, 'TestGameTime.test_format_time_long')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 217, 'TestGameTime.test_format_time_short')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 228, 'TestGameTime.test_get_season_spring')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 238, 'TestGameTime.test_get_season_summer')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 248, 'TestGameTime.test_get_season_autumn')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 258, 'TestGameTime.test_get_season_winter')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 268, 'TestGameTime.test_get_time_period')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 286, 'TestGameTime.test_to_dict')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 299, 'TestGameTime.test_from_dict')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 313, 'TestGameTime.test_from_dict_with_defaults')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 335, 'TestDeterministicRandom.test_same_seed_same_sequence')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 348, 'TestDeterministicRandom.test_different_seed_different_sequence')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 363, 'TestDeterministicRandom.test_random_range')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 373, 'TestDeterministicRandom.test_choice_basic')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 384, 'TestDeterministicRandom.test_choice_deterministic')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 398, 'TestDeterministicRandom.test_choice_empty_sequence')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 407, 'TestDeterministicRandom.test_randint_range')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 417, 'TestDeterministicRandom.test_randint_deterministic')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 429, 'TestDeterministicRandom.test_randint_single_value')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 439, 'TestDeterministicRandom.test_shuffle_basic')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 453, 'TestDeterministicRandom.test_shuffle_deterministic')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 469, 'TestDeterministicRandom.test_shuffle_empty_sequence')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 478, 'TestDeterministicRandom.test_shuffle_single_element')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 495, 'TestEvent.test_event_creation')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 513, 'TestEvent.test_event_creation_with_custom_time')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 545, 'TestEvent.test_to_dict')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 565, 'TestEvent.test_from_dict')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 599, 'TestEvent.test_get_omniscient_view')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 619, 'TestEvent.test_get_omniscient_view_unknown_location')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 630, 'TestEvent.test_get_omniscient_view_no_characters')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 641, 'TestEvent.test_event_round_trip')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 670, 'TestEventStorage.test_save_event')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 697, 'TestEventStorage.test_save_multiple_events_same_year')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 714, 'TestEventStorage.test_save_events_different_years')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 734, 'TestEventStorage.test_load_events_empty')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 743, 'TestEventStorage.test_load_events')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 767, 'TestEventStorage.test_get_events_at_time')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 792, 'TestEventStorage.test_get_events_at_time_empty')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 803, 'TestEventStorage.test_get_stored_years')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 823, 'TestEventStorage.test_get_stored_years_empty')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 832, 'TestEventStorage.test_clear_all')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 857, 'TestGameStateStorage.test_save_state')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 880, 'TestGameStateStorage.test_load_state')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 897, 'TestGameStateStorage.test_load_state_not_exists')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 906, 'TestGameStateStorage.test_clear_state')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 926, 'TestGameStateStorage.test_state_round_trip')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 941, 'TestGameStateStorage.test_overwrite_state')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+2026-06-18 22:44:29 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 22:44:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 22:44:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 22:44:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 22:44:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 22:44:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 22:44:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 22:44:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 22:44:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 22:44:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 22:44:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
+2026-06-18 22:56:27 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 79, 'TestSimulationAppInitialization.test_three_layer_architecture_initialization')
+2026-06-18 22:56:27 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+错误类型: AssertionError
+错误消息: 初始日期应为 1
+assert 2 == 1
+ +  where 2 = <simulation.simulation_engine.GameTime object at 0x00000113C188A030>.day
+ +    where <simulation.simulation_engine.GameTime object at 0x00000113C188A030> = <simulation.simulation_engine.SimulationEngine object at 0x00000113C188BCB0>.game_time
+ +      where <simulation.simulation_engine.SimulationEngine object at 0x00000113C188BCB0> = <main.SimulationApp object at 0x00000113C18A3CB0>.engine
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_initial_time_setting
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:115: in test_initial_time_setting
+    assert app.engine.game_time.day == 1, "初始日期应为 1"
+E   AssertionError: 初始日期应为 1
+E   assert 2 == 1
+E    +  where 2 = <simulation.simulation_engine.GameTime object at 0x00000113C188A030>.day
+E    +    where <simulation.simulation_engine.GameTime object at 0x00000113C188A030> = <simulation.simulation_engine.SimulationEngine object at 0x00000113C188BCB0>.game_time
+E    +      where <simulation.simulation_engine.SimulationEngine object at 0x00000113C188BCB0> = <main.SimulationApp object at 0x00000113C18A3CB0>.engine
+============================================================
+
+2026-06-18 22:56:27 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 117, 'TestSimulationAppInitialization.test_initial_perspective_is_omniscient')
+错误类型: AssertionError
+错误消息: 初始视角应为上帝视角
+assert '地点视角' == '上帝视角'
+  
+  [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+  [92m+ 地点视角[39;49;00m[90m[39;49;00m
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_initial_perspective_is_omniscient
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:129: in test_initial_perspective_is_omniscient
+    assert app.narrator.current_perspective == "上帝视角", "初始视角应为上帝视角"
+E   AssertionError: 初始视角应为上帝视角
+E   assert '地点视角' == '上帝视角'
+E     
+E     [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+E     [92m+ 地点视角[39;49;00m[90m[39;49;00m
+============================================================
+
+2026-06-18 22:56:27 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 132, 'TestSimulationAppInitialization.test_default_behavior_without_stored_state')
+错误类型: AssertionError
+错误消息: 无存储状态时应使用默认视角
+assert '地点视角' == '上帝视角'
+  
+  [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+  [92m+ 地点视角[39;49;00m[90m[39;49;00m
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_default_behavior_without_stored_state
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:147: in test_default_behavior_without_stored_state
+    assert app.narrator.current_perspective == "上帝视角", "无存储状态时应使用默认视角"
+E   AssertionError: 无存储状态时应使用默认视角
+E   assert '地点视角' == '上帝视角'
+E     
+E     [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+E     [92m+ 地点视角[39;49;00m[90m[39;49;00m
+============================================================
+
+2026-06-18 22:56:27 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 156, 'TestEventGenerationStorageRendering.test_generate_events_at_current_time')
+2026-06-18 22:56:27 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 188, 'TestEventGenerationStorageRendering.test_events_stored_to_file')
+2026-06-18 22:56:27 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 215, 'TestEventGenerationStorageRendering.test_deterministic_events_for_same_time')
+2026-06-18 22:56:27 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 240, 'TestEventGenerationStorageRendering.test_event_rendering_different_perspectives')
+2026-06-18 22:56:27 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 282, 'TestTimeAdvancementAndEventGeneration.test_advance_time_generates_new_events')
+2026-06-18 22:56:27 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 310, 'TestTimeAdvancementAndEventGeneration.test_different_times_generate_different_events')
+2026-06-18 22:56:27 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 340, 'TestTimeAdvancementAndEventGeneration.test_advance_time_multiple_hours')
+错误类型: AssertionError
+错误消息: 应推进到第 2 天
+assert 3 == 2
+ +  where 3 = <simulation.simulation_engine.GameTime object at 0x00000113C18D5850>.day
+ +    where <simulation.simulation_engine.GameTime object at 0x00000113C18D5850> = <simulation.simulation_engine.SimulationEngine object at 0x00000113C18D5820>.game_time
+ +      where <simulation.simulation_engine.SimulationEngine object at 0x00000113C18D5820> = <main.SimulationApp object at 0x00000113C18D5880>.engine
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_advance_time_multiple_hours
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:354: in test_advance_time_multiple_hours
+    assert app.engine.game_time.day == 2, "应推进到第 2 天"
+E   AssertionError: 应推进到第 2 天
+E   assert 3 == 2
+E    +  where 3 = <simulation.simulation_engine.GameTime object at 0x00000113C18D5850>.day
+E    +    where <simulation.simulation_engine.GameTime object at 0x00000113C18D5850> = <simulation.simulation_engine.SimulationEngine object at 0x00000113C18D5820>.game_time
+E    +      where <simulation.simulation_engine.SimulationEngine object at 0x00000113C18D5820> = <main.SimulationApp object at 0x00000113C18D5880>.engine
+============================================================
+
+2026-06-18 22:56:27 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 370, 'TestGameStateSaveAndLoad.test_save_game_state')
+错误类型: AssertionError
+错误消息: 视角类型应正确保存
+assert '地点视角' == '上帝视角'
+  
+  [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+  [92m+ 地点视角[39;49;00m[90m[39;49;00m
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_save_game_state
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:400: in test_save_game_state
+    assert state["perspective"]["type"] == "上帝视角", "视角类型应正确保存"
+E   AssertionError: 视角类型应正确保存
+E   assert '地点视角' == '上帝视角'
+E     
+E     [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+E     [92m+ 地点视角[39;49;00m[90m[39;49;00m
+============================================================
+
+2026-06-18 22:56:27 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 401, 'TestGameStateSaveAndLoad.test_load_game_state')
+2026-06-18 22:56:27 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 431, 'TestGameStateSaveAndLoad.test_reload_after_exit')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 470, 'TestGameStateSaveAndLoad.test_save_with_location_perspective')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 502, 'TestCompleteBusinessFlow.test_full_event_viewing_flow')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 521, 'TestCompleteBusinessFlow.test_time_change_and_event_regeneration')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 545, 'TestCompleteBusinessFlow.test_multiple_perspective_switches')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 15, 'TestPerspectiveSwitching.test_initial_perspective_is_omniscient')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 26, 'TestPerspectiveSwitching.test_switch_to_bystander_perspective')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 39, 'TestPerspectiveSwitching.test_switch_to_character_perspective')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 53, 'TestPerspectiveSwitching.test_switch_to_location_perspective')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 67, 'TestPerspectiveSwitching.test_invalid_perspective_type_raises_error')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 79, 'TestPerspectiveSwitching.test_invalid_character_id_raises_error')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 91, 'TestPerspectiveSwitching.test_invalid_location_id_raises_error')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 109, 'TestEventMultiPerspectiveDescription.test_omniscient_view_returns_complete_description')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 129, 'TestEventMultiPerspectiveDescription.test_bystander_view_returns_bystander_description')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 146, 'TestEventMultiPerspectiveDescription.test_character_view_returns_character_perspective_description')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 178, 'TestEventMultiPerspectiveDescription.test_location_view_returns_location_perspective_description')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 196, 'TestEventMultiPerspectiveDescription.test_location_view_different_location_returns_limited_info')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 23, 'TestGameTime.test_initial_time_setting')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 34, 'TestGameTime.test_custom_initial_time')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 46, 'TestGameTime.test_advance_hour_basic')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 59, 'TestGameTime.test_advance_hour_cross_day')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 74, 'TestGameTime.test_advance_hour_cross_month')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 89, 'TestGameTime.test_advance_hour_cross_year')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 104, 'TestGameTime.test_advance_day_basic')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 116, 'TestGameTime.test_advance_day_cross_month')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 130, 'TestGameTime.test_advance_day_cross_year')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 144, 'TestGameTime.test_advance_month_basic')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 155, 'TestGameTime.test_advance_month_cross_year')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 168, 'TestGameTime.test_set_time')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 181, 'TestGameTime.test_get_timestamp_seed')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 192, 'TestGameTime.test_get_timestamp_seed_different_times')
+2026-06-18 22:56:28 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 205, 'TestGameTime.test_format_time_long')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 217, 'TestGameTime.test_format_time_short')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 228, 'TestGameTime.test_get_season_spring')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 238, 'TestGameTime.test_get_season_summer')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 248, 'TestGameTime.test_get_season_autumn')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 258, 'TestGameTime.test_get_season_winter')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 268, 'TestGameTime.test_get_time_period')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 286, 'TestGameTime.test_to_dict')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 299, 'TestGameTime.test_from_dict')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 313, 'TestGameTime.test_from_dict_with_defaults')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 335, 'TestDeterministicRandom.test_same_seed_same_sequence')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 348, 'TestDeterministicRandom.test_different_seed_different_sequence')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 363, 'TestDeterministicRandom.test_random_range')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 373, 'TestDeterministicRandom.test_choice_basic')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 384, 'TestDeterministicRandom.test_choice_deterministic')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 398, 'TestDeterministicRandom.test_choice_empty_sequence')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 407, 'TestDeterministicRandom.test_randint_range')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 417, 'TestDeterministicRandom.test_randint_deterministic')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 429, 'TestDeterministicRandom.test_randint_single_value')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 439, 'TestDeterministicRandom.test_shuffle_basic')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 453, 'TestDeterministicRandom.test_shuffle_deterministic')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 469, 'TestDeterministicRandom.test_shuffle_empty_sequence')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 478, 'TestDeterministicRandom.test_shuffle_single_element')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 495, 'TestEvent.test_event_creation')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 513, 'TestEvent.test_event_creation_with_custom_time')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 545, 'TestEvent.test_to_dict')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 565, 'TestEvent.test_from_dict')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 599, 'TestEvent.test_get_omniscient_view')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 619, 'TestEvent.test_get_omniscient_view_unknown_location')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 630, 'TestEvent.test_get_omniscient_view_no_characters')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 641, 'TestEvent.test_event_round_trip')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 670, 'TestEventStorage.test_save_event')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 697, 'TestEventStorage.test_save_multiple_events_same_year')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 714, 'TestEventStorage.test_save_events_different_years')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 734, 'TestEventStorage.test_load_events_empty')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 743, 'TestEventStorage.test_load_events')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 767, 'TestEventStorage.test_get_events_at_time')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 792, 'TestEventStorage.test_get_events_at_time_empty')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 803, 'TestEventStorage.test_get_stored_years')
+2026-06-18 22:56:29 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 823, 'TestEventStorage.test_get_stored_years_empty')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 832, 'TestEventStorage.test_clear_all')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 857, 'TestGameStateStorage.test_save_state')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 880, 'TestGameStateStorage.test_load_state')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 897, 'TestGameStateStorage.test_load_state_not_exists')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 906, 'TestGameStateStorage.test_clear_state')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 926, 'TestGameStateStorage.test_state_round_trip')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 941, 'TestGameStateStorage.test_overwrite_state')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 22:56:30 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
+2026-06-18 22:57:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 79, 'TestSimulationAppInitialization.test_three_layer_architecture_initialization')
+2026-06-18 22:57:10 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+错误类型: AssertionError
+错误消息: 初始日期应为 1
+assert 2 == 1
+ +  where 2 = <simulation.simulation_engine.GameTime object at 0x000002DCD6742C90>.day
+ +    where <simulation.simulation_engine.GameTime object at 0x000002DCD6742C90> = <simulation.simulation_engine.SimulationEngine object at 0x000002DCD6742B10>.game_time
+ +      where <simulation.simulation_engine.SimulationEngine object at 0x000002DCD6742B10> = <main.SimulationApp object at 0x000002DCD6678B30>.engine
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_initial_time_setting
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:115: in test_initial_time_setting
+    assert app.engine.game_time.day == 1, "初始日期应为 1"
+E   AssertionError: 初始日期应为 1
+E   assert 2 == 1
+E    +  where 2 = <simulation.simulation_engine.GameTime object at 0x000002DCD6742C90>.day
+E    +    where <simulation.simulation_engine.GameTime object at 0x000002DCD6742C90> = <simulation.simulation_engine.SimulationEngine object at 0x000002DCD6742B10>.game_time
+E    +      where <simulation.simulation_engine.SimulationEngine object at 0x000002DCD6742B10> = <main.SimulationApp object at 0x000002DCD6678B30>.engine
+============================================================
+
+2026-06-18 22:57:10 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 117, 'TestSimulationAppInitialization.test_initial_perspective_is_omniscient')
+错误类型: AssertionError
+错误消息: 初始视角应为上帝视角
+assert '地点视角' == '上帝视角'
+  
+  [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+  [92m+ 地点视角[39;49;00m[90m[39;49;00m
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_initial_perspective_is_omniscient
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:129: in test_initial_perspective_is_omniscient
+    assert app.narrator.current_perspective == "上帝视角", "初始视角应为上帝视角"
+E   AssertionError: 初始视角应为上帝视角
+E   assert '地点视角' == '上帝视角'
+E     
+E     [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+E     [92m+ 地点视角[39;49;00m[90m[39;49;00m
+============================================================
+
+2026-06-18 22:57:10 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 132, 'TestSimulationAppInitialization.test_default_behavior_without_stored_state')
+错误类型: AssertionError
+错误消息: 无存储状态时应使用默认视角
+assert '地点视角' == '上帝视角'
+  
+  [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+  [92m+ 地点视角[39;49;00m[90m[39;49;00m
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_default_behavior_without_stored_state
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:147: in test_default_behavior_without_stored_state
+    assert app.narrator.current_perspective == "上帝视角", "无存储状态时应使用默认视角"
+E   AssertionError: 无存储状态时应使用默认视角
+E   assert '地点视角' == '上帝视角'
+E     
+E     [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+E     [92m+ 地点视角[39;49;00m[90m[39;49;00m
+============================================================
+
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 156, 'TestEventGenerationStorageRendering.test_generate_events_at_current_time')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 188, 'TestEventGenerationStorageRendering.test_events_stored_to_file')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 215, 'TestEventGenerationStorageRendering.test_deterministic_events_for_same_time')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 240, 'TestEventGenerationStorageRendering.test_event_rendering_different_perspectives')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 282, 'TestTimeAdvancementAndEventGeneration.test_advance_time_generates_new_events')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 310, 'TestTimeAdvancementAndEventGeneration.test_different_times_generate_different_events')
+2026-06-18 22:57:10 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 340, 'TestTimeAdvancementAndEventGeneration.test_advance_time_multiple_hours')
+错误类型: AssertionError
+错误消息: 应推进到第 2 天
+assert 3 == 2
+ +  where 3 = <simulation.simulation_engine.GameTime object at 0x000002DCD6768C80>.day
+ +    where <simulation.simulation_engine.GameTime object at 0x000002DCD6768C80> = <simulation.simulation_engine.SimulationEngine object at 0x000002DCD67697F0>.game_time
+ +      where <simulation.simulation_engine.SimulationEngine object at 0x000002DCD67697F0> = <main.SimulationApp object at 0x000002DCD6768D70>.engine
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_advance_time_multiple_hours
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:354: in test_advance_time_multiple_hours
+    assert app.engine.game_time.day == 2, "应推进到第 2 天"
+E   AssertionError: 应推进到第 2 天
+E   assert 3 == 2
+E    +  where 3 = <simulation.simulation_engine.GameTime object at 0x000002DCD6768C80>.day
+E    +    where <simulation.simulation_engine.GameTime object at 0x000002DCD6768C80> = <simulation.simulation_engine.SimulationEngine object at 0x000002DCD67697F0>.game_time
+E    +      where <simulation.simulation_engine.SimulationEngine object at 0x000002DCD67697F0> = <main.SimulationApp object at 0x000002DCD6768D70>.engine
+============================================================
+
+2026-06-18 22:57:10 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 370, 'TestGameStateSaveAndLoad.test_save_game_state')
+错误类型: AssertionError
+错误消息: 视角类型应正确保存
+assert '地点视角' == '上帝视角'
+  
+  [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+  [92m+ 地点视角[39;49;00m[90m[39;49;00m
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_save_game_state
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:400: in test_save_game_state
+    assert state["perspective"]["type"] == "上帝视角", "视角类型应正确保存"
+E   AssertionError: 视角类型应正确保存
+E   assert '地点视角' == '上帝视角'
+E     
+E     [0m[91m- 上帝视角[39;49;00m[90m[39;49;00m
+E     [92m+ 地点视角[39;49;00m[90m[39;49;00m
+============================================================
+
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 401, 'TestGameStateSaveAndLoad.test_load_game_state')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 431, 'TestGameStateSaveAndLoad.test_reload_after_exit')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 470, 'TestGameStateSaveAndLoad.test_save_with_location_perspective')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 502, 'TestCompleteBusinessFlow.test_full_event_viewing_flow')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 521, 'TestCompleteBusinessFlow.test_time_change_and_event_regeneration')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 545, 'TestCompleteBusinessFlow.test_multiple_perspective_switches')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 15, 'TestPerspectiveSwitching.test_initial_perspective_is_omniscient')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 26, 'TestPerspectiveSwitching.test_switch_to_bystander_perspective')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 39, 'TestPerspectiveSwitching.test_switch_to_character_perspective')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 53, 'TestPerspectiveSwitching.test_switch_to_location_perspective')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 67, 'TestPerspectiveSwitching.test_invalid_perspective_type_raises_error')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 79, 'TestPerspectiveSwitching.test_invalid_character_id_raises_error')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 91, 'TestPerspectiveSwitching.test_invalid_location_id_raises_error')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 109, 'TestEventMultiPerspectiveDescription.test_omniscient_view_returns_complete_description')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 129, 'TestEventMultiPerspectiveDescription.test_bystander_view_returns_bystander_description')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 146, 'TestEventMultiPerspectiveDescription.test_character_view_returns_character_perspective_description')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 178, 'TestEventMultiPerspectiveDescription.test_location_view_returns_location_perspective_description')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 196, 'TestEventMultiPerspectiveDescription.test_location_view_different_location_returns_limited_info')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 23, 'TestGameTime.test_initial_time_setting')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 34, 'TestGameTime.test_custom_initial_time')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 46, 'TestGameTime.test_advance_hour_basic')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 59, 'TestGameTime.test_advance_hour_cross_day')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 74, 'TestGameTime.test_advance_hour_cross_month')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 89, 'TestGameTime.test_advance_hour_cross_year')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 104, 'TestGameTime.test_advance_day_basic')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 116, 'TestGameTime.test_advance_day_cross_month')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 130, 'TestGameTime.test_advance_day_cross_year')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 144, 'TestGameTime.test_advance_month_basic')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 155, 'TestGameTime.test_advance_month_cross_year')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 168, 'TestGameTime.test_set_time')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 181, 'TestGameTime.test_get_timestamp_seed')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 192, 'TestGameTime.test_get_timestamp_seed_different_times')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 205, 'TestGameTime.test_format_time_long')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 217, 'TestGameTime.test_format_time_short')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 228, 'TestGameTime.test_get_season_spring')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 238, 'TestGameTime.test_get_season_summer')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 248, 'TestGameTime.test_get_season_autumn')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 258, 'TestGameTime.test_get_season_winter')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 268, 'TestGameTime.test_get_time_period')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 286, 'TestGameTime.test_to_dict')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 299, 'TestGameTime.test_from_dict')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 313, 'TestGameTime.test_from_dict_with_defaults')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 335, 'TestDeterministicRandom.test_same_seed_same_sequence')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 348, 'TestDeterministicRandom.test_different_seed_different_sequence')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 363, 'TestDeterministicRandom.test_random_range')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 373, 'TestDeterministicRandom.test_choice_basic')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 384, 'TestDeterministicRandom.test_choice_deterministic')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 398, 'TestDeterministicRandom.test_choice_empty_sequence')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 407, 'TestDeterministicRandom.test_randint_range')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 417, 'TestDeterministicRandom.test_randint_deterministic')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 429, 'TestDeterministicRandom.test_randint_single_value')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 439, 'TestDeterministicRandom.test_shuffle_basic')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 453, 'TestDeterministicRandom.test_shuffle_deterministic')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 469, 'TestDeterministicRandom.test_shuffle_empty_sequence')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 478, 'TestDeterministicRandom.test_shuffle_single_element')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 495, 'TestEvent.test_event_creation')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 513, 'TestEvent.test_event_creation_with_custom_time')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 545, 'TestEvent.test_to_dict')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 565, 'TestEvent.test_from_dict')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 599, 'TestEvent.test_get_omniscient_view')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 619, 'TestEvent.test_get_omniscient_view_unknown_location')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 630, 'TestEvent.test_get_omniscient_view_no_characters')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 641, 'TestEvent.test_event_round_trip')
+2026-06-18 22:57:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 670, 'TestEventStorage.test_save_event')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 697, 'TestEventStorage.test_save_multiple_events_same_year')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 714, 'TestEventStorage.test_save_events_different_years')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 734, 'TestEventStorage.test_load_events_empty')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 743, 'TestEventStorage.test_load_events')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 767, 'TestEventStorage.test_get_events_at_time')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 792, 'TestEventStorage.test_get_events_at_time_empty')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 803, 'TestEventStorage.test_get_stored_years')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 823, 'TestEventStorage.test_get_stored_years_empty')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 832, 'TestEventStorage.test_clear_all')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 857, 'TestGameStateStorage.test_save_state')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 880, 'TestGameStateStorage.test_load_state')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 897, 'TestGameStateStorage.test_load_state_not_exists')
+2026-06-18 22:57:11 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 906, 'TestGameStateStorage.test_clear_state')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 926, 'TestGameStateStorage.test_state_round_trip')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 941, 'TestGameStateStorage.test_overwrite_state')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 22:57:12 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 79, 'TestSimulationAppInitialization.test_three_layer_architecture_initialization')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 117, 'TestSimulationAppInitialization.test_initial_perspective_is_omniscient')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 132, 'TestSimulationAppInitialization.test_default_behavior_without_stored_state')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 156, 'TestEventGenerationStorageRendering.test_generate_events_at_current_time')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 188, 'TestEventGenerationStorageRendering.test_events_stored_to_file')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 215, 'TestEventGenerationStorageRendering.test_deterministic_events_for_same_time')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 240, 'TestEventGenerationStorageRendering.test_event_rendering_different_perspectives')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 282, 'TestTimeAdvancementAndEventGeneration.test_advance_time_generates_new_events')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 310, 'TestTimeAdvancementAndEventGeneration.test_different_times_generate_different_events')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 340, 'TestTimeAdvancementAndEventGeneration.test_advance_time_multiple_hours')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 370, 'TestGameStateSaveAndLoad.test_save_game_state')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 401, 'TestGameStateSaveAndLoad.test_load_game_state')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 431, 'TestGameStateSaveAndLoad.test_reload_after_exit')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 470, 'TestGameStateSaveAndLoad.test_save_with_location_perspective')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 502, 'TestCompleteBusinessFlow.test_full_event_viewing_flow')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 521, 'TestCompleteBusinessFlow.test_time_change_and_event_regeneration')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 545, 'TestCompleteBusinessFlow.test_multiple_perspective_switches')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 15, 'TestPerspectiveSwitching.test_initial_perspective_is_omniscient')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 26, 'TestPerspectiveSwitching.test_switch_to_bystander_perspective')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 39, 'TestPerspectiveSwitching.test_switch_to_character_perspective')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 53, 'TestPerspectiveSwitching.test_switch_to_location_perspective')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 67, 'TestPerspectiveSwitching.test_invalid_perspective_type_raises_error')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 79, 'TestPerspectiveSwitching.test_invalid_character_id_raises_error')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 91, 'TestPerspectiveSwitching.test_invalid_location_id_raises_error')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 109, 'TestEventMultiPerspectiveDescription.test_omniscient_view_returns_complete_description')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 129, 'TestEventMultiPerspectiveDescription.test_bystander_view_returns_bystander_description')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 146, 'TestEventMultiPerspectiveDescription.test_character_view_returns_character_perspective_description')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 178, 'TestEventMultiPerspectiveDescription.test_location_view_returns_location_perspective_description')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 196, 'TestEventMultiPerspectiveDescription.test_location_view_different_location_returns_limited_info')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 23, 'TestGameTime.test_initial_time_setting')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 34, 'TestGameTime.test_custom_initial_time')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 46, 'TestGameTime.test_advance_hour_basic')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 59, 'TestGameTime.test_advance_hour_cross_day')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 74, 'TestGameTime.test_advance_hour_cross_month')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 89, 'TestGameTime.test_advance_hour_cross_year')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 104, 'TestGameTime.test_advance_day_basic')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 116, 'TestGameTime.test_advance_day_cross_month')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 130, 'TestGameTime.test_advance_day_cross_year')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 144, 'TestGameTime.test_advance_month_basic')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 155, 'TestGameTime.test_advance_month_cross_year')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 168, 'TestGameTime.test_set_time')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 181, 'TestGameTime.test_get_timestamp_seed')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 192, 'TestGameTime.test_get_timestamp_seed_different_times')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 205, 'TestGameTime.test_format_time_long')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 217, 'TestGameTime.test_format_time_short')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 228, 'TestGameTime.test_get_season_spring')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 238, 'TestGameTime.test_get_season_summer')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 248, 'TestGameTime.test_get_season_autumn')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 258, 'TestGameTime.test_get_season_winter')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 268, 'TestGameTime.test_get_time_period')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 286, 'TestGameTime.test_to_dict')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 299, 'TestGameTime.test_from_dict')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 313, 'TestGameTime.test_from_dict_with_defaults')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 335, 'TestDeterministicRandom.test_same_seed_same_sequence')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 348, 'TestDeterministicRandom.test_different_seed_different_sequence')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 363, 'TestDeterministicRandom.test_random_range')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 373, 'TestDeterministicRandom.test_choice_basic')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 384, 'TestDeterministicRandom.test_choice_deterministic')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 398, 'TestDeterministicRandom.test_choice_empty_sequence')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 407, 'TestDeterministicRandom.test_randint_range')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 417, 'TestDeterministicRandom.test_randint_deterministic')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 429, 'TestDeterministicRandom.test_randint_single_value')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 439, 'TestDeterministicRandom.test_shuffle_basic')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 453, 'TestDeterministicRandom.test_shuffle_deterministic')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 469, 'TestDeterministicRandom.test_shuffle_empty_sequence')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 478, 'TestDeterministicRandom.test_shuffle_single_element')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 495, 'TestEvent.test_event_creation')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 513, 'TestEvent.test_event_creation_with_custom_time')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 545, 'TestEvent.test_to_dict')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 565, 'TestEvent.test_from_dict')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 599, 'TestEvent.test_get_omniscient_view')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 619, 'TestEvent.test_get_omniscient_view_unknown_location')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 630, 'TestEvent.test_get_omniscient_view_no_characters')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 641, 'TestEvent.test_event_round_trip')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 670, 'TestEventStorage.test_save_event')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 697, 'TestEventStorage.test_save_multiple_events_same_year')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 714, 'TestEventStorage.test_save_events_different_years')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 734, 'TestEventStorage.test_load_events_empty')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 743, 'TestEventStorage.test_load_events')
+2026-06-18 22:57:34 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 767, 'TestEventStorage.test_get_events_at_time')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 792, 'TestEventStorage.test_get_events_at_time_empty')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 803, 'TestEventStorage.test_get_stored_years')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 823, 'TestEventStorage.test_get_stored_years_empty')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 832, 'TestEventStorage.test_clear_all')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 857, 'TestGameStateStorage.test_save_state')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 880, 'TestGameStateStorage.test_load_state')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 897, 'TestGameStateStorage.test_load_state_not_exists')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 906, 'TestGameStateStorage.test_clear_state')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 926, 'TestGameStateStorage.test_state_round_trip')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 941, 'TestGameStateStorage.test_overwrite_state')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 22:57:35 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 23:21:57 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 79, 'TestSimulationAppInitialization.test_three_layer_architecture_initialization')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 117, 'TestSimulationAppInitialization.test_initial_perspective_is_omniscient')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 132, 'TestSimulationAppInitialization.test_default_behavior_without_stored_state')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 156, 'TestEventGenerationStorageRendering.test_generate_events_at_current_time')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 188, 'TestEventGenerationStorageRendering.test_events_stored_to_file')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 215, 'TestEventGenerationStorageRendering.test_deterministic_events_for_same_time')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 240, 'TestEventGenerationStorageRendering.test_event_rendering_different_perspectives')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 282, 'TestTimeAdvancementAndEventGeneration.test_advance_time_generates_new_events')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 310, 'TestTimeAdvancementAndEventGeneration.test_different_times_generate_different_events')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 340, 'TestTimeAdvancementAndEventGeneration.test_advance_time_multiple_hours')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 370, 'TestGameStateSaveAndLoad.test_save_game_state')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 401, 'TestGameStateSaveAndLoad.test_load_game_state')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 431, 'TestGameStateSaveAndLoad.test_reload_after_exit')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 470, 'TestGameStateSaveAndLoad.test_save_with_location_perspective')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 502, 'TestCompleteBusinessFlow.test_full_event_viewing_flow')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 521, 'TestCompleteBusinessFlow.test_time_change_and_event_regeneration')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 545, 'TestCompleteBusinessFlow.test_multiple_perspective_switches')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 15, 'TestPerspectiveSwitching.test_initial_perspective_is_omniscient')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 26, 'TestPerspectiveSwitching.test_switch_to_bystander_perspective')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 39, 'TestPerspectiveSwitching.test_switch_to_character_perspective')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 53, 'TestPerspectiveSwitching.test_switch_to_location_perspective')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 67, 'TestPerspectiveSwitching.test_invalid_perspective_type_raises_error')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 79, 'TestPerspectiveSwitching.test_invalid_character_id_raises_error')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 91, 'TestPerspectiveSwitching.test_invalid_location_id_raises_error')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 109, 'TestEventMultiPerspectiveDescription.test_omniscient_view_returns_complete_description')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 129, 'TestEventMultiPerspectiveDescription.test_bystander_view_returns_bystander_description')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 146, 'TestEventMultiPerspectiveDescription.test_character_view_returns_character_perspective_description')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 178, 'TestEventMultiPerspectiveDescription.test_location_view_returns_location_perspective_description')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 196, 'TestEventMultiPerspectiveDescription.test_location_view_different_location_returns_limited_info')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 23, 'TestGameTime.test_initial_time_setting')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 34, 'TestGameTime.test_custom_initial_time')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 46, 'TestGameTime.test_advance_hour_basic')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 59, 'TestGameTime.test_advance_hour_cross_day')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 74, 'TestGameTime.test_advance_hour_cross_month')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 89, 'TestGameTime.test_advance_hour_cross_year')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 104, 'TestGameTime.test_advance_day_basic')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 116, 'TestGameTime.test_advance_day_cross_month')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 130, 'TestGameTime.test_advance_day_cross_year')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 144, 'TestGameTime.test_advance_month_basic')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 155, 'TestGameTime.test_advance_month_cross_year')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 168, 'TestGameTime.test_set_time')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 181, 'TestGameTime.test_get_timestamp_seed')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 192, 'TestGameTime.test_get_timestamp_seed_different_times')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 205, 'TestGameTime.test_format_time_long')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 217, 'TestGameTime.test_format_time_short')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 228, 'TestGameTime.test_get_season_spring')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 238, 'TestGameTime.test_get_season_summer')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 248, 'TestGameTime.test_get_season_autumn')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 258, 'TestGameTime.test_get_season_winter')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 268, 'TestGameTime.test_get_time_period')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 286, 'TestGameTime.test_to_dict')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 299, 'TestGameTime.test_from_dict')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 313, 'TestGameTime.test_from_dict_with_defaults')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 335, 'TestDeterministicRandom.test_same_seed_same_sequence')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 348, 'TestDeterministicRandom.test_different_seed_different_sequence')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 363, 'TestDeterministicRandom.test_random_range')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 373, 'TestDeterministicRandom.test_choice_basic')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 384, 'TestDeterministicRandom.test_choice_deterministic')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 398, 'TestDeterministicRandom.test_choice_empty_sequence')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 407, 'TestDeterministicRandom.test_randint_range')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 417, 'TestDeterministicRandom.test_randint_deterministic')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 429, 'TestDeterministicRandom.test_randint_single_value')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 439, 'TestDeterministicRandom.test_shuffle_basic')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 453, 'TestDeterministicRandom.test_shuffle_deterministic')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 469, 'TestDeterministicRandom.test_shuffle_empty_sequence')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 478, 'TestDeterministicRandom.test_shuffle_single_element')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 495, 'TestEvent.test_event_creation')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 513, 'TestEvent.test_event_creation_with_custom_time')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 545, 'TestEvent.test_to_dict')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 565, 'TestEvent.test_from_dict')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 599, 'TestEvent.test_get_omniscient_view')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 619, 'TestEvent.test_get_omniscient_view_unknown_location')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 630, 'TestEvent.test_get_omniscient_view_no_characters')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 641, 'TestEvent.test_event_round_trip')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 670, 'TestEventStorage.test_save_event')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 697, 'TestEventStorage.test_save_multiple_events_same_year')
+2026-06-18 23:22:09 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 714, 'TestEventStorage.test_save_events_different_years')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 734, 'TestEventStorage.test_load_events_empty')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 743, 'TestEventStorage.test_load_events')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 767, 'TestEventStorage.test_get_events_at_time')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 792, 'TestEventStorage.test_get_events_at_time_empty')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 803, 'TestEventStorage.test_get_stored_years')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 823, 'TestEventStorage.test_get_stored_years_empty')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 832, 'TestEventStorage.test_clear_all')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 857, 'TestGameStateStorage.test_save_state')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 880, 'TestGameStateStorage.test_load_state')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 897, 'TestGameStateStorage.test_load_state_not_exists')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 906, 'TestGameStateStorage.test_clear_state')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 926, 'TestGameStateStorage.test_state_round_trip')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 941, 'TestGameStateStorage.test_overwrite_state')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 23:22:10 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
+2026-06-18 23:36:50 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 79, 'TestSimulationAppInitialization.test_three_layer_architecture_initialization')
+2026-06-18 23:36:51 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+错误类型: AssertionError
+错误消息: 初始日期应为 1
+assert 2 == 1
+ +  where 2 = <simulation.simulation_engine.GameTime object at 0x000001D4B4AAAC90>.day
+ +    where <simulation.simulation_engine.GameTime object at 0x000001D4B4AAAC90> = <simulation.simulation_engine.SimulationEngine object at 0x000001D4B4AAACC0>.game_time
+ +      where <simulation.simulation_engine.SimulationEngine object at 0x000001D4B4AAACC0> = <main.SimulationApp object at 0x000001D4B4AAA900>.engine
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_initial_time_setting
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:115: in test_initial_time_setting
+    assert app.engine.game_time.day == 1, "初始日期应为 1"
+E   AssertionError: 初始日期应为 1
+E   assert 2 == 1
+E    +  where 2 = <simulation.simulation_engine.GameTime object at 0x000001D4B4AAAC90>.day
+E    +    where <simulation.simulation_engine.GameTime object at 0x000001D4B4AAAC90> = <simulation.simulation_engine.SimulationEngine object at 0x000001D4B4AAACC0>.game_time
+E    +      where <simulation.simulation_engine.SimulationEngine object at 0x000001D4B4AAACC0> = <main.SimulationApp object at 0x000001D4B4AAA900>.engine
+============================================================
+
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 117, 'TestSimulationAppInitialization.test_initial_perspective_is_omniscient')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 132, 'TestSimulationAppInitialization.test_default_behavior_without_stored_state')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 156, 'TestEventGenerationStorageRendering.test_generate_events_at_current_time')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 188, 'TestEventGenerationStorageRendering.test_events_stored_to_file')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 215, 'TestEventGenerationStorageRendering.test_deterministic_events_for_same_time')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 240, 'TestEventGenerationStorageRendering.test_event_rendering_different_perspectives')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 282, 'TestTimeAdvancementAndEventGeneration.test_advance_time_generates_new_events')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 310, 'TestTimeAdvancementAndEventGeneration.test_different_times_generate_different_events')
+2026-06-18 23:36:51 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 340, 'TestTimeAdvancementAndEventGeneration.test_advance_time_multiple_hours')
+错误类型: AssertionError
+错误消息: 应推进到第 2 天
+assert 3 == 2
+ +  where 3 = <simulation.simulation_engine.GameTime object at 0x000001D4B4ADE150>.day
+ +    where <simulation.simulation_engine.GameTime object at 0x000001D4B4ADE150> = <simulation.simulation_engine.SimulationEngine object at 0x000001D4B4ADCC80>.game_time
+ +      where <simulation.simulation_engine.SimulationEngine object at 0x000001D4B4ADCC80> = <main.SimulationApp object at 0x000001D4B4ADC7A0>.engine
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_advance_time_multiple_hours
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:354: in test_advance_time_multiple_hours
+    assert app.engine.game_time.day == 2, "应推进到第 2 天"
+E   AssertionError: 应推进到第 2 天
+E   assert 3 == 2
+E    +  where 3 = <simulation.simulation_engine.GameTime object at 0x000001D4B4ADE150>.day
+E    +    where <simulation.simulation_engine.GameTime object at 0x000001D4B4ADE150> = <simulation.simulation_engine.SimulationEngine object at 0x000001D4B4ADCC80>.game_time
+E    +      where <simulation.simulation_engine.SimulationEngine object at 0x000001D4B4ADCC80> = <main.SimulationApp object at 0x000001D4B4ADC7A0>.engine
+============================================================
+
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 370, 'TestGameStateSaveAndLoad.test_save_game_state')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 401, 'TestGameStateSaveAndLoad.test_load_game_state')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 431, 'TestGameStateSaveAndLoad.test_reload_after_exit')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 470, 'TestGameStateSaveAndLoad.test_save_with_location_perspective')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 502, 'TestCompleteBusinessFlow.test_full_event_viewing_flow')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 521, 'TestCompleteBusinessFlow.test_time_change_and_event_regeneration')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 545, 'TestCompleteBusinessFlow.test_multiple_perspective_switches')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 15, 'TestPerspectiveSwitching.test_initial_perspective_is_omniscient')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 26, 'TestPerspectiveSwitching.test_switch_to_bystander_perspective')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 39, 'TestPerspectiveSwitching.test_switch_to_character_perspective')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 53, 'TestPerspectiveSwitching.test_switch_to_location_perspective')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 67, 'TestPerspectiveSwitching.test_invalid_perspective_type_raises_error')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 79, 'TestPerspectiveSwitching.test_invalid_character_id_raises_error')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 91, 'TestPerspectiveSwitching.test_invalid_location_id_raises_error')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 109, 'TestEventMultiPerspectiveDescription.test_omniscient_view_returns_complete_description')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 129, 'TestEventMultiPerspectiveDescription.test_bystander_view_returns_bystander_description')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 146, 'TestEventMultiPerspectiveDescription.test_character_view_returns_character_perspective_description')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 178, 'TestEventMultiPerspectiveDescription.test_location_view_returns_location_perspective_description')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 196, 'TestEventMultiPerspectiveDescription.test_location_view_different_location_returns_limited_info')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 23, 'TestGameTime.test_initial_time_setting')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 34, 'TestGameTime.test_custom_initial_time')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 46, 'TestGameTime.test_advance_hour_basic')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 59, 'TestGameTime.test_advance_hour_cross_day')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 74, 'TestGameTime.test_advance_hour_cross_month')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 89, 'TestGameTime.test_advance_hour_cross_year')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 104, 'TestGameTime.test_advance_day_basic')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 116, 'TestGameTime.test_advance_day_cross_month')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 130, 'TestGameTime.test_advance_day_cross_year')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 144, 'TestGameTime.test_advance_month_basic')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 155, 'TestGameTime.test_advance_month_cross_year')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 168, 'TestGameTime.test_set_time')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 181, 'TestGameTime.test_get_timestamp_seed')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 192, 'TestGameTime.test_get_timestamp_seed_different_times')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 205, 'TestGameTime.test_format_time_long')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 217, 'TestGameTime.test_format_time_short')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 228, 'TestGameTime.test_get_season_spring')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 238, 'TestGameTime.test_get_season_summer')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 248, 'TestGameTime.test_get_season_autumn')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 258, 'TestGameTime.test_get_season_winter')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 268, 'TestGameTime.test_get_time_period')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 286, 'TestGameTime.test_to_dict')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 299, 'TestGameTime.test_from_dict')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 313, 'TestGameTime.test_from_dict_with_defaults')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 335, 'TestDeterministicRandom.test_same_seed_same_sequence')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 348, 'TestDeterministicRandom.test_different_seed_different_sequence')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 363, 'TestDeterministicRandom.test_random_range')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 373, 'TestDeterministicRandom.test_choice_basic')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 384, 'TestDeterministicRandom.test_choice_deterministic')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 398, 'TestDeterministicRandom.test_choice_empty_sequence')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 407, 'TestDeterministicRandom.test_randint_range')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 417, 'TestDeterministicRandom.test_randint_deterministic')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 429, 'TestDeterministicRandom.test_randint_single_value')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 439, 'TestDeterministicRandom.test_shuffle_basic')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 453, 'TestDeterministicRandom.test_shuffle_deterministic')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 469, 'TestDeterministicRandom.test_shuffle_empty_sequence')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 478, 'TestDeterministicRandom.test_shuffle_single_element')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 495, 'TestEvent.test_event_creation')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 513, 'TestEvent.test_event_creation_with_custom_time')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 545, 'TestEvent.test_to_dict')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 565, 'TestEvent.test_from_dict')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 599, 'TestEvent.test_get_omniscient_view')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 619, 'TestEvent.test_get_omniscient_view_unknown_location')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 630, 'TestEvent.test_get_omniscient_view_no_characters')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 641, 'TestEvent.test_event_round_trip')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 670, 'TestEventStorage.test_save_event')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 697, 'TestEventStorage.test_save_multiple_events_same_year')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 714, 'TestEventStorage.test_save_events_different_years')
+2026-06-18 23:36:51 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 734, 'TestEventStorage.test_load_events_empty')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 743, 'TestEventStorage.test_load_events')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 767, 'TestEventStorage.test_get_events_at_time')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 792, 'TestEventStorage.test_get_events_at_time_empty')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 803, 'TestEventStorage.test_get_stored_years')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 823, 'TestEventStorage.test_get_stored_years_empty')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 832, 'TestEventStorage.test_clear_all')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 857, 'TestGameStateStorage.test_save_state')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 880, 'TestGameStateStorage.test_load_state')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 897, 'TestGameStateStorage.test_load_state_not_exists')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 906, 'TestGameStateStorage.test_clear_state')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 926, 'TestGameStateStorage.test_state_round_trip')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 941, 'TestGameStateStorage.test_overwrite_state')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 23:36:52 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 79, 'TestSimulationAppInitialization.test_three_layer_architecture_initialization')
+2026-06-18 23:37:03 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+错误类型: AssertionError
+错误消息: 初始日期应为 1
+assert 2 == 1
+ +  where 2 = <simulation.simulation_engine.GameTime object at 0x0000015EC3413D40>.day
+ +    where <simulation.simulation_engine.GameTime object at 0x0000015EC3413D40> = <simulation.simulation_engine.SimulationEngine object at 0x0000015EC3413A70>.game_time
+ +      where <simulation.simulation_engine.SimulationEngine object at 0x0000015EC3413A70> = <main.SimulationApp object at 0x0000015EC35D8EC0>.engine
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_initial_time_setting
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:115: in test_initial_time_setting
+    assert app.engine.game_time.day == 1, "初始日期应为 1"
+E   AssertionError: 初始日期应为 1
+E   assert 2 == 1
+E    +  where 2 = <simulation.simulation_engine.GameTime object at 0x0000015EC3413D40>.day
+E    +    where <simulation.simulation_engine.GameTime object at 0x0000015EC3413D40> = <simulation.simulation_engine.SimulationEngine object at 0x0000015EC3413A70>.game_time
+E    +      where <simulation.simulation_engine.SimulationEngine object at 0x0000015EC3413A70> = <main.SimulationApp object at 0x0000015EC35D8EC0>.engine
+============================================================
+
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 117, 'TestSimulationAppInitialization.test_initial_perspective_is_omniscient')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 132, 'TestSimulationAppInitialization.test_default_behavior_without_stored_state')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 156, 'TestEventGenerationStorageRendering.test_generate_events_at_current_time')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 188, 'TestEventGenerationStorageRendering.test_events_stored_to_file')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 215, 'TestEventGenerationStorageRendering.test_deterministic_events_for_same_time')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 240, 'TestEventGenerationStorageRendering.test_event_rendering_different_perspectives')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 282, 'TestTimeAdvancementAndEventGeneration.test_advance_time_generates_new_events')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 310, 'TestTimeAdvancementAndEventGeneration.test_different_times_generate_different_events')
+2026-06-18 23:37:03 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 340, 'TestTimeAdvancementAndEventGeneration.test_advance_time_multiple_hours')
+错误类型: AssertionError
+错误消息: 应推进到第 2 天
+assert 3 == 2
+ +  where 3 = <simulation.simulation_engine.GameTime object at 0x0000015EC36C6420>.day
+ +    where <simulation.simulation_engine.GameTime object at 0x0000015EC36C6420> = <simulation.simulation_engine.SimulationEngine object at 0x0000015EC36C4F50>.game_time
+ +      where <simulation.simulation_engine.SimulationEngine object at 0x0000015EC36C4F50> = <main.SimulationApp object at 0x0000015EC36C56A0>.engine
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_advance_time_multiple_hours
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:354: in test_advance_time_multiple_hours
+    assert app.engine.game_time.day == 2, "应推进到第 2 天"
+E   AssertionError: 应推进到第 2 天
+E   assert 3 == 2
+E    +  where 3 = <simulation.simulation_engine.GameTime object at 0x0000015EC36C6420>.day
+E    +    where <simulation.simulation_engine.GameTime object at 0x0000015EC36C6420> = <simulation.simulation_engine.SimulationEngine object at 0x0000015EC36C4F50>.game_time
+E    +      where <simulation.simulation_engine.SimulationEngine object at 0x0000015EC36C4F50> = <main.SimulationApp object at 0x0000015EC36C56A0>.engine
+============================================================
+
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 370, 'TestGameStateSaveAndLoad.test_save_game_state')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 401, 'TestGameStateSaveAndLoad.test_load_game_state')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 431, 'TestGameStateSaveAndLoad.test_reload_after_exit')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 470, 'TestGameStateSaveAndLoad.test_save_with_location_perspective')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 502, 'TestCompleteBusinessFlow.test_full_event_viewing_flow')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 521, 'TestCompleteBusinessFlow.test_time_change_and_event_regeneration')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 545, 'TestCompleteBusinessFlow.test_multiple_perspective_switches')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 15, 'TestPerspectiveSwitching.test_initial_perspective_is_omniscient')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 26, 'TestPerspectiveSwitching.test_switch_to_bystander_perspective')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 39, 'TestPerspectiveSwitching.test_switch_to_character_perspective')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 53, 'TestPerspectiveSwitching.test_switch_to_location_perspective')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 67, 'TestPerspectiveSwitching.test_invalid_perspective_type_raises_error')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 79, 'TestPerspectiveSwitching.test_invalid_character_id_raises_error')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 91, 'TestPerspectiveSwitching.test_invalid_location_id_raises_error')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 109, 'TestEventMultiPerspectiveDescription.test_omniscient_view_returns_complete_description')
+2026-06-18 23:37:03 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 129, 'TestEventMultiPerspectiveDescription.test_bystander_view_returns_bystander_description')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 146, 'TestEventMultiPerspectiveDescription.test_character_view_returns_character_perspective_description')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 178, 'TestEventMultiPerspectiveDescription.test_location_view_returns_location_perspective_description')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 196, 'TestEventMultiPerspectiveDescription.test_location_view_different_location_returns_limited_info')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 23, 'TestGameTime.test_initial_time_setting')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 34, 'TestGameTime.test_custom_initial_time')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 46, 'TestGameTime.test_advance_hour_basic')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 59, 'TestGameTime.test_advance_hour_cross_day')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 74, 'TestGameTime.test_advance_hour_cross_month')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 89, 'TestGameTime.test_advance_hour_cross_year')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 104, 'TestGameTime.test_advance_day_basic')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 116, 'TestGameTime.test_advance_day_cross_month')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 130, 'TestGameTime.test_advance_day_cross_year')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 144, 'TestGameTime.test_advance_month_basic')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 155, 'TestGameTime.test_advance_month_cross_year')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 168, 'TestGameTime.test_set_time')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 181, 'TestGameTime.test_get_timestamp_seed')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 192, 'TestGameTime.test_get_timestamp_seed_different_times')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 205, 'TestGameTime.test_format_time_long')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 217, 'TestGameTime.test_format_time_short')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 228, 'TestGameTime.test_get_season_spring')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 238, 'TestGameTime.test_get_season_summer')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 248, 'TestGameTime.test_get_season_autumn')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 258, 'TestGameTime.test_get_season_winter')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 268, 'TestGameTime.test_get_time_period')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 286, 'TestGameTime.test_to_dict')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 299, 'TestGameTime.test_from_dict')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 313, 'TestGameTime.test_from_dict_with_defaults')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 335, 'TestDeterministicRandom.test_same_seed_same_sequence')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 348, 'TestDeterministicRandom.test_different_seed_different_sequence')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 363, 'TestDeterministicRandom.test_random_range')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 373, 'TestDeterministicRandom.test_choice_basic')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 384, 'TestDeterministicRandom.test_choice_deterministic')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 398, 'TestDeterministicRandom.test_choice_empty_sequence')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 407, 'TestDeterministicRandom.test_randint_range')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 417, 'TestDeterministicRandom.test_randint_deterministic')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 429, 'TestDeterministicRandom.test_randint_single_value')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 439, 'TestDeterministicRandom.test_shuffle_basic')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 453, 'TestDeterministicRandom.test_shuffle_deterministic')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 469, 'TestDeterministicRandom.test_shuffle_empty_sequence')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 478, 'TestDeterministicRandom.test_shuffle_single_element')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 495, 'TestEvent.test_event_creation')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 513, 'TestEvent.test_event_creation_with_custom_time')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 545, 'TestEvent.test_to_dict')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 565, 'TestEvent.test_from_dict')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 599, 'TestEvent.test_get_omniscient_view')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 619, 'TestEvent.test_get_omniscient_view_unknown_location')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 630, 'TestEvent.test_get_omniscient_view_no_characters')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 641, 'TestEvent.test_event_round_trip')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 670, 'TestEventStorage.test_save_event')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 697, 'TestEventStorage.test_save_multiple_events_same_year')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 714, 'TestEventStorage.test_save_events_different_years')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 734, 'TestEventStorage.test_load_events_empty')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 743, 'TestEventStorage.test_load_events')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 767, 'TestEventStorage.test_get_events_at_time')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 792, 'TestEventStorage.test_get_events_at_time_empty')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 803, 'TestEventStorage.test_get_stored_years')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 823, 'TestEventStorage.test_get_stored_years_empty')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 832, 'TestEventStorage.test_clear_all')
+2026-06-18 23:37:04 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 857, 'TestGameStateStorage.test_save_state')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 880, 'TestGameStateStorage.test_load_state')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 897, 'TestGameStateStorage.test_load_state_not_exists')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 906, 'TestGameStateStorage.test_clear_state')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 926, 'TestGameStateStorage.test_state_round_trip')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 941, 'TestGameStateStorage.test_overwrite_state')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 23:37:05 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
+2026-06-18 23:38:13 - ERROR - 
+============================================================
+测试名称: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+错误类型: AssertionError
+错误消息: 初始日期应为 1
+assert 2 == 1
+ +  where 2 = <simulation.simulation_engine.GameTime object at 0x0000021042BFA390>.day
+ +    where <simulation.simulation_engine.GameTime object at 0x0000021042BFA390> = <simulation.simulation_engine.SimulationEngine object at 0x000002104259A480>.game_time
+ +      where <simulation.simulation_engine.SimulationEngine object at 0x000002104259A480> = <main.SimulationApp object at 0x0000021042BFA180>.engine
+额外信息:
+  测试文件: tests\integration\test_app_integration.py
+  测试函数: test_initial_time_setting
+  失败阶段: call
+
+堆栈跟踪:
+tests\integration\test_app_integration.py:115: in test_initial_time_setting
+    assert app.engine.game_time.day == 1, "初始日期应为 1"
+E   AssertionError: 初始日期应为 1
+E   assert 2 == 1
+E    +  where 2 = <simulation.simulation_engine.GameTime object at 0x0000021042BFA390>.day
+E    +    where <simulation.simulation_engine.GameTime object at 0x0000021042BFA390> = <simulation.simulation_engine.SimulationEngine object at 0x000002104259A480>.game_time
+E    +      where <simulation.simulation_engine.SimulationEngine object at 0x000002104259A480> = <main.SimulationApp object at 0x0000021042BFA180>.engine
+============================================================
+
+2026-06-18 23:38:53 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 79, 'TestSimulationAppInitialization.test_three_layer_architecture_initialization')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 99, 'TestSimulationAppInitialization.test_initial_time_setting')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 117, 'TestSimulationAppInitialization.test_initial_perspective_is_omniscient')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 132, 'TestSimulationAppInitialization.test_default_behavior_without_stored_state')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 156, 'TestEventGenerationStorageRendering.test_generate_events_at_current_time')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 188, 'TestEventGenerationStorageRendering.test_events_stored_to_file')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 215, 'TestEventGenerationStorageRendering.test_deterministic_events_for_same_time')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 240, 'TestEventGenerationStorageRendering.test_event_rendering_different_perspectives')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 282, 'TestTimeAdvancementAndEventGeneration.test_advance_time_generates_new_events')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 310, 'TestTimeAdvancementAndEventGeneration.test_different_times_generate_different_events')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 340, 'TestTimeAdvancementAndEventGeneration.test_advance_time_multiple_hours')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 370, 'TestGameStateSaveAndLoad.test_save_game_state')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 401, 'TestGameStateSaveAndLoad.test_load_game_state')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 431, 'TestGameStateSaveAndLoad.test_reload_after_exit')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 470, 'TestGameStateSaveAndLoad.test_save_with_location_perspective')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 502, 'TestCompleteBusinessFlow.test_full_event_viewing_flow')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 521, 'TestCompleteBusinessFlow.test_time_change_and_event_regeneration')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\integration\\test_app_integration.py', 545, 'TestCompleteBusinessFlow.test_multiple_perspective_switches')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 15, 'TestPerspectiveSwitching.test_initial_perspective_is_omniscient')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 26, 'TestPerspectiveSwitching.test_switch_to_bystander_perspective')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 39, 'TestPerspectiveSwitching.test_switch_to_character_perspective')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 53, 'TestPerspectiveSwitching.test_switch_to_location_perspective')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 67, 'TestPerspectiveSwitching.test_invalid_perspective_type_raises_error')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 79, 'TestPerspectiveSwitching.test_invalid_character_id_raises_error')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 91, 'TestPerspectiveSwitching.test_invalid_location_id_raises_error')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 109, 'TestEventMultiPerspectiveDescription.test_omniscient_view_returns_complete_description')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 129, 'TestEventMultiPerspectiveDescription.test_bystander_view_returns_bystander_description')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 146, 'TestEventMultiPerspectiveDescription.test_character_view_returns_character_perspective_description')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 178, 'TestEventMultiPerspectiveDescription.test_location_view_returns_location_perspective_description')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_narrator.py', 196, 'TestEventMultiPerspectiveDescription.test_location_view_different_location_returns_limited_info')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 23, 'TestGameTime.test_initial_time_setting')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 34, 'TestGameTime.test_custom_initial_time')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 46, 'TestGameTime.test_advance_hour_basic')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 59, 'TestGameTime.test_advance_hour_cross_day')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 74, 'TestGameTime.test_advance_hour_cross_month')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 89, 'TestGameTime.test_advance_hour_cross_year')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 104, 'TestGameTime.test_advance_day_basic')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 116, 'TestGameTime.test_advance_day_cross_month')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 130, 'TestGameTime.test_advance_day_cross_year')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 144, 'TestGameTime.test_advance_month_basic')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 155, 'TestGameTime.test_advance_month_cross_year')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 168, 'TestGameTime.test_set_time')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 181, 'TestGameTime.test_get_timestamp_seed')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 192, 'TestGameTime.test_get_timestamp_seed_different_times')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 205, 'TestGameTime.test_format_time_long')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 217, 'TestGameTime.test_format_time_short')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 228, 'TestGameTime.test_get_season_spring')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 238, 'TestGameTime.test_get_season_summer')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 248, 'TestGameTime.test_get_season_autumn')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 258, 'TestGameTime.test_get_season_winter')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 268, 'TestGameTime.test_get_time_period')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 286, 'TestGameTime.test_to_dict')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 299, 'TestGameTime.test_from_dict')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 313, 'TestGameTime.test_from_dict_with_defaults')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 335, 'TestDeterministicRandom.test_same_seed_same_sequence')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 348, 'TestDeterministicRandom.test_different_seed_different_sequence')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 363, 'TestDeterministicRandom.test_random_range')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 373, 'TestDeterministicRandom.test_choice_basic')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 384, 'TestDeterministicRandom.test_choice_deterministic')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 398, 'TestDeterministicRandom.test_choice_empty_sequence')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 407, 'TestDeterministicRandom.test_randint_range')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 417, 'TestDeterministicRandom.test_randint_deterministic')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 429, 'TestDeterministicRandom.test_randint_single_value')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 439, 'TestDeterministicRandom.test_shuffle_basic')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 453, 'TestDeterministicRandom.test_shuffle_deterministic')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 469, 'TestDeterministicRandom.test_shuffle_empty_sequence')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 478, 'TestDeterministicRandom.test_shuffle_single_element')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 495, 'TestEvent.test_event_creation')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 513, 'TestEvent.test_event_creation_with_custom_time')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 545, 'TestEvent.test_to_dict')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 565, 'TestEvent.test_from_dict')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 599, 'TestEvent.test_get_omniscient_view')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 619, 'TestEvent.test_get_omniscient_view_unknown_location')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 630, 'TestEvent.test_get_omniscient_view_no_characters')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 641, 'TestEvent.test_event_round_trip')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 670, 'TestEventStorage.test_save_event')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 697, 'TestEventStorage.test_save_multiple_events_same_year')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 714, 'TestEventStorage.test_save_events_different_years')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 734, 'TestEventStorage.test_load_events_empty')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 743, 'TestEventStorage.test_load_events')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 767, 'TestEventStorage.test_get_events_at_time')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 792, 'TestEventStorage.test_get_events_at_time_empty')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 803, 'TestEventStorage.test_get_stored_years')
+2026-06-18 23:39:05 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 823, 'TestEventStorage.test_get_stored_years_empty')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 832, 'TestEventStorage.test_clear_all')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 857, 'TestGameStateStorage.test_save_state')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 880, 'TestGameStateStorage.test_load_state')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 897, 'TestGameStateStorage.test_load_state_not_exists')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 906, 'TestGameStateStorage.test_clear_state')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 926, 'TestGameStateStorage.test_state_round_trip')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_simulation_engine.py', 941, 'TestGameStateStorage.test_overwrite_state')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 15, 'TestLocations.test_locations_count')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 24, 'TestLocations.test_location_data_structure')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 43, 'TestLocations.test_get_location_method')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 58, 'TestLocations.test_location_types')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 80, 'TestFactions.test_factions_count')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 89, 'TestFactions.test_faction_data_structure')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 108, 'TestFactions.test_get_faction_method')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 123, 'TestFactions.test_faction_relationships')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 145, 'TestCharacters.test_characters_count')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 154, 'TestCharacters.test_character_data_structure')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 175, 'TestCharacters.test_get_character_method')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 190, 'TestCharacters.test_get_characters_at_location_method')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 210, 'TestCharacters.test_character_faction_association')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 236, 'TestWorldRules.test_get_season_method')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 262, 'TestWorldRules.test_get_time_period_method')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 284, 'TestWorldRules.test_get_cultivation_level_for_age_method')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 310, 'TestWorldRules.test_cultivation_levels_definition')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 323, 'TestWorldRules.test_seasons_definition')
+2026-06-18 23:39:06 - INFO - 测试通过: ('tests\\unit\\test_world_definition.py', 334, 'TestWorldRules.test_time_periods_definition')
