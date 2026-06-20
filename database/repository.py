@@ -917,6 +917,406 @@ class ItemRepository:
         return row['count'] if row else 0
 
 
+class ProfessionRepository:
+    """
+    职业数据仓库
+    处理职业数据的数据库CRUD操作
+    """
+
+    def __init__(self, db: Database = None):
+        """
+        初始化职业仓库
+        
+        Args:
+            db: 数据库实例
+        """
+        self.db = db or get_database()
+
+    def create(self, profession_data: Dict[str, Any]) -> bool:
+        """
+        创建职业
+        
+        Args:
+            profession_data: 职业数据字典
+            
+        Returns:
+            bool: 是否成功
+        """
+        # 序列化列表和字典字段
+        if 'possible_activities' in profession_data and isinstance(profession_data['possible_activities'], list):
+            profession_data['possible_activities'] = json.dumps(profession_data['possible_activities'])
+        if 'possible_locations' in profession_data and isinstance(profession_data['possible_locations'], list):
+            profession_data['possible_locations'] = json.dumps(profession_data['possible_locations'])
+        if 'residence_areas' in profession_data and isinstance(profession_data['residence_areas'], list):
+            profession_data['residence_areas'] = json.dumps(profession_data['residence_areas'])
+        if 'base_stats_requirement' in profession_data and isinstance(profession_data['base_stats_requirement'], dict):
+            profession_data['base_stats_requirement'] = json.dumps(profession_data['base_stats_requirement'])
+        
+        return self.db.insert("professions", profession_data)
+
+    def get(self, profession_id: str) -> Optional[Dict[str, Any]]:
+        """
+        获取职业
+        
+        Args:
+            profession_id: 职业ID
+            
+        Returns:
+            Optional[Dict]: 职业数据字典
+        """
+        row = self.db.fetch_one("SELECT * FROM professions WHERE id = ?", (profession_id,))
+        if row:
+            return self._parse_profession(self.db.row_to_dict(row))
+        return None
+
+    def get_by_name(self, name: str) -> Optional[Dict[str, Any]]:
+        """
+        通过名称获取职业
+        
+        Args:
+            name: 职业名称
+            
+        Returns:
+            Optional[Dict]: 职业数据字典
+        """
+        row = self.db.fetch_one("SELECT * FROM professions WHERE name = ?", (name,))
+        if row:
+            return self._parse_profession(self.db.row_to_dict(row))
+        return None
+
+    def get_all(self) -> List[Dict[str, Any]]:
+        """
+        获取所有职业
+        
+        Returns:
+            List[Dict]: 职业数据列表
+        """
+        rows = self.db.fetch_all("SELECT * FROM professions ORDER BY category, name")
+        return [self._parse_profession(self.db.row_to_dict(row)) for row in rows]
+
+    def get_by_category(self, category: str) -> List[Dict[str, Any]]:
+        """
+        按类别获取职业
+        
+        Args:
+            category: 职业类别
+            
+        Returns:
+            List[Dict]: 职业数据列表
+        """
+        rows = self.db.fetch_all("SELECT * FROM professions WHERE category = ? ORDER BY name", (category,))
+        return [self._parse_profession(self.db.row_to_dict(row)) for row in rows]
+
+    def update(self, profession_id: str, profession_data: Dict[str, Any]) -> bool:
+        """
+        更新职业
+        
+        Args:
+            profession_id: 职业ID
+            profession_data: 职业数据字典
+            
+        Returns:
+            bool: 是否成功
+        """
+        # 序列化列表和字典字段
+        if 'possible_activities' in profession_data and isinstance(profession_data['possible_activities'], list):
+            profession_data['possible_activities'] = json.dumps(profession_data['possible_activities'])
+        if 'possible_locations' in profession_data and isinstance(profession_data['possible_locations'], list):
+            profession_data['possible_locations'] = json.dumps(profession_data['possible_locations'])
+        if 'residence_areas' in profession_data and isinstance(profession_data['residence_areas'], list):
+            profession_data['residence_areas'] = json.dumps(profession_data['residence_areas'])
+        if 'base_stats_requirement' in profession_data and isinstance(profession_data['base_stats_requirement'], dict):
+            profession_data['base_stats_requirement'] = json.dumps(profession_data['base_stats_requirement'])
+        
+        return self.db.update("professions", profession_data, "id = ?", (profession_id,))
+
+    def delete(self, profession_id: str) -> bool:
+        """
+        删除职业
+        
+        Args:
+            profession_id: 职业ID
+            
+        Returns:
+            bool: 是否成功
+        """
+        return self.db.delete("professions", "id = ?", (profession_id,))
+
+    def count(self) -> int:
+        """
+        获取职业总数
+        
+        Returns:
+            int: 职业数量
+        """
+        row = self.db.fetch_one("SELECT COUNT(*) as count FROM professions")
+        return row['count'] if row else 0
+
+    def _parse_profession(self, data: Dict[str, Any]) -> Dict[str, Any]:
+        """解析职业数据"""
+        if 'possible_activities' in data and data['possible_activities']:
+            try:
+                data['possible_activities'] = json.loads(data['possible_activities'])
+            except:
+                data['possible_activities'] = []
+        if 'possible_locations' in data and data['possible_locations']:
+            try:
+                data['possible_locations'] = json.loads(data['possible_locations'])
+            except:
+                data['possible_locations'] = []
+        if 'residence_areas' in data and data['residence_areas']:
+            try:
+                data['residence_areas'] = json.loads(data['residence_areas'])
+            except:
+                data['residence_areas'] = []
+        if 'base_stats_requirement' in data and data['base_stats_requirement']:
+            try:
+                data['base_stats_requirement'] = json.loads(data['base_stats_requirement'])
+            except:
+                data['base_stats_requirement'] = {}
+        return data
+
+
+
+
+class PillRepository:
+    def __init__(self, db=None):
+        self.db = db or get_database()
+
+    def create(self, pill_data):
+        if 'ingredients' in pill_data and isinstance(pill_data['ingredients'], list):
+            pill_data['ingredients'] = json.dumps(pill_data['ingredients'])
+        return self.db.insert('pills', pill_data)
+
+    def get(self, pill_id):
+        row = self.db.fetch_one('SELECT * FROM pills WHERE id = ?', (pill_id,))
+        if row:
+            return self._parse_pill(self.db.row_to_dict(row))
+        return None
+
+    def get_by_name(self, name):
+        row = self.db.fetch_one('SELECT * FROM pills WHERE name = ?', (name,))
+        if row:
+            return self._parse_pill(self.db.row_to_dict(row))
+        return None
+
+    def get_all(self):
+        rows = self.db.fetch_all('SELECT * FROM pills ORDER BY pill_type, rarity, name')
+        return [self._parse_pill(self.db.row_to_dict(row)) for row in rows]
+
+    def get_by_type(self, pill_type):
+        rows = self.db.fetch_all('SELECT * FROM pills WHERE pill_type = ? ORDER BY rarity, name', (pill_type,))
+        return [self._parse_pill(self.db.row_to_dict(row)) for row in rows]
+
+    def get_by_rarity(self, rarity):
+        rows = self.db.fetch_all('SELECT * FROM pills WHERE rarity = ? ORDER BY name', (rarity,))
+        return [self._parse_pill(self.db.row_to_dict(row)) for row in rows]
+
+    def update(self, pill_id, pill_data):
+        if 'ingredients' in pill_data and isinstance(pill_data['ingredients'], list):
+            pill_data['ingredients'] = json.dumps(pill_data['ingredients'])
+        return self.db.update('pills', pill_data, 'id = ?', (pill_id,))
+
+    def delete(self, pill_id):
+        return self.db.delete('pills', 'id = ?', (pill_id,))
+
+    def count(self):
+        row = self.db.fetch_one('SELECT COUNT(*) as count FROM pills')
+        return row['count'] if row else 0
+
+    def _parse_pill(self, data):
+        if 'ingredients' in data and data['ingredients']:
+            try:
+                data['ingredients'] = json.loads(data['ingredients'])
+            except:
+                data['ingredients'] = []
+        return data
+
+
+class InventoryRepository:
+    def __init__(self, db=None):
+        self.db = db or get_database()
+
+    def create(self, inventory_data):
+        return self.db.insert('inventory', inventory_data)
+
+    def get(self, inventory_id):
+        row = self.db.fetch_one('SELECT * FROM inventory WHERE id = ?', (inventory_id,))
+        if row:
+            return self.db.row_to_dict(row)
+        return None
+
+    def get_by_character(self, character_id):
+        rows = self.db.fetch_all('SELECT * FROM inventory WHERE character_id = ? ORDER BY item_type, item_name', (character_id,))
+        return [self.db.row_to_dict(row) for row in rows]
+
+    def get_by_item(self, character_id, item_type, item_id):
+        row = self.db.fetch_one('SELECT * FROM inventory WHERE character_id = ? AND item_type = ? AND item_id = ?', (character_id, item_type, item_id))
+        if row:
+            return self.db.row_to_dict(row)
+        return None
+
+    def get_all(self):
+        rows = self.db.fetch_all('SELECT * FROM inventory ORDER BY character_id, item_type')
+        return [self.db.row_to_dict(row) for row in rows]
+
+    def update_quantity(self, character_id, item_type, item_id, quantity):
+        return self.db.update('inventory', {'quantity': quantity}, 'character_id = ? AND item_type = ? AND item_id = ?', (character_id, item_type, item_id))
+
+    def add_quantity(self, character_id, item_type, item_id, item_name, quantity):
+        existing = self.get_by_item(character_id, item_type, item_id)
+        if existing:
+            new_quantity = existing['quantity'] + quantity
+            return self.update_quantity(character_id, item_type, item_id, new_quantity)
+        else:
+            return self.create({'character_id': character_id, 'item_type': item_type, 'item_id': item_id, 'item_name': item_name, 'quantity': quantity})
+
+    def delete(self, inventory_id):
+        return self.db.delete('inventory', 'id = ?', (inventory_id,))
+
+    def delete_by_item(self, character_id, item_type, item_id):
+        return self.db.delete('inventory', 'character_id = ? AND item_type = ? AND item_id = ?', (character_id, item_type, item_id))
+
+    def count(self):
+        row = self.db.fetch_one('SELECT COUNT(*) as count FROM inventory')
+        return row['count'] if row else 0
+
+
+class ShopRepository:
+    def __init__(self, db=None):
+        self.db = db or get_database()
+
+    def create(self, shop_data):
+        if 'items' in shop_data and isinstance(shop_data['items'], list):
+            shop_data['items'] = json.dumps(shop_data['items'])
+        if 'pills' in shop_data and isinstance(shop_data['pills'], list):
+            shop_data['pills'] = json.dumps(shop_data['pills'])
+        if 'minerals' in shop_data and isinstance(shop_data['minerals'], list):
+            shop_data['minerals'] = json.dumps(shop_data['minerals'])
+        return self.db.insert('shops', shop_data)
+
+    def get(self, shop_id):
+        row = self.db.fetch_one('SELECT * FROM shops WHERE id = ?', (shop_id,))
+        if row:
+            return self._parse_shop(self.db.row_to_dict(row))
+        return None
+
+    def get_by_name(self, name):
+        row = self.db.fetch_one('SELECT * FROM shops WHERE name = ?', (name,))
+        if row:
+            return self._parse_shop(self.db.row_to_dict(row))
+        return None
+
+    def get_all(self):
+        rows = self.db.fetch_all('SELECT * FROM shops ORDER BY shop_type, name')
+        return [self._parse_shop(self.db.row_to_dict(row)) for row in rows]
+
+    def get_by_location(self, location_id):
+        rows = self.db.fetch_all('SELECT * FROM shops WHERE location_id = ? ORDER BY name', (location_id,))
+        return [self._parse_shop(self.db.row_to_dict(row)) for row in rows]
+
+    def get_by_type(self, shop_type):
+        rows = self.db.fetch_all('SELECT * FROM shops WHERE shop_type = ? ORDER BY name', (shop_type,))
+        return [self._parse_shop(self.db.row_to_dict(row)) for row in rows]
+
+    def update(self, shop_id, shop_data):
+        if 'items' in shop_data and isinstance(shop_data['items'], list):
+            shop_data['items'] = json.dumps(shop_data['items'])
+        if 'pills' in shop_data and isinstance(shop_data['pills'], list):
+            shop_data['pills'] = json.dumps(shop_data['pills'])
+        if 'minerals' in shop_data and isinstance(shop_data['minerals'], list):
+            shop_data['minerals'] = json.dumps(shop_data['minerals'])
+        return self.db.update('shops', shop_data, 'id = ?', (shop_id,))
+
+    def delete(self, shop_id):
+        return self.db.delete('shops', 'id = ?', (shop_id,))
+
+    def count(self):
+        row = self.db.fetch_one('SELECT COUNT(*) as count FROM shops')
+        return row['count'] if row else 0
+
+    def _parse_shop(self, data):
+        if 'items' in data and data['items']:
+            try:
+                data['items'] = json.loads(data['items'])
+            except:
+                data['items'] = []
+        if 'pills' in data and data['pills']:
+            try:
+                data['pills'] = json.loads(data['pills'])
+            except:
+                data['pills'] = []
+        if 'minerals' in data and data['minerals']:
+            try:
+                data['minerals'] = json.loads(data['minerals'])
+            except:
+                data['minerals'] = []
+        return data
+
+
+class TaskRepository:
+    def __init__(self, db=None):
+        self.db = db or get_database()
+
+    def create(self, task_data):
+        if 'requirements' in task_data and isinstance(task_data['requirements'], dict):
+            task_data['requirements'] = json.dumps(task_data['requirements'])
+        if 'rewards' in task_data and isinstance(task_data['rewards'], dict):
+            task_data['rewards'] = json.dumps(task_data['rewards'])
+        return self.db.insert('tasks', task_data)
+
+    def get(self, task_id):
+        row = self.db.fetch_one('SELECT * FROM tasks WHERE id = ?', (task_id,))
+        if row:
+            return self._parse_task(self.db.row_to_dict(row))
+        return None
+
+    def get_by_name(self, name):
+        row = self.db.fetch_one('SELECT * FROM tasks WHERE name = ?', (name,))
+        if row:
+            return self._parse_task(self.db.row_to_dict(row))
+        return None
+
+    def get_all(self):
+        rows = self.db.fetch_all('SELECT * FROM tasks ORDER BY task_type, difficulty, name')
+        return [self._parse_task(self.db.row_to_dict(row)) for row in rows]
+
+    def get_by_type(self, task_type):
+        rows = self.db.fetch_all('SELECT * FROM tasks WHERE task_type = ? ORDER BY difficulty, name', (task_type,))
+        return [self._parse_task(self.db.row_to_dict(row)) for row in rows]
+
+    def get_by_difficulty(self, difficulty):
+        rows = self.db.fetch_all('SELECT * FROM tasks WHERE difficulty = ? ORDER BY name', (difficulty,))
+        return [self._parse_task(self.db.row_to_dict(row)) for row in rows]
+
+    def update(self, task_id, task_data):
+        if 'requirements' in task_data and isinstance(task_data['requirements'], dict):
+            task_data['requirements'] = json.dumps(task_data['requirements'])
+        if 'rewards' in task_data and isinstance(task_data['rewards'], dict):
+            task_data['rewards'] = json.dumps(task_data['rewards'])
+        return self.db.update('tasks', task_data, 'id = ?', (task_id,))
+
+    def delete(self, task_id):
+        return self.db.delete('tasks', 'id = ?', (task_id,))
+
+    def count(self):
+        row = self.db.fetch_one('SELECT COUNT(*) as count FROM tasks')
+        return row['count'] if row else 0
+
+    def _parse_task(self, data):
+        if 'requirements' in data and data['requirements']:
+            try:
+                data['requirements'] = json.loads(data['requirements'])
+            except:
+                data['requirements'] = {}
+        if 'rewards' in data and data['rewards']:
+            try:
+                data['rewards'] = json.loads(data['rewards'])
+            except:
+                data['rewards'] = {}
+        return data
+
+
 class DataSeeder:
     """
     数据播种器
@@ -932,6 +1332,11 @@ class DataSeeder:
         self.mineral_repo = MineralRepository(self.db)
         self.spell_repo = SpellRepository(self.db)
         self.item_repo = ItemRepository(self.db)
+        self.profession_repo = ProfessionRepository(self.db)
+        self.pill_repo = PillRepository(self.db)
+        self.inventory_repo = InventoryRepository(self.db)
+        self.shop_repo = ShopRepository(self.db)
+        self.task_repo = TaskRepository(self.db)
 
     def seed_all(self):
         """播种所有默认数据"""
@@ -941,6 +1346,10 @@ class DataSeeder:
         self.seed_minerals()
         self.seed_spells()
         self.seed_items()
+        self.seed_professions()
+        self.seed_pills()
+        self.seed_shops()
+        self.seed_tasks()
         self.seed_event_templates()
         self.seed_game_state()
 
@@ -985,17 +1394,17 @@ class DataSeeder:
         rules = WorldRules()
         
         characters = [
-            {"id": "xuanyuan_qing", "name": "轩辕清", "age": 18, "gender": "女", "cultivation_level": "炼气期", "cultivation_layer": 7, "faction": "qingxuan", "location": "training_ground", "description": "青玄宗外门弟子，天资聪颖，容貌清丽。", "personality": "勤奋刻苦，有些倔强", "occupation": "青玄宗外门弟子", "relationships": {"lin_chen": "同门师兄", "zhang_danfeng": "师父"}, "status": "修炼中", "spirit_root": "单灵根", "personality_moral": "善良", "personality_order": "秩序"},
-            {"id": "lin_chen", "name": "林辰", "age": 22, "gender": "男", "cultivation_level": "筑基期", "cultivation_layer": 1, "faction": "qingxuan", "location": "guild", "description": "青玄宗外门弟子，相貌英俊，性格温和。", "personality": "沉稳内敛，乐于助人", "occupation": "青玄宗外门弟子", "relationships": {"xuanyuan_qing": "同门师妹", "zhang_danfeng": "师父"}, "status": "接取任务", "spirit_root": "双灵根", "personality_moral": "善良", "personality_order": "中立"},
-            {"id": "zhang_danfeng", "name": "张丹峰", "age": 120, "gender": "男", "cultivation_level": "金丹期", "cultivation_layer": 3, "faction": "qingxuan", "location": "guild", "description": "青玄宗外门执事，面容清癯，留有长须。", "personality": "威严但公正", "occupation": "青玄宗外门执事", "relationships": {"xuanyuan_qing": "弟子", "lin_chen": "弟子"}, "status": "处理事务", "spirit_root": "单灵根", "personality_moral": "善良", "personality_order": "秩序"},
-            {"id": "shen_wancai", "name": "沈万财", "age": 45, "gender": "男", "cultivation_level": "筑基期", "cultivation_layer": 5, "faction": "shen_jia", "location": "inn", "description": "沈家商队掌柜，身材微胖，面带和善的笑容。", "personality": "精明圆滑，善于交际", "occupation": "商人", "relationships": {"shen_yun": "女儿"}, "status": "会客中", "spirit_root": "三灵根", "personality_moral": "中立", "personality_order": "秩序"},
-            {"id": "shen_yun", "name": "沈云", "age": 16, "gender": "女", "cultivation_level": "炼气期", "cultivation_layer": 3, "faction": "shen_jia", "location": "market", "description": "沈万财的女儿，活泼可爱，喜欢逛街。", "personality": "天真烂漫，好奇心强", "occupation": "商人之女", "relationships": {"shen_wancai": "父亲", "xuanyuan_qing": "朋友"}, "status": "逛街中", "spirit_root": "三灵根", "personality_moral": "善良", "personality_order": "中立"},
-            {"id": "zhao_tiedao", "name": "赵铁刀", "age": 50, "gender": "男", "cultivation_level": "筑基期", "cultivation_layer": 9, "faction": "sanxiu", "location": "training_ground", "description": "散修联盟首领，身材魁梧，满脸络腮胡。", "personality": "豪爽仗义，不拘小节", "occupation": "散修", "relationships": {}, "status": "修炼中", "spirit_root": "双灵根", "personality_moral": "善良", "personality_order": "混乱"},
-            {"id": "sun_baicao", "name": "孙百草", "age": 200, "gender": "男", "cultivation_level": "金丹期", "cultivation_layer": 1, "faction": "qingxuan", "location": "alchemist", "description": "百草堂店主，须发皆白，但精神矍铄。", "personality": "温和慈祥，有些固执", "occupation": "丹师", "relationships": {}, "status": "炼丹中", "spirit_root": "双灵根", "personality_moral": "善良", "personality_order": "中立"},
-            {"id": "li_tiezhu", "name": "李铁柱", "age": 35, "gender": "男", "cultivation_level": "凡人", "cultivation_layer": 0, "faction": "", "location": "blacksmith", "description": "铁剑坊的铁匠，皮肤黝黑，手臂上肌肉虬结。", "personality": "憨厚老实，勤劳肯干", "occupation": "铁匠", "relationships": {}, "status": "工作中", "spirit_root": "五灵根", "personality_moral": "善良", "personality_order": "秩序"},
-            {"id": "wu_jianguo", "name": "吴建国", "age": 40, "gender": "男", "cultivation_level": "凡人", "cultivation_layer": 0, "faction": "", "location": "gate", "description": "镇门守卫，身材高大，面容严肃。", "personality": "尽职尽责，不苟言笑", "occupation": "守卫", "relationships": {}, "status": "值守中", "spirit_root": "五灵根", "personality_moral": "中立", "personality_order": "秩序"},
-            {"id": "ying_huo", "name": "萤火", "age": 0, "age_display": "不详", "gender": "女", "cultivation_level": "筑基期", "cultivation_layer": 7, "faction": "yinghuo", "location": "market", "description": "萤火阁成员，容貌艳丽，眼神深邃。", "personality": "神秘莫测，心思缜密", "occupation": "情报人员", "relationships": {}, "status": "收集情报", "spirit_root": "双灵根", "personality_moral": "邪恶", "personality_order": "中立"},
-            {"id": "chen_lao", "name": "陈老", "age": 60, "gender": "男", "cultivation_level": "凡人", "cultivation_layer": 0, "faction": "", "location": "river", "description": "镇上的老渔民，满脸皱纹，慈祥可亲。", "personality": "和蔼可亲，喜欢讲故事", "occupation": "渔民", "relationships": {}, "status": "劳作中", "spirit_root": "五灵根", "personality_moral": "善良", "personality_order": "中立"},
+            {"id": "xuanyuan_qing", "name": "轩辕清", "age": 18, "gender": "女", "cultivation_level": "炼气期", "cultivation_layer": 7, "faction": "qingxuan", "location": "training_ground", "description": "青玄宗外门弟子，天资聪颖，容貌清丽。", "personality": "勤奋刻苦，有些倔强", "occupation": "cultivator", "relationships": {"lin_chen": "同门师兄", "zhang_danfeng": "师父"}, "status": "修炼中", "spirit_root": "单灵根", "personality_moral": "善良", "personality_order": "秩序"},
+            {"id": "lin_chen", "name": "林辰", "age": 22, "gender": "男", "cultivation_level": "筑基期", "cultivation_layer": 1, "faction": "qingxuan", "location": "guild", "description": "青玄宗外门弟子，相貌英俊，性格温和。", "personality": "沉稳内敛，乐于助人", "occupation": "cultivator", "relationships": {"xuanyuan_qing": "同门师妹", "zhang_danfeng": "师父"}, "status": "接取任务", "spirit_root": "双灵根", "personality_moral": "善良", "personality_order": "中立"},
+            {"id": "zhang_danfeng", "name": "张丹峰", "age": 120, "gender": "男", "cultivation_level": "金丹期", "cultivation_layer": 3, "faction": "qingxuan", "location": "guild", "description": "青玄宗外门执事，面容清癯，留有长须。", "personality": "威严但公正", "occupation": "cultivator", "relationships": {"xuanyuan_qing": "弟子", "lin_chen": "弟子"}, "status": "处理事务", "spirit_root": "单灵根", "personality_moral": "善良", "personality_order": "秩序"},
+            {"id": "shen_wancai", "name": "沈万财", "age": 45, "gender": "男", "cultivation_level": "筑基期", "cultivation_layer": 5, "faction": "shen_jia", "location": "inn", "description": "沈家商队掌柜，身材微胖，面带和善的笑容。", "personality": "精明圆滑，善于交际", "occupation": "merchant", "relationships": {"shen_yun": "女儿"}, "status": "会客中", "spirit_root": "三灵根", "personality_moral": "中立", "personality_order": "秩序"},
+            {"id": "shen_yun", "name": "沈云", "age": 16, "gender": "女", "cultivation_level": "炼气期", "cultivation_layer": 3, "faction": "shen_jia", "location": "market", "description": "沈万财的女儿，活泼可爱，喜欢逛街。", "personality": "天真烂漫，好奇心强", "occupation": "", "relationships": {"shen_wancai": "父亲", "xuanyuan_qing": "朋友"}, "status": "逛街中", "spirit_root": "三灵根", "personality_moral": "善良", "personality_order": "中立"},
+            {"id": "zhao_tiedao", "name": "赵铁刀", "age": 50, "gender": "男", "cultivation_level": "筑基期", "cultivation_layer": 9, "faction": "sanxiu", "location": "training_ground", "description": "散修联盟首领，身材魁梧，满脸络腮胡。", "personality": "豪爽仗义，不拘小节", "occupation": "cultivator", "relationships": {}, "status": "修炼中", "spirit_root": "双灵根", "personality_moral": "善良", "personality_order": "混乱"},
+            {"id": "sun_baicao", "name": "孙百草", "age": 200, "gender": "男", "cultivation_level": "金丹期", "cultivation_layer": 1, "faction": "qingxuan", "location": "alchemist", "description": "百草堂店主，须发皆白，但精神矍铄。", "personality": "温和慈祥，有些固执", "occupation": "alchemist_pro", "relationships": {}, "status": "炼丹中", "spirit_root": "双灵根", "personality_moral": "善良", "personality_order": "中立"},
+            {"id": "li_tiezhu", "name": "李铁柱", "age": 35, "gender": "男", "cultivation_level": "凡人", "cultivation_layer": 0, "faction": "", "location": "blacksmith", "description": "铁剑坊的铁匠，皮肤黝黑，手臂上肌肉虬结。", "personality": "憨厚老实，勤劳肯干", "occupation": "blacksmith_pro", "relationships": {}, "status": "工作中", "spirit_root": "五灵根", "personality_moral": "善良", "personality_order": "秩序"},
+            {"id": "wu_jianguo", "name": "吴建国", "age": 40, "gender": "男", "cultivation_level": "凡人", "cultivation_layer": 0, "faction": "", "location": "gate", "description": "镇门守卫，身材高大，面容严肃。", "personality": "尽职尽责，不苟言笑", "occupation": "guard", "relationships": {}, "status": "值守中", "spirit_root": "五灵根", "personality_moral": "中立", "personality_order": "秩序"},
+            {"id": "ying_huo", "name": "萤火", "age": 0, "age_display": "不详", "gender": "女", "cultivation_level": "筑基期", "cultivation_layer": 7, "faction": "yinghuo", "location": "market", "description": "萤火阁成员，容貌艳丽，眼神深邃。", "personality": "神秘莫测，心思缜密", "occupation": "information_broker", "relationships": {}, "status": "收集情报", "spirit_root": "双灵根", "personality_moral": "邪恶", "personality_order": "中立"},
+            {"id": "chen_lao", "name": "陈老", "age": 60, "gender": "男", "cultivation_level": "凡人", "cultivation_layer": 0, "faction": "", "location": "river", "description": "镇上的老渔民，满脸皱纹，慈祥可亲。", "personality": "和蔼可亲，喜欢讲故事", "occupation": "fisherman", "relationships": {}, "status": "劳作中", "spirit_root": "五灵根", "personality_moral": "善良", "personality_order": "中立"},
         ]
 
         # 为每个角色计算寿命
@@ -1263,7 +1672,6 @@ class DataSeeder:
     def seed_event_templates(self):
         """播种事件模板数据"""
         templates = [
-            {"id": "yearly_cultivation_check", "category": "修炼突破", "title": "年度修为突破检查", "description_template": "每年年底，所有修士会进行修为突破检查。", "trigger_type": "MANDATORY", "trigger_probability": 1.0, "importance": 5, "event_tags": "['修炼相关']"},
             # 季节来临事件（每年只触发一次）
             {"id": "spring_start", "category": "季节变化", "title": "春季来临", "description_template": "春风拂面，万物复苏，青溪镇迎来新的季节。", "trigger_type": "MANDATORY", "trigger_probability": 1.0, "importance": 3, "event_tags": "['日常活动']", "trigger_conditions": [{"condition_type": "time", "condition_key": "month", "condition_value": 1}, {"condition_type": "time", "condition_key": "day", "condition_value": 1}]},
             {"id": "summer_start", "category": "季节变化", "title": "夏季来临", "description_template": "夏日炎炎，青溪河畔凉风习习。", "trigger_type": "MANDATORY", "trigger_probability": 1.0, "importance": 3, "event_tags": "['日常活动']", "trigger_conditions": [{"condition_type": "time", "condition_key": "month", "condition_value": 4}, {"condition_type": "time", "condition_key": "day", "condition_value": 1}]},
@@ -1305,6 +1713,112 @@ class DataSeeder:
 
         for tmpl in templates:
             self.event_template_repo.create(tmpl)
+
+    def seed_professions(self):
+        """播种职业数据"""
+        professions = [
+            # ===== 农业类职业 =====
+            {"id": "farmer", "name": "农民", "category": "农业", "description": "种植灵米和灵药的农户，是青溪镇的基础职业。", "possible_activities": ["耕田", "播种", "灌溉", "除草", "收割", "晾晒谷物"], "possible_locations": ["spirit_garden", "market"], "monthly_income_min": 30, "monthly_income_max": 60, "work_hours_start": 6, "work_hours_end": 18, "residence_areas": ["spirit_garden", "slum"]},
+            {"id": "herder", "name": "牧民", "category": "农业", "description": "放养灵兽的牧民，提供肉类和皮毛。", "possible_activities": ["放牧", "喂养灵兽", "挤奶", "清理畜棚", "出售畜产品"], "possible_locations": ["river", "mine"], "monthly_income_min": 40, "monthly_income_max": 80, "work_hours_start": 5, "work_hours_end": 19, "residence_areas": ["slum"]},
+            {"id": "fisherman", "name": "渔民", "category": "农业", "description": "在青溪河捕鱼的渔民。", "possible_activities": ["撒网捕鱼", "垂钓", "修船", "晾晒鱼干", "出售渔获"], "possible_locations": ["river", "market"], "monthly_income_min": 25, "monthly_income_max": 50, "work_hours_start": 5, "work_hours_end": 17, "residence_areas": ["river", "slum"]},
+            
+            # ===== 商业类职业 =====
+            {"id": "merchant", "name": "商人", "category": "商业", "description": "从事商品买卖的商人。", "possible_activities": ["进货", "销售", "讨价还价", "盘点库存", "洽谈合作"], "possible_locations": ["market", "inn", "guild"], "monthly_income_min": 50, "monthly_income_max": 150, "work_hours_start": 8, "work_hours_end": 20, "residence_areas": ["market", "town_center"]},
+            {"id": "innkeeper", "name": "客栈老板", "category": "商业", "description": "经营客栈，提供住宿和餐饮服务。", "possible_activities": ["接待客人", "打扫房间", "准备餐饮", "记账", "采购物资"], "possible_locations": ["inn", "market"], "monthly_income_min": 60, "monthly_income_max": 120, "work_hours_start": 6, "work_hours_end": 22, "residence_areas": ["inn"]},
+            {"id": "blacksmith_pro", "name": "铁匠", "category": "商业", "description": "锻造法器的匠人。", "possible_activities": ["锻造法器", "淬火", "打磨", "接单定制", "采购矿石"], "possible_locations": ["blacksmith", "mine", "market"], "monthly_income_min": 80, "monthly_income_max": 200, "work_hours_start": 7, "work_hours_end": 19, "residence_areas": ["blacksmith", "town_center"]},
+            {"id": "alchemist_pro", "name": "炼丹师", "category": "商业", "description": "炼制丹药的药师。", "possible_activities": ["炼丹", "研磨药材", "配制丹方", "出售丹药", "采集灵药"], "possible_locations": ["alchemist", "spirit_garden", "market"], "monthly_income_min": 100, "monthly_income_max": 300, "work_hours_start": 6, "work_hours_end": 20, "residence_areas": ["alchemist", "town_center"]},
+            
+            # ===== 狩猎类职业 =====
+            {"id": "hunter", "name": "猎人", "category": "狩猎", "description": "在野外捕猎灵兽获取皮毛和肉的猎人。", "possible_activities": ["追踪猎物", "设置陷阱", "捕猎", "剥皮分割", "出售猎物"], "possible_locations": ["mine", "spirit_garden", "river", "market"], "monthly_income_min": 40, "monthly_income_max": 100, "work_hours_start": 5, "work_hours_end": 17, "residence_areas": ["mine", "slum"]},
+            {"id": "herb_picker", "name": "采药人", "category": "狩猎", "description": "在野外采集灵药的人。", "possible_activities": ["寻找灵药", "辨认草药", "采集", "晾晒", "出售灵药"], "possible_locations": ["spirit_garden", "river", "mine", "market"], "monthly_income_min": 35, "monthly_income_max": 90, "work_hours_start": 6, "work_hours_end": 16, "residence_areas": ["spirit_garden", "slum"]},
+            {"id": "miner", "name": "矿工", "category": "狩猎", "description": "在矿洞挖掘灵石的工人。", "possible_activities": ["挖掘", "搬运矿石", "筛选", "采矿", "出售矿石"], "possible_locations": ["mine", "market"], "monthly_income_min": 50, "monthly_income_max": 120, "work_hours_start": 6, "work_hours_end": 18, "residence_areas": ["mine", "slum"]},
+            
+            # ===== 服务业职业 =====
+            {"id": "waiter", "name": "店小二", "category": "服务", "description": "在客栈或酒楼服务的伙计。", "possible_activities": ["招呼客人", "端菜送酒", "收拾碗筷", "擦桌扫地"], "possible_locations": ["inn", "market"], "monthly_income_min": 20, "monthly_income_max": 35, "work_hours_start": 7, "work_hours_end": 21, "residence_areas": ["inn", "slum"]},
+            {"id": "cleaner", "name": "杂役", "category": "服务", "description": "负责打扫和杂务的人。", "possible_activities": ["打扫卫生", "洗衣", "搬运", "看门", "跑腿"], "possible_locations": ["town_center", "market", "temple", "guild"], "monthly_income_min": 15, "monthly_income_max": 25, "work_hours_start": 6, "work_hours_end": 18, "residence_areas": ["slum"]},
+            {"id": "porter", "name": "脚夫", "category": "服务", "description": "帮人搬运货物的苦力。", "possible_activities": ["搬运货物", "赶车", "装卸", "送信"], "possible_locations": ["gate", "market", "town_center"], "monthly_income_min": 18, "monthly_income_max": 30, "work_hours_start": 7, "work_hours_end": 19, "residence_areas": ["slum"]},
+            
+            # ===== 医疗教育类职业 =====
+            {"id": "doctor", "name": "郎中", "category": "医疗", "description": "为民看病的医生。", "possible_activities": ["诊断", "开方", "针灸", "上山采药", "炮制药材"], "possible_locations": ["clinic", "spirit_garden", "market"], "monthly_income_min": 60, "monthly_income_max": 150, "work_hours_start": 8, "work_hours_end": 18, "residence_areas": ["clinic", "town_center"]},
+            {"id": "teacher", "name": "教书先生", "category": "教育", "description": "教导孩童识字的先生。", "possible_activities": ["授课", "批改作业", "备课", "与家长交流"], "possible_locations": ["library", "temple", "town_center"], "monthly_income_min": 40, "monthly_income_max": 80, "work_hours_start": 7, "work_hours_end": 17, "residence_areas": ["town_center", "library"]},
+            
+            # ===== 修士类职业 =====
+            {"id": "cultivator", "name": "修士", "category": "修士", "description": "修炼仙道的修士。", "possible_activities": ["打坐修炼", "参悟功法", "与人切磋", "外出历练", "闭关突破"], "possible_locations": ["temple", "training_ground", "spirit_garden", "guild"], "monthly_income_min": 0, "monthly_income_max": 0, "work_hours_start": 6, "work_hours_end": 22, "residence_areas": ["temple", "town_center", "training_ground"]},
+            {"id": "talisman_maker", "name": "符师", "category": "修士", "description": "绘制符箓的修士。", "possible_activities": ["绘制符箓", "研磨灵墨", "购买材料", "出售符箓", "交流心得"], "possible_locations": ["guild", "market", "library"], "monthly_income_min": 80, "monthly_income_max": 200, "work_hours_start": 8, "work_hours_end": 18, "residence_areas": ["guild", "town_center"]},
+            {"id": "formation_master", "name": "阵法师", "category": "修士", "description": "布置阵法的修士。", "possible_activities": ["研究阵法", "布置阵盘", "维护阵法", "接任务", "外出布阵"], "possible_locations": ["guild", "library", "temple"], "monthly_income_min": 100, "monthly_income_max": 300, "work_hours_start": 7, "work_hours_end": 19, "residence_areas": ["guild", "town_center"]},
+            
+            # ===== 特殊职业 =====
+            {"id": "guard", "name": "护卫", "category": "特殊", "description": "保护城镇或商队的护卫。", "possible_activities": ["巡逻", "站岗", "训练", "护送货物", "处理纠纷"], "possible_locations": ["gate", "town_center", "mine"], "monthly_income_min": 45, "monthly_income_max": 90, "work_hours_start": 6, "work_hours_end": 22, "residence_areas": ["gate", "town_center"]},
+            {"id": "information_broker", "name": "情报贩子", "category": "特殊", "description": "收集和出售情报的人。", "possible_activities": ["打探消息", "收集情报", "出售消息", "与人交易", "监视目标"], "possible_locations": ["guild", "inn", "market", "gate"], "monthly_income_min": 50, "monthly_income_max": 200, "work_hours_start": 8, "work_hours_end": 20, "residence_areas": ["inn", "town_center"]},
+            {"id": "beggar", "name": "乞丐", "category": "特殊", "description": "以乞讨为生的人。", "possible_activities": ["乞讨", "捡拾", "休息", "寻找住处"], "possible_locations": ["town_center", "market", "gate", "slum"], "monthly_income_min": 0, "monthly_income_max": 15, "work_hours_start": 8, "work_hours_end": 18, "residence_areas": ["slum"]},
+        ]
+
+        for prof in professions:
+            self.profession_repo.create(prof)
+
+    def seed_pills(self):
+        """播种丹药数据"""
+        pills = [
+            # ===== 突破丹药 =====
+            {"id": "zhuji_dan", "name": "筑基丹", "pill_type": "突破丹", "target_cultivation": "筑基期", "effect": "辅助炼气期修士突破至筑基期", "description": "筑基必备丹药，服用后可大幅提升筑基成功率。", "ingredients": ["天灵石", "青木石", "紫晶石"], "rarity": 3, "base_price": 500, "success_rate": 60},
+            {"id": "jindan_dan", "name": "金丹丹", "pill_type": "突破丹", "target_cultivation": "金丹期", "effect": "辅助筑基期修士突破至金丹期", "description": "金丹必备丹药，服用后可大幅提升金丹成功率。", "ingredients": ["天灵石", "九转玄铁", "赤炎石"], "rarity": 4, "base_price": 2000, "success_rate": 50},
+            {"id": "yuanying_dan", "name": "元婴丹", "pill_type": "突破丹", "target_cultivation": "元婴期", "effect": "辅助金丹期修士突破至元婴期", "description": "元婴必备丹药，服用后可大幅提升元婴成功率。", "ingredients": ["九转玄铁", "星辰铁", "天灵石"], "rarity": 5, "base_price": 5000, "success_rate": 40},
+            {"id": "huashen_dan", "name": "化神丹", "pill_type": "突破丹", "target_cultivation": "化神期", "effect": "辅助元婴期修士突破至化神期", "description": "化神必备丹药，服用后可大幅提升化神成功率。", "ingredients": ["星辰铁", "天灵石", "蛟血石"], "rarity": 5, "base_price": 10000, "success_rate": 30},
+            
+            # ===== 辅助丹药 =====
+            {"id": "lingshi_dan", "name": "灵石丹", "pill_type": "辅助丹", "target_cultivation": "", "effect": "快速恢复灵力", "description": "服用后可快速恢复消耗的灵力，适合战斗中或修炼后使用。", "ingredients": ["紫晶石", "青木石"], "rarity": 1, "base_price": 50, "success_rate": 100},
+            {"id": "lingshen_dan", "name": "灵神丹", "pill_type": "辅助丹", "target_cultivation": "", "effect": "提升修炼速度", "description": "服用后可提升修炼速度，缩短修炼时间。", "ingredients": ["天灵石", "紫晶石"], "rarity": 2, "base_price": 200, "success_rate": 100},
+            {"id": "yanshou_dan", "name": "延寿丹", "pill_type": "辅助丹", "target_cultivation": "", "effect": "延长寿命", "description": "服用后可延长寿命10-20年，最多服用3次。", "ingredients": ["青木石", "凤羽石", "天灵石"], "rarity": 4, "base_price": 3000, "success_rate": 80},
+            
+            # ===== 疗伤丹药 =====
+            {"id": "liaoshang_dan", "name": "疗伤丹", "pill_type": "疗伤丹", "target_cultivation": "", "effect": "治疗外伤", "description": "服用后可快速愈合外伤，恢复体力。", "ingredients": ["青木石", "碧玉石"], "rarity": 1, "base_price": 30, "success_rate": 100},
+            {"id": "huixin_dan", "name": "回心丹", "pill_type": "疗伤丹", "target_cultivation": "", "effect": "治疗内伤", "description": "服用后可治疗内伤，恢复心脉。", "ingredients": ["天灵石", "青木石"], "rarity": 2, "base_price": 100, "success_rate": 90},
+            {"id": "duoming_dan", "name": "夺命丹", "pill_type": "疗伤丹", "target_cultivation": "", "effect": "救命丹药", "description": "服用后可在濒死状态下保住性命，极为珍贵。", "ingredients": ["蛟血石", "凤羽石", "天灵石"], "rarity": 5, "base_price": 8000, "success_rate": 70},
+            
+            # ===== 解毒丹药 =====
+            {"id": "jiedu_dan", "name": "解毒丹", "pill_type": "解毒丹", "target_cultivation": "", "effect": "解除毒素", "description": "服用后可解除大部分毒素。", "ingredients": ["青木石", "寒玉石"], "rarity": 1, "base_price": 40, "success_rate": 100},
+            {"id": "qingxin_dan", "name": "清心丹", "pill_type": "解毒丹", "target_cultivation": "", "effect": "清除心毒", "description": "服用后可清除心魔和心毒，保持心境清明。", "ingredients": ["天灵石", "冰晶石"], "rarity": 3, "base_price": 500, "success_rate": 90},
+        ]
+
+        for pill in pills:
+            self.pill_repo.create(pill)
+
+    def seed_shops(self):
+        """播种商店数据"""
+        shops = [
+            {"id": "baicaotang", "name": "百草堂", "location_id": "alchemist", "shop_type": "丹药铺", "description": "青溪镇最大的丹药铺，出售各种丹药和灵药。", "items": "['灵米', '灵果', '灵茶']", "pills": "['疗伤丹', '解毒丹', '灵石丹', '筑基丹', '金丹丹']", "minerals": "['紫晶石', '青木石']"},
+            {"id": "tiejianfang", "name": "铁剑坊", "location_id": "blacksmith", "shop_type": "法器铺", "description": "青溪镇著名的法器锻造坊，出售各种法器和矿物。", "items": "['青云袍', '白鹤氅', '黑龙甲']", "pills": "[]", "minerals": "['青铁', '赤铜', '玄铁', '寒铁', '庚金']"},
+            {"id": "zahuopu", "name": "杂货铺", "location_id": "market", "shop_type": "杂货铺", "description": "出售各种日常用品和杂货。", "items": "['青衫', '白袍', '灵米', '灵茶', '储物袋', '传音符']", "pills": "['疗伤丹', '解毒丹']", "minerals": "['青铁', '白玉石']"},
+            {"id": "lingshihang", "name": "灵石行", "location_id": "market", "shop_type": "矿物铺", "description": "出售各种珍稀矿物和灵石。", "items": "[]", "pills": "[]", "minerals": "['天灵石', '紫雷晶', '冰晶石', '赤炎石', '星辰铁']"},
+            {"id": "xianfabao", "name": "仙法宝阁", "location_id": "guild", "shop_type": "仙法铺", "description": "出售各种仙法秘籍和符箓。", "items": "['飞行符', '隐身符', '遁地符']", "pills": "[]", "minerals": "[]"},
+        ]
+
+        for shop in shops:
+            self.shop_repo.create(shop)
+
+    def seed_tasks(self):
+        """播种任务数据"""
+        tasks = [
+            # ===== 采集任务 =====
+            {"id": "collect_herb", "name": "采集灵药", "task_type": "采集", "description": "前往灵花园采集10株灵药。", "difficulty": 1, "requirements": "{'location': 'spirit_garden', 'count': 10}", "rewards": "{'money': 50, 'items': ['疗伤丹'], 'experience': 10}", "time_limit": 7},
+            {"id": "collect_mineral", "name": "采集矿物", "task_type": "采集", "description": "前往矿洞采集5块灵石。", "difficulty": 2, "requirements": "{'location': 'mine', 'count': 5}", "rewards": "{'money': 100, 'items': ['灵石丹'], 'experience': 20}", "time_limit": 10},
+            {"id": "collect_rare_herb", "name": "采集珍稀灵药", "task_type": "采集", "description": "前往灵花园采集1株珍稀灵药。", "difficulty": 3, "requirements": "{'location': 'spirit_garden', 'count': 1, 'rarity': 3}", "rewards": "{'money': 300, 'items': ['筑基丹'], 'experience': 50}", "time_limit": 15},
+            
+            # ===== 护送任务 =====
+            {"id": "escort_goods", "name": "护送货物", "task_type": "护送", "description": "护送商队货物从青溪镇到灵石矿洞。", "difficulty": 2, "requirements": "{'start': 'market', 'end': 'mine'}", "rewards": "{'money': 150, 'items': ['灵米', '灵茶'], 'experience': 30}", "time_limit": 5},
+            {"id": "escort_person", "name": "护送修士", "task_type": "护送", "description": "护送一位修士前往演武场修炼。", "difficulty": 1, "requirements": "{'start': 'inn', 'end': 'training_ground'}", "rewards": "{'money': 80, 'items': ['疗伤丹'], 'experience': 15}", "time_limit": 3},
+            
+            # ===== 战斗任务 =====
+            {"id": "hunt_beast", "name": "猎杀灵兽", "task_type": "战斗", "description": "前往矿洞猎杀一只灵兽。", "difficulty": 2, "requirements": "{'location': 'mine', 'target': '灵兽'}", "rewards": "{'money': 200, 'items': ['灵石丹', '疗伤丹'], 'experience': 40}", "time_limit": 7},
+            {"id": "clear_threat", "name": "清除威胁", "task_type": "战斗", "description": "清除青溪镇附近的威胁生物。", "difficulty": 3, "requirements": "{'location': 'river', 'count': 3}", "rewards": "{'money': 400, 'items': ['筑基丹'], 'experience': 60}", "time_limit": 10},
+            
+            # ===== 探索任务 =====
+            {"id": "explore_cave", "name": "探索洞穴", "task_type": "探索", "description": "探索灵石矿洞深处，寻找宝藏。", "difficulty": 4, "requirements": "{'location': 'mine', 'depth': 3}", "rewards": "{'money': 500, 'items': ['金丹丹', '天灵石'], 'experience': 80}", "time_limit": 15},
+            {"id": "find_secret", "name": "寻找秘境", "task_type": "探索", "description": "寻找青溪镇附近的秘境入口。", "difficulty": 5, "requirements": "{'location': 'spirit_garden', 'secret': true}", "rewards": "{'money': 1000, 'items': ['元婴丹', '星辰铁'], 'experience': 100}", "time_limit": 30},
+        ]
+
+        for task in tasks:
+            self.task_repo.create(task)
 
     def seed_game_state(self):
         """播种游戏状态"""

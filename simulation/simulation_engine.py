@@ -4,7 +4,7 @@
 """
 import os
 import random
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Any
 from world.world_definition import WorldDefinition
 from simulation.event_library import EventLibrary, EventTriggerType, create_default_event_library
 
@@ -480,54 +480,232 @@ class SimulationEngine:
         # 刷新世界缓存
         self.world.reload()
 
-    def _attempt_cultivation_promotion(self):
-        """尝试修为提升，返回突破信息列表"""
-        rng = DeterministicRandom(self.game_time.get_timestamp_seed())
+    def _check_profession_progress(self):
+        """
+        检查职业进度
+        每年增加职业经验，经验满则晋级
+        
+        Returns:
+            晋级信息列表
+        """
         promotions = []
+        rng = DeterministicRandom(self.game_time.get_timestamp_seed())
+        
+        for character in self.world.get_all_characters():
+            if not character.occupation:
+                continue
+            
+            # 获取职业信息
+            profession = self.world.get_profession(character.occupation)
+            if not profession:
+                continue
+            
+            # 每年增加职业经验（根据职业类型）
+            experience_gain = rng.randint(10, 30)  # 每年增加10-30点经验
+            character.add_profession_experience(experience_gain)
+            
+            # 检查是否可以晋级
+            if character.can_promote_profession():
+                old_level = character.profession_level
+                old_level_name = character.get_profession_level_name()
+                
+                # 执行晋级
+                character.promote_profession()
+                new_level_name = character.get_profession_level_name()
+                
+                # 更新到数据库
+                self.world.update_character(character.id, {
+                    'profession_level': character.profession_level,
+                    'profession_experience': character.profession_experience
+                })
+                
+                # 生成晋级事件
+                event_id = f"{self.game_time.get_timestamp_seed()}_profession_promotion_{character.id}"
+                event = Event(
+                    event_id=event_id,
+                    category="职业晋级",
+                    title=f"{character.name}职业晋级",
+                    description=f"{character.name}经过一年的刻苦磨练，职业等级从{old_level_name}晋升至{new_level_name}！",
+                    location_id=character.location,
+                    character_ids=[character.id],
+                    importance=3,
+                    game_time=GameTime(
+                        self.game_time.year,
+                        self.game_time.month,
+                        self.game_time.day,
+                        self.game_time.hour
+                    )
+                )
+                self.event_storage.save_event(event)
+                
+                promotions.append({
+                    "character_name": character.name,
+                    "old_level": old_level_name,
+                    "new_level": new_level_name
+                })
+            else:
+                # 只更新经验
+                self.world.update_character(character.id, {
+                    'profession_experience': character.profession_experience
+                })
+        
+        return promotions
 
+    def _check_cultivation_breakthrough(self):
+        """
+        检查修为突破（需要丹药或机缘）
+        大境界突破（筑基、金丹、元婴、化神）需要突破物品
+        
+        Returns:
+            突破信息列表
+        """
+        breakthroughs = []
+        
+        # 大境界突破所需物品
+        breakthrough_requirements = {
+            "筑基期": ["筑基丹"],
+            "金丹期": ["金丹丹", "天灵石"],
+            "元婴期": ["元婴丹", "九转玄铁"],
+            "化神期": ["化神丹", "星辰铁", "天灵石"]
+        }
+        
         for character in self.world.get_all_characters():
             if character.cultivation_level == "凡人":
                 continue
-
+            
+            # 检查是否可以突破（经验满）
+            if character.cultivation_progress < 100:
+                continue
+            
+            # 检查灵根限制
             if not self.world.rules.can_promote(character):
                 continue
-
-            chance = self.world.rules.get_promotion_chance(character)
-            if rng.random() < chance:
-                old_level = character.cultivation_level
-                success = self.world.rules.promote_cultivation(character)
-                if success:
-                    new_level = character.cultivation_level
-
-                    # 更新到数据库
-                    self.world.update_character(character.id, {
-                        'cultivation_level': new_level
-                    })
-
-                    event_id = f"{self.game_time.get_timestamp_seed()}_promotion_{character.id}"
-                    event = Event(
-                        event_id=event_id,
-                        category="修炼突破",
-                        title=f"{character.name}修为突破",
-                        description=f"{character.name}经过一年的刻苦修炼，修为从{old_level}突破至{new_level}！",
-                        location_id=character.location,
-                        character_ids=[character.id],
-                        importance=4,
-                        game_time=GameTime(
-                            self.game_time.year,
-                            self.game_time.month,
-                            self.game_time.day,
-                            self.game_time.hour
-                        )
+            
+            next_level = self._get_next_cultivation_level(character.cultivation_level)
+            if not next_level:
+                continue
+            
+            # 检查是否是大境界突破
+            is_major_breakthrough = next_level in breakthrough_requirements
+            
+            if is_major_breakthrough:
+                # 大境界突破需要物品
+                required_items = breakthrough_requirements.get(next_level, [])
+                has_all_items = all(character.has_breakthrough_item(item) for item in required_items)
+                
+                if not has_all_items:
+                    # 缺少突破物品，无法突破
+                    continue
+                
+                # 消耗突破物品
+                for item in required_items:
+                    character.remove_breakthrough_item(item)
+            
+            # 执行突破
+            old_level = character.cultivation_level
+            success = self.world.rules.promote_cultivation(character)
+            
+            if success:
+                new_level = character.cultivation_level
+                character.cultivation_progress = 0
+                
+                # 更新到数据库
+                self.world.update_character(character.id, {
+                    'cultivation_level': new_level,
+                    'cultivation_progress': 0,
+                    'breakthrough_items': character.breakthrough_items
+                })
+                
+                # 生成突破事件
+                event_id = f"{self.game_time.get_timestamp_seed()}_cultivation_breakthrough_{character.id}"
+                breakthrough_type = "大境界突破" if is_major_breakthrough else "小境界突破"
+                event = Event(
+                    event_id=event_id,
+                    category="修为突破",
+                    title=f"{character.name}{breakthrough_type}",
+                    description=f"{character.name}修为从{old_level}突破至{new_level}！",
+                    location_id=character.location,
+                    character_ids=[character.id],
+                    importance=4 if is_major_breakthrough else 3,
+                    game_time=GameTime(
+                        self.game_time.year,
+                        self.game_time.month,
+                        self.game_time.day,
+                        self.game_time.hour
                     )
-                    self.event_storage.save_event(event)
-                    promotions.append({
-                        "character_name": character.name,
-                        "old_level": old_level,
-                        "new_level": new_level
-                    })
+                )
+                self.event_storage.save_event(event)
+                
+                breakthroughs.append({
+                    "character_name": character.name,
+                    "old_level": old_level,
+                    "new_level": new_level,
+                    "is_major": is_major_breakthrough
+                })
+        
+        return breakthroughs
 
-        return promotions
+    def _check_character_death(self):
+        """
+        检查人物是否寿终正寝
+        
+        Returns:
+            死亡人物信息列表
+        """
+        deaths = []
+        
+        for character in self.world.get_all_characters():
+            if character.age >= character.lifespan:
+                # 记录死亡事件
+                event_id = f"{self.game_time.get_timestamp_seed()}_death_{character.id}"
+                event = Event(
+                    event_id=event_id,
+                    category="人物死亡",
+                    title=f"{character.name}寿终正寝",
+                    description=f"{character.name}年寿已尽，安详离世。享年{character.age}岁。",
+                    location_id=character.location,
+                    character_ids=[character.id],
+                    importance=5,
+                    game_time=GameTime(
+                        self.game_time.year,
+                        self.game_time.month,
+                        self.game_time.day,
+                        self.game_time.hour
+                    )
+                )
+                self.event_storage.save_event(event)
+                
+                deaths.append({
+                    "character_name": character.name,
+                    "age": character.age,
+                    "location": character.location
+                })
+        
+        # 从数据库中移除死亡人物
+        from database import CharacterRepository, get_database
+        char_repo = CharacterRepository(get_database())
+        for death_info in deaths:
+            # 找到对应的人物ID并删除
+            for char in self.world.get_all_characters():
+                if char.name == death_info["character_name"]:
+                    char_repo.delete(char.id)
+                    break
+        
+        # 刷新世界缓存
+        self.world.reload()
+        
+        return deaths
+    
+    def _get_next_cultivation_level(self, current_level: str) -> Optional[str]:
+        """获取下一个修为等级"""
+        levels = ["凡人", "炼气期", "筑基期", "金丹期", "元婴期", "化神期"]
+        try:
+            idx = levels.index(current_level)
+            if idx < len(levels) - 1:
+                return levels[idx + 1]
+        except ValueError:
+            pass
+        return None
 
     def generate_events_at_current_time(self) -> List[Event]:
         """
@@ -628,6 +806,121 @@ class SimulationEngine:
                 )
                 events.append(event)
 
+        # 3. 检查机缘事件（随机获得物品）
+        fortune_events = self._generate_fortune_events(rng)
+        events.extend(fortune_events)
+
+        return events
+
+    def _generate_fortune_events(self, rng) -> List[Event]:
+        """
+        生成机缘事件（随机获得物品）
+        
+        Args:
+            rng: 随机数生成器
+            
+        Returns:
+            List[Event]: 机缘事件列表
+        """
+        events = []
+        
+        # 机缘事件触发概率（每天有5%概率触发）
+        if rng.random() > 0.05:
+            return events
+        
+        # 随机选择一个角色
+        characters = self.world.get_all_characters()
+        if not characters:
+            return events
+        
+        character = rng.choice(characters)
+        
+        # 随机选择获得的物品类型
+        item_types = ['pill', 'mineral', 'item']
+        item_type = rng.choice(item_types)
+        
+        # 根据物品类型获取物品
+        item_name = ""
+        item_id = ""
+        
+        if item_type == 'pill':
+            # 从丹药库随机选择
+            from database import PillRepository, get_database
+            pill_repo = PillRepository(get_database())
+            pills = pill_repo.get_all()
+            if pills:
+                pill = rng.choice(pills)
+                item_name = pill['name']
+                item_id = pill['id']
+                
+        elif item_type == 'mineral':
+            # 从矿物库随机选择
+            from database import MineralRepository
+            mineral_repo = MineralRepository(get_database())
+            minerals = mineral_repo.get_all()
+            if minerals:
+                mineral = rng.choice(minerals)
+                item_name = mineral['name']
+                item_id = mineral['id']
+                
+        elif item_type == 'item':
+            # 从物品库随机选择
+            from database import ItemRepository
+            item_repo = ItemRepository(get_database())
+            items = item_repo.get_all()
+            if items:
+                item = rng.choice(items)
+                item_name = item['name']
+                item_id = item['id']
+        
+        if not item_name:
+            return events
+        
+        # 添加到角色背包
+        from database import InventoryRepository
+        inventory_repo = InventoryRepository(get_database())
+        
+        # 检查是否已有该物品
+        existing = inventory_repo.get_by_character_and_item(character.id, item_type, item_id)
+        if existing:
+            # 增加数量
+            inventory_repo.update_quantity(existing['id'], existing['quantity'] + 1)
+        else:
+            # 创建新物品记录
+            inventory_repo.create({
+                'character_id': character.id,
+                'item_type': item_type,
+                'item_id': item_id,
+                'item_name': item_name,
+                'quantity': 1
+            })
+        
+        # 如果是突破丹药，添加到角色的突破物品列表
+        if item_type == 'pill' and item_name in ['筑基丹', '金丹丹', '元婴丹', '化神丹']:
+            character.add_breakthrough_item(item_name)
+            self.world.update_character(character.id, {
+                'breakthrough_items': character.breakthrough_items
+            })
+        
+        # 生成机缘事件
+        event_id = f"{self.game_time.get_timestamp_seed()}_fortune_{character.id}"
+        event = Event(
+            event_id=event_id,
+            category="机缘事件",
+            title=f"{character.name}获得{item_name}",
+            description=f"{character.name}在一次偶然的机会中，获得了{item_name}！这是天赐的机缘。",
+            location_id=character.location,
+            character_ids=[character.id],
+            importance=4,
+            game_time=GameTime(
+                self.game_time.year,
+                self.game_time.month,
+                self.game_time.day,
+                self.game_time.hour
+            )
+        )
+        events.append(event)
+        
         return events
 
     def _select_location(self, event_template, rng) -> str:
@@ -796,7 +1089,8 @@ class SimulationEngine:
         result = {
             "year": self.game_time.year,
             "months": {},
-            "promotions": []
+            "promotions": [],
+            "deaths": []
         }
 
         starting_year = self.game_time.year
@@ -819,16 +1113,171 @@ class SimulationEngine:
                 if day_events:
                     result["months"][str(month)]["days"][str(day)] = day_events
 
-        # 年度更新：年龄+1和修为突破检查（只在年末执行一次）
+        # 年度更新：年龄+1和职业经验增长（只在年末执行一次）
         self.set_time(starting_year, 12, 30, 8)
         self._advance_character_ages()
-        promotion_events = self._attempt_cultivation_promotion()
-        for prom in promotion_events:
+        
+        # 职业经验增长和晋级检查
+        profession_promotions = self._check_profession_progress()
+        for prom in profession_promotions:
             result["promotions"].append({
                 "character": prom.get("character_name", ""),
+                "type": "职业晋级",
                 "from": prom.get("old_level", ""),
                 "to": prom.get("new_level", "")
+            })
+        
+        # 检查人物死亡（年龄超过寿命）
+        deaths = self._check_character_death()
+        for death in deaths:
+            result["deaths"].append({
+                "character": death.get("character_name", ""),
+                "age": death.get("age", 0),
+                "cause": "寿终正寝"
             })
 
         self.set_time(starting_year + 1, 1, 1, 8)
         return result
+
+    def generate_character_activities(self) -> List[Dict[str, str]]:
+        """
+        生成当前时刻的角色活动
+        
+        Returns:
+            角色活动列表，每项包含 character, profession, activity, location
+        """
+        activities = []
+        characters = self.world.get_all_characters()
+        rng = self.get_rng()
+        
+        for char in characters:
+            if not char.occupation:
+                continue
+                
+            # 获取职业信息
+            profession = self.world.get_profession(char.occupation)
+            if not profession:
+                continue
+                
+            hour = self.game_time.hour
+            
+            # 判断是否在工作时间
+            if profession.work_hours_start <= hour < profession.work_hours_end:
+                # 随机选择活动
+                activity = profession.get_random_activity(rng)
+                location_id = profession.get_random_location(rng)
+                location_name = self.world.get_location(location_id).name if location_id else ""
+                
+                activities.append({
+                    'character_id': char.id,
+                    'character': char.name,
+                    'profession': char.occupation,
+                    'activity': activity,
+                    'location': location_name
+                })
+            else:
+                # 非工作时间可能在休息
+                activities.append({
+                    'character_id': char.id,
+                    'character': char.name,
+                    'profession': char.occupation,
+                    'activity': '休息中',
+                    'location': '家中'
+                })
+                
+        return activities
+
+    def generate_hourly_report(self) -> str:
+        """
+        生成每小时的上帝视角报告
+        
+        Returns:
+            格式化的时间报告
+        """
+        time_display = self.game_time.format_time_long()
+        
+        lines = [f"\n{'='*60}"]
+        lines.append(f"【{time_display}】青溪镇动态")
+        lines.append(f"{'='*60}")
+        
+        # 1. 输出季节变化（如果是季节第一天）
+        if self.game_time.day == 1 and self.game_time.hour == 8:
+            season_name = self._get_season_name()
+            lines.append(f"\n🌿 季节变化：{season_name}来临")
+            
+        # 2. 输出角色活动
+        activities = self.generate_character_activities()
+        if activities:
+            lines.append(f"\n📌 镇民活动（共{len(activities)}人）:")
+            
+            # 按职业分组
+            by_profession = {}
+            for act in activities:
+                prof = act['profession']
+                if prof not in by_profession:
+                    by_profession[prof] = []
+                by_profession[prof].append(act)
+                
+            for profession, pro_activities in sorted(by_profession.items()):
+                lines.append(f"\n  【{profession}】")
+                for act in pro_activities[:5]:  # 最多显示5个
+                    lines.append(f"    • {act['character']} @ {act['location']} - {act['activity']}")
+                if len(pro_activities) > 5:
+                    lines.append(f"    ... 还有{len(pro_activities)-5}人")
+        
+        # 3. 输出当前时刻发生的事件
+        events = self.generate_events_at_current_time()
+        if events:
+            lines.append(f"\n⭐ 当前事件:")
+            for event in events[:3]:  # 最多显示3个
+                lines.append(f"  • {event.title}: {event.description[:50]}...")
+                
+        return "\n".join(lines)
+
+    def _get_season_name(self) -> str:
+        """获取季节名称"""
+        month = self.game_time.month
+        if 1 <= month <= 3:
+            return "春季"
+        elif 4 <= month <= 6:
+            return "夏季"
+        elif 7 <= month <= 9:
+            return "秋季"
+        else:
+            return "冬季"
+
+    def realtime_tick(self) -> Dict[str, Any]:
+        """
+        实时时钟刻度（供TimeDriver调用）
+        
+        Returns:
+            包含角色活动的字典
+        """
+        time_display = self.game_time.format_time_long()
+        
+        # 生成角色活动
+        activities = self.generate_character_activities()
+        
+        # 生成当前时刻的事件
+        events = self.generate_events_at_current_time()
+        
+        # 检查季节变化
+        season_change = None
+        if self.game_time.day == 1 and self.game_time.hour == 8:
+            season_change = {
+                'season': self._get_season_name(),
+                'message': f"{self._get_season_name()}来临"
+            }
+            
+        return {
+            'time': time_display,
+            'activities': activities,
+            'events': [
+                {
+                    'title': e.title,
+                    'description': e.description,
+                    'category': e.category
+                } for e in events
+            ],
+            'season_change': season_change
+        }

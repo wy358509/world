@@ -70,6 +70,8 @@ class Database:
                     description TEXT DEFAULT '',
                     personality TEXT DEFAULT '',
                     occupation TEXT DEFAULT '',
+                    profession_level INTEGER DEFAULT 1,
+                    profession_experience INTEGER DEFAULT 0,
                     relationships TEXT DEFAULT '{}',
                     status TEXT DEFAULT 'normal',
                     spirit_root TEXT DEFAULT '五灵根',
@@ -78,6 +80,7 @@ class Database:
                     personality_order TEXT DEFAULT '中立',
                     lifespan INTEGER DEFAULT 0,
                     lifespan_extended INTEGER DEFAULT 0,
+                    breakthrough_items TEXT DEFAULT '[]',
                     created_at INTEGER DEFAULT (strftime('%s', 'now')),
                     updated_at INTEGER DEFAULT (strftime('%s', 'now'))
                 )
@@ -225,6 +228,104 @@ class Database:
                     base_price INTEGER DEFAULT 0,
                     created_at INTEGER DEFAULT (strftime('%s', 'now')),
                     updated_at INTEGER DEFAULT (strftime('%s', 'now'))
+                )
+            """)
+            
+            # 创建职业表
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS professions (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL UNIQUE,
+                    category TEXT NOT NULL,
+                    description TEXT DEFAULT '',
+                    possible_activities TEXT DEFAULT '[]',
+                    possible_locations TEXT DEFAULT '[]',
+                    monthly_income_min INTEGER DEFAULT 0,
+                    monthly_income_max INTEGER DEFAULT 0,
+                    work_hours_start INTEGER DEFAULT 6,
+                    work_hours_end INTEGER DEFAULT 18,
+                    residence_areas TEXT DEFAULT '[]',
+                    base_stats_requirement TEXT DEFAULT '{}',
+                    created_at INTEGER DEFAULT (strftime('%s', 'now')),
+                    updated_at INTEGER DEFAULT (strftime('%s', 'now'))
+                )
+            """)
+            
+            # 创建丹药表
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS pills (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL UNIQUE,
+                    pill_type TEXT NOT NULL,
+                    target_cultivation TEXT DEFAULT '',
+                    effect TEXT DEFAULT '',
+                    description TEXT DEFAULT '',
+                    ingredients TEXT DEFAULT '[]',
+                    rarity INTEGER DEFAULT 1,
+                    base_price INTEGER DEFAULT 0,
+                    success_rate INTEGER DEFAULT 50,
+                    created_at INTEGER DEFAULT (strftime('%s', 'now')),
+                    updated_at INTEGER DEFAULT (strftime('%s', 'now'))
+                )
+            """)
+            
+            # 创建人物背包表
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS inventory (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    character_id TEXT NOT NULL,
+                    item_type TEXT NOT NULL,
+                    item_id TEXT NOT NULL,
+                    item_name TEXT NOT NULL,
+                    quantity INTEGER DEFAULT 1,
+                    acquired_at INTEGER DEFAULT (strftime('%s', 'now')),
+                    UNIQUE(character_id, item_type, item_id)
+                )
+            """)
+            
+            # 创建商店表
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS shops (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    location_id TEXT NOT NULL,
+                    shop_type TEXT DEFAULT 'general',
+                    description TEXT DEFAULT '',
+                    items TEXT DEFAULT '[]',
+                    pills TEXT DEFAULT '[]',
+                    minerals TEXT DEFAULT '[]',
+                    created_at INTEGER DEFAULT (strftime('%s', 'now')),
+                    updated_at INTEGER DEFAULT (strftime('%s', 'now'))
+                )
+            """)
+            
+            # 创建任务表
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS tasks (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    task_type TEXT NOT NULL,
+                    description TEXT DEFAULT '',
+                    difficulty INTEGER DEFAULT 1,
+                    requirements TEXT DEFAULT '{}',
+                    rewards TEXT DEFAULT '{}',
+                    time_limit INTEGER DEFAULT 0,
+                    created_at INTEGER DEFAULT (strftime('%s', 'now')),
+                    updated_at INTEGER DEFAULT (strftime('%s', 'now'))
+                )
+            """)
+            
+            # 创建人物任务记录表
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS character_tasks (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    character_id TEXT NOT NULL,
+                    task_id TEXT NOT NULL,
+                    status TEXT DEFAULT 'pending',
+                    progress INTEGER DEFAULT 0,
+                    started_at INTEGER DEFAULT (strftime('%s', 'now')),
+                    completed_at INTEGER,
+                    UNIQUE(character_id, task_id)
                 )
             """)
             

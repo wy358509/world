@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青溪镇 - 仙侠世界模拟器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🏮</div>
+                    <h1>青溪镇</h1>
+                </div>
+                <div class="time-display" id="time-display">
+                    <div class="time-info">
+                        <div class="time-year">加载中...</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 侧边栏 -->
+            <aside class="sidebar">
+                <!-- 导航菜单 -->
+                <div class="sidebar-section">
+                    <div class="sidebar-header">📜 导航</div>
+                    <div class="sidebar-content">
+                        <ul class="nav-menu">
+                            <li class="nav-item active" data-view="overview">
+                                <span class="nav-icon">🏛️</span>
+                                <span>世界概览</span>
+                            </li>
+                            <li class="nav-item" data-view="characters">
+                                <span class="nav-icon">👥</span>
+                                <span>人物列表</span>
+                            </li>
+                            <li class="nav-item" data-view="events">
+                                <span class="nav-icon">⚡</span>
+                                <span>当前事件</span>
+                            </li>
+                            <li class="nav-item" data-view="locations">
+                                <span class="nav-icon">📍</span>
+                                <span>地点详情</span>
+                            </li>
+                            <li class="nav-item" data-view="professions">
+                                <span class="nav-icon">⚔️</span>
+                                <span>职业列表</span>
+                            </li>
+                            <li class="nav-item" data-view="shops">
+                                <span class="nav-icon">🏪</span>
+                                <span>商店列表</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 快捷操作 -->
+                <div class="sidebar-section">
+                    <div class="sidebar-header">⚡ 快捷操作</div>
+                    <div class="sidebar-content">
+                        <div class="quick-actions">
+                            <button class="action-btn" id="btn-advance-day" title="推进24小时">
+                                🌅 推进一天
+                            </button>
+                            <button class="action-btn" id="btn-advance-month" title="推进720小时(30天)">
+                                🌙 推进一月
+                            </button>
+                            <button class="action-btn" id="btn-simulate-year">
+                                📅 推演一年
+                            </button>
+                            <button class="action-btn secondary" id="btn-refresh">
+                                🔄 刷新数据
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 统计信息 -->
+                <div class="sidebar-section">
+                    <div class="sidebar-header">📊 统计</div>
+                    <div class="sidebar-content">
+                        <div class="stats-grid" style="grid-template-columns: 1fr;">
+                            <div class="stat-card">
+                                <div class="stat-icon">👥</div>
+                                <div class="stat-value" id="stat-characters">-</div>
+                                <div class="stat-label">镇民</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📍</div>
+                                <div class="stat-value" id="stat-locations">-</div>
+                                <div class="stat-label">地点</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🔥</div>
+                                <div class="stat-value" id="stat-cultivators">-</div>
+                                <div class="stat-label">修士</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 内容区域 -->
+            <section class="content-area" id="content-area">
+                <!-- 动态内容将在这里渲染 -->
+                <div class="content-panel">
+                    <div class="panel-header">🏛️ 世界概览</div>
+                    <div class="panel-content">
+                        <div class="loading">加载中...</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 人物详情模态框 -->
+        <div class="modal-overlay" id="character-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="modal-character-title">人物详情</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body" id="modal-character-content">
+                    <!-- 动态内容 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 全局加载指示器 -->
+        <div id="global-loading" class="loading" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 9999; display: none;">
+            <span style="color: var(--gold); font-size: 1.5rem;">加载中...</span>
+        </div>
+    </div>
+
+    <!-- 脚本 -->
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

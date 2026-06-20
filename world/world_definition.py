@@ -1,6 +1,6 @@
 """
 世界定义层 - World Definition Layer
-定义仙侠世界的基本元素：地点、势力、人物、世界规则、货币系统
+定义仙侠世界的基本元素：地点、势力、人物、职业、世界规则、货币系统
 支持从数据库读取数据
 """
 from typing import Dict, List, Optional
@@ -8,7 +8,8 @@ from database import (
     get_database,
     CharacterRepository,
     LocationRepository,
-    FactionRepository
+    FactionRepository,
+    ProfessionRepository
 )
 
 
@@ -288,6 +289,8 @@ class Character:
         self.description = data.get('description', '')
         self.personality = data.get('personality', '')
         self.occupation = data.get('occupation', '')
+        self.profession_level = data.get('profession_level', 1)  # 职业等级（1-5）
+        self.profession_experience = data.get('profession_experience', 0)  # 职业经验（0-100）
         self.relationships = data.get('relationships', {})
         self.status = data.get('status', 'normal')
         self.spirit_root = data.get('spirit_root', '五灵根')
@@ -296,6 +299,16 @@ class Character:
         self.personality_order = data.get('personality_order', '中立')
         self.lifespan = data.get('lifespan', 0)  # 总寿命（年）
         self.lifespan_extended = data.get('lifespan_extended', False)  # 是否已延寿
+        
+        # 突破所需物品（丹药、机缘等）
+        breakthrough_items = data.get('breakthrough_items', [])
+        if isinstance(breakthrough_items, str):
+            try:
+                import json
+                breakthrough_items = json.loads(breakthrough_items)
+            except:
+                breakthrough_items = []
+        self.breakthrough_items = breakthrough_items
 
     def to_dict(self) -> Dict:
         """转换为字典"""
@@ -312,6 +325,8 @@ class Character:
             'description': self.description,
             'personality': self.personality,
             'occupation': self.occupation,
+            'profession_level': self.profession_level,
+            'profession_experience': self.profession_experience,
             'relationships': self.relationships,
             'status': self.status,
             'spirit_root': self.spirit_root,
@@ -319,8 +334,52 @@ class Character:
             'personality_moral': self.personality_moral,
             'personality_order': self.personality_order,
             'lifespan': self.lifespan,
-            'lifespan_extended': self.lifespan_extended
+            'lifespan_extended': self.lifespan_extended,
+            'breakthrough_items': self.breakthrough_items
         }
+    
+    def get_profession_level_name(self) -> str:
+        """获取职业等级名称"""
+        level_names = {
+            1: "学徒",
+            2: "熟练",
+            3: "精通",
+            4: "大师",
+            5: "宗师"
+        }
+        return level_names.get(self.profession_level, "学徒")
+    
+    def can_promote_profession(self) -> bool:
+        """检查是否可以职业晋级"""
+        return self.profession_experience >= 100 and self.profession_level < 5
+    
+    def add_profession_experience(self, amount: int):
+        """增加职业经验"""
+        self.profession_experience += amount
+        if self.profession_experience > 100:
+            self.profession_experience = 100
+    
+    def promote_profession(self):
+        """职业晋级"""
+        if self.can_promote_profession():
+            self.profession_level += 1
+            self.profession_experience = 0
+            return True
+        return False
+    
+    def has_breakthrough_item(self, item_name: str) -> bool:
+        """检查是否拥有突破物品"""
+        return item_name in self.breakthrough_items
+    
+    def add_breakthrough_item(self, item_name: str):
+        """添加突破物品"""
+        if item_name not in self.breakthrough_items:
+            self.breakthrough_items.append(item_name)
+    
+    def remove_breakthrough_item(self, item_name: str):
+        """移除突破物品"""
+        if item_name in self.breakthrough_items:
+            self.breakthrough_items.remove(item_name)
 
 
 class Location:
@@ -432,10 +491,348 @@ class Item:
         }
 
 
+class Profession:
+    """职业数据模型（数据库映射）"""
+
+    def __init__(self, data: Dict):
+        self.id = data.get('id', '')
+        self.name = data.get('name', '')
+        self.category = data.get('category', '普通职业')
+        self.description = data.get('description', '')
+        # 可能活动列表
+        possible_activities = data.get('possible_activities', [])
+        if isinstance(possible_activities, str):
+            try:
+                import json
+                possible_activities = json.loads(possible_activities)
+            except:
+                possible_activities = []
+        self.possible_activities = possible_activities
+        # 可能地点列表
+        possible_locations = data.get('possible_locations', [])
+        if isinstance(possible_locations, str):
+            try:
+                import json
+                possible_locations = json.loads(possible_locations)
+            except:
+                possible_locations = []
+        self.possible_locations = possible_locations
+        self.monthly_income_min = data.get('monthly_income_min', 0)
+        self.monthly_income_max = data.get('monthly_income_max', 0)
+        self.work_hours_start = data.get('work_hours_start', 6)
+        self.work_hours_end = data.get('work_hours_end', 18)
+        # 居住范围
+        residence_areas = data.get('residence_areas', [])
+        if isinstance(residence_areas, str):
+            try:
+                import json
+                residence_areas = json.loads(residence_areas)
+            except:
+                residence_areas = []
+        self.residence_areas = residence_areas
+        # 基础属性需求
+        base_stats = data.get('base_stats_requirement', {})
+        if isinstance(base_stats, str):
+            try:
+                import json
+                base_stats = json.loads(base_stats)
+            except:
+                base_stats = {}
+        self.base_stats_requirement = base_stats
+
+    def to_dict(self) -> Dict:
+        """转换为字典"""
+        return {
+            'id': self.id,
+            'name': self.name,
+            'category': self.category,
+            'description': self.description,
+            'possible_activities': self.possible_activities,
+            'possible_locations': self.possible_locations,
+            'monthly_income_min': self.monthly_income_min,
+            'monthly_income_max': self.monthly_income_max,
+            'work_hours_start': self.work_hours_start,
+            'work_hours_end': self.work_hours_end,
+            'residence_areas': self.residence_areas,
+            'base_stats_requirement': self.base_stats_requirement
+        }
+
+    def get_random_activity(self, rng) -> str:
+        """获取随机活动"""
+        import random
+        if not self.possible_activities:
+            return "休息"
+        return rng.choice(self.possible_activities)
+
+    def get_random_location(self, rng) -> str:
+        """获取随机工作地点"""
+        if not self.possible_locations:
+            return None
+        return rng.choice(self.possible_locations)
+
+    def get_monthly_income(self, rng) -> int:
+        """获取当月收入"""
+        import random
+        if self.monthly_income_min == 0 and self.monthly_income_max == 0:
+            return 0
+        return rng.randint(self.monthly_income_min, self.monthly_income_max)
+
+
+class Pill:
+    """
+    丹药数据模型（数据库映射）
+    
+    用于表示修仙世界中的各种丹药，包括突破丹药、辅助丹药等
+    """
+
+    def __init__(self, data: Dict):
+        """
+        初始化丹药对象
+        
+        Args:
+            data: 丹药数据字典，包含以下字段：
+                - id: 丹药唯一标识
+                - name: 丹药名称
+                - pill_type: 丹药类型（突破丹/辅助丹/疗伤丹等）
+                - target_cultivation: 目标修为境界
+                - effect: 丹药效果描述
+                - description: 丹药详细描述
+                - ingredients: 炼制所需材料列表
+                - rarity: 稀有度等级（1-5）
+                - base_price: 基础价格
+                - success_rate: 炼制成功率
+        """
+        self.id = data.get('id', '')
+        self.name = data.get('name', '')
+        self.pill_type = data.get('pill_type', '辅助丹')
+        self.target_cultivation = data.get('target_cultivation', '')
+        self.effect = data.get('effect', '')
+        self.description = data.get('description', '')
+        # 炼制材料列表
+        ingredients = data.get('ingredients', [])
+        if isinstance(ingredients, str):
+            try:
+                import json
+                ingredients = json.loads(ingredients)
+            except:
+                ingredients = []
+        self.ingredients = ingredients
+        self.rarity = data.get('rarity', 1)
+        self.base_price = data.get('base_price', 0)
+        self.success_rate = data.get('success_rate', 50)
+
+    def to_dict(self) -> Dict:
+        """
+        将丹药对象转换为字典
+        
+        Returns:
+            Dict: 包含所有丹药属性的字典
+        """
+        return {
+            'id': self.id,
+            'name': self.name,
+            'pill_type': self.pill_type,
+            'target_cultivation': self.target_cultivation,
+            'effect': self.effect,
+            'description': self.description,
+            'ingredients': self.ingredients,
+            'rarity': self.rarity,
+            'base_price': self.base_price,
+            'success_rate': self.success_rate
+        }
+
+
+class Inventory:
+    """
+    背包物品数据模型（数据库映射）
+    
+    用于表示角色背包中的物品记录
+    """
+
+    def __init__(self, data: Dict):
+        """
+        初始化背包物品对象
+        
+        Args:
+            data: 背包物品数据字典，包含以下字段：
+                - id: 记录唯一标识（自增）
+                - character_id: 所属角色ID
+                - item_type: 物品类型（丹药/矿物/物品等）
+                - item_id: 物品唯一标识
+                - item_name: 物品名称
+                - quantity: 物品数量
+                - acquired_at: 获取时间戳
+        """
+        self.id = data.get('id', 0)
+        self.character_id = data.get('character_id', '')
+        self.item_type = data.get('item_type', '')
+        self.item_id = data.get('item_id', '')
+        self.item_name = data.get('item_name', '')
+        self.quantity = data.get('quantity', 1)
+        self.acquired_at = data.get('acquired_at', 0)
+
+    def to_dict(self) -> Dict:
+        """
+        将背包物品对象转换为字典
+        
+        Returns:
+            Dict: 包含所有背包物品属性的字典
+        """
+        return {
+            'id': self.id,
+            'character_id': self.character_id,
+            'item_type': self.item_type,
+            'item_id': self.item_id,
+            'item_name': self.item_name,
+            'quantity': self.quantity,
+            'acquired_at': self.acquired_at
+        }
+
+
+class Shop:
+    """
+    商店数据模型（数据库映射）
+    
+    用于表示修仙世界中的各种商店，如丹药铺、法器店等
+    """
+
+    def __init__(self, data: Dict):
+        """
+        初始化商店对象
+        
+        Args:
+            data: 商店数据字典，包含以下字段：
+                - id: 商店唯一标识
+                - name: 商店名称
+                - location_id: 商店所在地点ID
+                - shop_type: 商店类型（丹药铺/法器店/杂货铺等）
+                - description: 商店描述
+                - items: 出售的物品列表
+                - pills: 出售的丹药列表
+                - minerals: 出售的矿物列表
+        """
+        self.id = data.get('id', '')
+        self.name = data.get('name', '')
+        self.location_id = data.get('location_id', '')
+        self.shop_type = data.get('shop_type', 'general')
+        self.description = data.get('description', '')
+        # 出售物品列表
+        items = data.get('items', [])
+        if isinstance(items, str):
+            try:
+                import json
+                items = json.loads(items)
+            except:
+                items = []
+        self.items = items
+        # 出售丹药列表
+        pills = data.get('pills', [])
+        if isinstance(pills, str):
+            try:
+                import json
+                pills = json.loads(pills)
+            except:
+                pills = []
+        self.pills = pills
+        # 出售矿物列表
+        minerals = data.get('minerals', [])
+        if isinstance(minerals, str):
+            try:
+                import json
+                minerals = json.loads(minerals)
+            except:
+                minerals = []
+        self.minerals = minerals
+
+    def to_dict(self) -> Dict:
+        """
+        将商店对象转换为字典
+        
+        Returns:
+            Dict: 包含所有商店属性的字典
+        """
+        return {
+            'id': self.id,
+            'name': self.name,
+            'location_id': self.location_id,
+            'shop_type': self.shop_type,
+            'description': self.description,
+            'items': self.items,
+            'pills': self.pills,
+            'minerals': self.minerals
+        }
+
+
+class Task:
+    """
+    任务数据模型（数据库映射）
+    
+    用于表示修仙世界中的各种任务，如采集任务、护送任务、战斗任务等
+    """
+
+    def __init__(self, data: Dict):
+        """
+        初始化任务对象
+        
+        Args:
+            data: 任务数据字典，包含以下字段：
+                - id: 任务唯一标识
+                - name: 任务名称
+                - task_type: 任务类型（采集/护送/战斗等）
+                - description: 任务描述
+                - difficulty: 任务难度等级（1-5）
+                - requirements: 任务完成要求
+                - rewards: 任务奖励
+                - time_limit: 任务时限（小时）
+        """
+        self.id = data.get('id', '')
+        self.name = data.get('name', '')
+        self.task_type = data.get('task_type', '采集')
+        self.description = data.get('description', '')
+        self.difficulty = data.get('difficulty', 1)
+        # 任务要求
+        requirements = data.get('requirements', {})
+        if isinstance(requirements, str):
+            try:
+                import json
+                requirements = json.loads(requirements)
+            except:
+                requirements = {}
+        self.requirements = requirements
+        # 任务奖励
+        rewards = data.get('rewards', {})
+        if isinstance(rewards, str):
+            try:
+                import json
+                rewards = json.loads(rewards)
+            except:
+                rewards = {}
+        self.rewards = rewards
+        self.time_limit = data.get('time_limit', 0)
+
+    def to_dict(self) -> Dict:
+        """
+        将任务对象转换为字典
+        
+        Returns:
+            Dict: 包含所有任务属性的字典
+        """
+        return {
+            'id': self.id,
+            'name': self.name,
+            'task_type': self.task_type,
+            'description': self.description,
+            'difficulty': self.difficulty,
+            'requirements': self.requirements,
+            'rewards': self.rewards,
+            'time_limit': self.time_limit
+        }
+
+
 class WorldDefinition:
     """
     世界定义层核心类
-    统一管理地点、势力、人物、世界规则
+    统一管理地点、势力、人物、职业、世界规则
     从数据库读取数据
     """
 
@@ -445,12 +842,14 @@ class WorldDefinition:
         self.character_repo = CharacterRepository(self.db)
         self.location_repo = LocationRepository(self.db)
         self.faction_repo = FactionRepository(self.db)
+        self.profession_repo = ProfessionRepository(self.db)
         self.rules = WorldRules()
 
         # 内存缓存
         self._characters_cache: List[Character] = []
         self._locations_cache: Dict[str, Location] = {}
         self._factions_cache: List[Faction] = []
+        self._professions_cache: Dict[str, Profession] = {}
         self._load_from_database()
 
     def _load_from_database(self):
@@ -466,6 +865,10 @@ class WorldDefinition:
         # 加载势力
         fac_data_list = self.faction_repo.get_all()
         self._factions_cache = [Faction(f) for f in fac_data_list]
+
+        # 加载职业
+        prof_data_list = self.profession_repo.get_all()
+        self._professions_cache = {prof['id']: Profession(prof) for prof in prof_data_list}
 
     def reload(self):
         """重新从数据库加载数据"""
@@ -508,6 +911,29 @@ class WorldDefinition:
     def get_all_characters(self) -> List[Character]:
         """获取所有人物"""
         return self._characters_cache
+
+    def get_profession(self, profession_id: str) -> Optional[Profession]:
+        """获取职业"""
+        return self._professions_cache.get(profession_id)
+
+    def get_profession_by_name(self, name: str) -> Optional[Profession]:
+        """通过名称获取职业"""
+        for prof in self._professions_cache.values():
+            if prof.name == name:
+                return prof
+        return None
+
+    def get_all_professions(self) -> Dict[str, Profession]:
+        """获取所有职业"""
+        return self._professions_cache
+
+    def get_professions_by_category(self, category: str) -> List[Profession]:
+        """获取某类别的所有职业"""
+        return [p for p in self._professions_cache.values() if p.category == category]
+
+    def get_characters_by_profession(self, profession_id: str) -> List[Character]:
+        """获取从事某职业的所有人物"""
+        return [c for c in self._characters_cache if c.occupation == profession_id]
 
     def update_character(self, character_id: str, data: Dict) -> bool:
         """更新人物数据"""

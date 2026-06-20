@@ -10,6 +10,14 @@ from database.repository import (
     EventRepository,
     GameStateRepository,
     EventTemplateRepository,
+    MineralRepository,
+    SpellRepository,
+    ItemRepository,
+    ProfessionRepository,
+    PillRepository,
+    InventoryRepository,
+    ShopRepository,
+    TaskRepository,
     DataSeeder
 )
 
@@ -23,5 +31,13 @@ __all__ = [
     'EventRepository',
     'GameStateRepository',
     'EventTemplateRepository',
+    'MineralRepository',
+    'SpellRepository',
+    'ItemRepository',
+    'ProfessionRepository',
+    'PillRepository',
+    'InventoryRepository',
+    'ShopRepository',
+    'TaskRepository',
     'DataSeeder'
 ]
